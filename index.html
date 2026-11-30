@@ -1603,6 +1603,127 @@ const AUTUMN_LEAVES_MELODY = [
       { cat: "Coltrane Patterns iiV 2bar 103", p:["8","8","8","8","8","8","8","8"], d:["s17","s15","s20","s18","s14","s12","s17","s15"], p2:["8","8","8","8","8","8","8","8"], d2:["s11","s9","s14","s12","s8","s6","s11","s9"], q:["min"], span2:true, authentic:true, w:COLTRANE_PAT_WEIGHT }, // 原本 p.102
     ];
 
+    // ラーゲ・ルンド（Lage Lund）の実フレーズ（ギター版トレーナーの「Green Dolphin Street」「All The Things You Are」などの完コピから）。
+    // 和音を含むもの・休みが長いもの・音がほとんど動かないものは外し、半音の動き・跳躍・折り返し・3連や付点のリズムが多い
+    // 「おいしい」ものを残した。tp／bh／ms 付きは Triad Pair／Barry Harris／Minor Scales モードでも使う
+    const LAGE_PHRASES = [
+      { cat: "Lage Green Dolphin 9", p:["4","trip8","trip8","trip8","8","8","8","8"], d:["s4","s7","s11","s14","s11","s12","s16","s19"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 36", p:["8","8","8","8","8","8","4"], d:["s2","s1","s2","s1","s2","s3","s4"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 142", p:["8","8","8","8","8","8","8","8"], d:["s4","s7","s6","s5","s4","s3","s2","s1"], q:["dim"], authentic:true },
+      { cat: "Lage Green Dolphin 23", p:["4","trip8","trip8","trip8","8","8","8","8"], d:["s4","s7","s11","s14","s12","s10","s9","s7"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 32", p:["8","8","8","8","4","8","8"], d:["s3","s0","s3","s4","s5","s7","s6"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 161", p:["8","8","8","8","8","4","8"], d:["s23","s19","s16","s12","s11","s12","s11"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 164", p:["8","8","8","8","8","8","8","8"], d:["s14","s15","s16","s15","s14","s13","s12","s10"], q:["dom"], authentic:true },
+      { cat: "Lage Green Dolphin 22", p:["z8","16","16","4.","16","16","8","8"], d:["s14","s12","s11","s9","s7","s4","s0"], q:["maj"], authentic:true },
+      { cat: "Lage Green Dolphin 54", p:["8","8","8","8","4","8","8"], d:["s26","s24","s17","s23","s21","s3","s11"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 128", p:["8","8","8","8","8","4","8"], d:["s4","s5","s9","s12","s16","s17","s12"], q:["dom"], authentic:true },
+      { cat: "Lage Green Dolphin 20", p:["8","8","8","8","8","8","8","8"], d:["s7","s5","s4","s7","s11","s14","s12","s15"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 16", p:["4.","8","8","8","8","8"], d:["s9","s6","s12","s10","s7","s8"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage ATTYA 188", p:["z4","8","8","8","8","8","8"], d:["s10","s7","s8","s4","s1","s7"], q:["hdim"], q2:["dom"], authentic:true },
+      { cat: "Lage Green Dolphin 13", p:["z8","8","8","8","8","8","8","8"], d:["s7","s11","s14","s11","s12","s16","s19"], q:["maj"], authentic:true },
+      { cat: "Lage Green Dolphin 25", p:["z8","8","8","8","8","8","8","8"], d:["s20","s19","s16","s11","s7","s14","s11"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 46", p:["8","8","8","8","8","8","4"], d:["s7","s8","s11","s12","s16","s15","s15"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 118", p:["8","8","8","8","8","8","8","8"], d:["s11","s9","s7","s6","s5","s4","s3","s2"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 144", p:["8","8","8","8","z8","8","4"], d:["s5","s9","s12","s11","s15","s18"], q:["dom"], authentic:true },
+      { cat: "Lage Green Dolphin 56", p:["z8","8","8","8","8","8","8","8"], d:["s0","s7","s9","s14","s15","s16","s17"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 58", p:["8","8","8","8","8","8","8","8"], d:["s26","s24","s23","s22","s21","s18","s14","s11"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 171", p:["8","8","8","8","8","8","4"], d:["s10","s12","s15","s19","s22","s23","s20"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 6", p:["8","8","8","8","8","8","8","8"], d:["s7","s5","s4","s5","s8","s11","s16","s14"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 97", p:["8","8","8","8","8","8","8","8"], d:["s16","s15","s14","s12","s11","s8","s9","s11"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 189", p:["z4","8","8","8","8","8","8"], d:["s10","s7","s13","s9","s6","s12"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 190", p:["z4","8","8","8","8","8","8"], d:["s8","s5","s11","s7","s4","s12"], q:["maj"], authentic:true },
+      { cat: "Lage Green Dolphin 40", p:["z8","8","8","8","8","8","8","8"], d:["s16","s12","s7","s14","s10","s6","s4"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 45", p:["z8","8","4","8","8","8","8"], d:["s4","s7","s11","s15","s12","s15"], q:["maj"], authentic:true },
+      { cat: "Lage Green Dolphin 16", p:["z8","8","8","8","8","8","4"], d:["s7","s5","s4","s5","s9","s12"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 131", p:["8","8","8","8","8","8","8","8"], d:["s20","s17","s18","s15","s17","s15","s12","s10"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 146", p:["8","8","8","8","8","8","4"], d:["s6","s11","s15","s17","s13","s12","s11"], q:["hdim"], q2:["dom"], authentic:true },
+      { cat: "Lage Transcription 6", p:["z8","4.","4","trip8","trip8","trip8"], d:["s4","s14","s14","s10","s12"], q:["min"], authentic:true },
+      { cat: "TriadPair ATTYA 133", p:["8","8","8","8","8","8","8","8"], d:["s11","s14","s11","s12","s16","s19","s23","s11"], q:["maj"], tp:true, hint:"実フレーズ E+Ebm", authentic:true },
+      { cat: "Lage Green Dolphin 8", p:["8","8","8","8","8","8","8","8"], d:["s14","s10","s6","s2","s9","s7","s6","s4"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 28", p:["8","8","8","8","8","8","8","8"], d:["s12","s9","s10","s14","s17","s21","s19","s17"], q:["min"], authentic:true },
+      { cat: "BarryHarris ATTYA 18", p:["8","8","8","8","8","8","8","8"], d:["s16","s12","s11","s9","s8","s5","s4","s2"], q:["maj"], bh:true, hint:"実フレーズ 6thディミニッシュ", authentic:true },
+      { cat: "Lage ATTYA 30", p:["8","8","8","8","8","8","8","8"], d:["s18","s15","s14","s12","s11","s9","s8","s5"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 17", p:["8","8","8","8","8","8","8","8"], d:["s4","s7","s9","s12","s16","s21","s20","s17"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 52", p:["8","8","8","8","8","8","z8","8"], d:["s5","s6","s8","s9","s7","s12","s10"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage ATTYA 116", p:["8","8","8","8","8","8","8","8"], d:["s8","s6","s5","s3","s9","s12","s16","s19"], q:["hdim"], q2:["dom"], authentic:true },
+      { cat: "Lage ATTYA 207", p:["8","8","8","8","8","8","4"], d:["s3","s5","s7","s10","s14","s15","s12"], q:["min"], authentic:true },
+      { cat: "Lage Green Dolphin 21", p:["8","8","8","4","16","16","4"], d:["s4","s9","s7","s11","s9","s7","s4"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 140", p:["8","8","8","8","8","8","4"], d:["s17","s14","s10","s12","s15","s19","s17"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 145", p:["8","8","8","8","z8","8","4"], d:["s0","s4","s7","s5","s9","s12"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 169", p:["8","8","8","8","8","8","8","8"], d:["s19","s17","s16","s14","s13","s12","s11","s9"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 187", p:["z8","8","8","8","8","8","8","8"], d:["s14","s11","s16","s16","s12","s9","s15"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 204", p:["8","8","8","8","8","8","8","8"], d:["s12","s10","s9","s8","s7","s5","s4","s2"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 93", p:["8","8","8","8","8","8","8","8"], d:["s11","s12","s16","s19","s22","s23","s19","s16"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 206", p:["8","8","8","8","8","8","8","8"], d:["s12","s10","s8","s4","s3","s1","s0","s5"], q:["dom"], authentic:true },
+      { cat: "Lage Green Dolphin 53", p:["z8","8","8","8","8","8","8","8"], d:["s4","s12","s19","s21","s26","s28","s23"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 109", p:["8","8","8","8","8","8","8","8"], d:["s12","s9","s11","s9","s8","s11","s16","s18"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 115", p:["8","8","8","8","8","8","8","8"], d:["s19","s21","s16","s19","s18","s16","s14","s10"], q:["maj"], authentic:true },
+      { cat: "Lage Green Dolphin 55", p:["8","8","8","8","8","8","8","8"], d:["s7","s12","s14","s16","s12","s7","s6","s11"], q:["dom"], authentic:true },
+      { cat: "Lage Transcription 10", p:["4.","8","8","z8","8","8"], d:["s14","s10","s0","s9","s8"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage ATTYA 8", p:["8","8","8","8","8","8","8","8"], d:["s8","s6","s5","s3","s9","s5","s2","s0"], q:["hdim"], q2:["dom"], authentic:true },
+      { cat: "BarryHarris ATTYA 130", p:["8","8","8","8","8","8","8","8"], d:["s11","s8","s9","s11","s12","s14","s16","s17"], q:["maj"], bh:true, hint:"実フレーズ 6thディミニッシュ", authentic:true },
+      { cat: "Lage ATTYA 143", p:["8","8","8","8","8","8","8","8"], d:["s12","s10","s9","s6","s5","s3","s2","s0"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 165", p:["8","8","8","8","z8","8","8","8"], d:["s16","s15","s14","s11","s5","s4","s2"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 66", p:["8","8","8","8","8","8","8","8"], d:["s7","s5","s4","s7","s9","s12","s16","s19"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 121", p:["z4","8","8","8","8","4"], d:["s20","s21","s16","s13","s11"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 123", p:["8","8","8","8","8","8","8","8"], d:["s0","s2","s4","s5","s7","s4","s5","s3"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 205", p:["8","8","8","8","8","8","8","8"], d:["s7","s11","s12","s16","s19","s23","s21","s19"], q:["maj"], authentic:true },
+      { cat: "Lage Green Dolphin 57", p:["8","8","8","8","8","z8","8","8"], d:["s19","s16","s12","s7","s14","s12","s17"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 91", p:["z8","8","8","8","8","8","8","8"], d:["s10","s12","s14","s17","s15","s14","s15"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 108", p:["8","8","8","8","8","8","8","8"], d:["s2","s5","s9","s12","s10","s7","s9","s7"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 137", p:["z8","8","8","8","8","8","8","8"], d:["s16","s17","s16","s14","s9","s14","s16"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 65", p:["8","8","8","8","8","8","8","8"], d:["s9","s5","s2","s0","s5","s7","s4","s1"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 102", p:["z8","8","8","8","8","8","8","8"], d:["s9","s12","s9","s4","s0","s2","s4"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 132", p:["4","z8","8","8","8","8","8"], d:["s16","s13","s12","s10","s9","s12"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 136", p:["8","8","z8","8","8","8","8","8"], d:["s10","s9","s2","s7","s9","s10","s9"], q:["min"], authentic:true },
+      { cat: "Lage Green Dolphin 38", p:["8","8","8","4","8","8","8"], d:["s14","s11","s7","s4","s9","s11","s13"], q:["maj"], authentic:true },
+      { cat: "BarryHarris ATTYA 129", p:["z8","8","8","8","8","8","8","8"], d:["s16","s14","s12","s11","s9","s8","s4"], q:["maj"], bh:true, hint:"実フレーズ 6thディミニッシュ", authentic:true },
+      { cat: "Lage ATTYA 49", p:["8","8","8","8","8","z8","z8","8"], d:["s20","s21","s16","s13","s11","s18"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 50", p:["8","8","8","8","8","8","8","8"], d:["s14","s11","s7","s4","s10","s11","s7","s4"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 154", p:["z8","8","8","8","4","8","8"], d:["s16","s14","s12","s11","s14","s12"], q:["maj"], authentic:true },
+      { cat: "TriadPair ATTYA 163", p:["z8","8","8","8","8","8","8","8"], d:["s10","s14","s17","s21","s26","s29","s31"], q:["min"], tp:true, hint:"実フレーズ Bm+C", authentic:true },
+      { cat: "Lage Green Dolphin 19", p:["8","8","z8","8","8","8","8","8"], d:["s11","s16","s11","s15","s11","s14","s11"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 29", p:["8","8","8","8","8","8","8","8"], d:["s11","s9","s7","s5","s4","s3","s2","s0"], q:["dom"], authentic:true },
+      { cat: "Lage Green Dolphin 12", p:["4","8","8","8","4","8"], d:["s16","s19","s16","s12","s10","s9"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 2", p:["8","8","8","8","8","8","4"], d:["s15","s13","s12","s10","s8","s5","s10"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 4", p:["8","8","8","8","8","8","4"], d:["s17","s15","s14","s12","s10","s7","s9"], q:["min"], authentic:true },
+      { cat: "TriadPair ATTYA 9", p:["8","8","8","8","z8","8","z8","8"], d:["s14","s11","s12","s16","s19","s23"], q:["maj"], tp:true, hint:"実フレーズ C+Bm", authentic:true },
+      { cat: "Lage ATTYA 11", p:["z8","8","8","8","4","z8","8"], d:["s7","s12","s14","s15","s7"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 166", p:["8","8","8","8","8","8","8","z8"], d:["s0","s4","s7","s11","s14","s12","s11"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 196", p:["z4","8","8","8","8","z8","8"], d:["s13","s8","s2","s3","s10"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Green Dolphin 61", p:["8","8","8","8","4","8","8"], d:["s7","s0","s3","s7","s5","s3","s5"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 138", p:["8","8","8","8","8","8","8","z8"], d:["s12","s11","s4","s9","s12","s11","s9"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 124", p:["8","8","8","8","8","8","8","8"], d:["s15","s13","s11","s8","s17","s14","s11","s8"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage ATTYA 24", p:["z4","8","8","8","8","8","8"], d:["s2","s7","s8","s9","s7","s2"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 31", p:["8","8","8","8","4","z4"], d:["s14","s11","s14","s15","s16"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 192", p:["z4","8","8","8","8","8","8"], d:["s15","s10","s9","s10","s15","s17"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 197", p:["z4","8","8","8","8","z8","8"], d:["s16","s12","s11","s12","s19"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 199", p:["z4","8","8","8","8","z8","8"], d:["s15","s10","s9","s10","s17"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 200", p:["z4","8","8","8","8","8","8"], d:["s10","s6","s5","s6","s10","s12"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 201", p:["z4","8","8","8","8","8","8"], d:["s7","s2","s1","s2","s7","s9"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 117", p:["8","8","8","8","8","8","8","8"], d:["s0","s2","s4","s7","s11","s16","s14","s12"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 141", p:["z8","8","8","8","8","8","8","8"], d:["s17","s15","s12","s10","s7","s9","s12"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 35", p:["8","8","4","8","8","8","8"], d:["s3","s4","s5","s5","s3","s5","s6"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 59", p:["8","z8","8","8","8","8","8","8"], d:["s5","s7","s10","s10","s8","s9","s6"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 96", p:["8","8","8","8","8","8","8","8"], d:["s21","s17","s19","s17","s16","s14","s12","s10"], q:["dom"], authentic:true },
+      { cat: "Lage Green Dolphin 29", p:["8","8","8","8","8","8","8","8"], d:["s17","s14","s10","s8","s7","s10","s14","s17"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 48", p:["z8","8","8","8","8","8","z4"], d:["s14","s15","s10","s7","s5"], q:["min"], authentic:true },
+      { cat: "BarryHarris ATTYA 64", p:["8","8","8","8","z8","8","8","8"], d:["s7","s12","s14","s20","s19","s17","s15"], q:["min"], bh:true, hint:"実フレーズ 6thディミニッシュ", authentic:true },
+      { cat: "Lage ATTYA 92", p:["8","8","8","8","z8","8","8","8"], d:["s14","s12","s10","s9","s12","s16","s19"], q:["dom"], authentic:true },
+      { cat: "MinorScale ATTYA 98", p:["8","8","8","8","8","8","8","8"], d:["s4","s8","s12","s10","s8","s4","s3","s1"], q:["dom"], ms:true, hint:"実フレーズ オルタード", authentic:true },
+      { cat: "Lage ATTYA 127", p:["8","8","8","8","z8","8","8","8"], d:["s7","s5","s3","s2","s5","s9","s12"], q:["min"], authentic:true },
+      { cat: "Lage ATTYA 152", p:["z4","8","8","8","8","8","8"], d:["s8","s6","s0","s1","s3","s5"], q:["hdim"], q2:["dom"], authentic:true },
+      { cat: "Lage Green Dolphin 5", p:["z8","8","8","8","8","8","8","8"], d:["s21","s19","s16","s14","s12","s11","s9"], q:["maj"], authentic:true },
+      { cat: "Lage ATTYA 13", p:["z8","8","8","8","8","8","8","8"], d:["s0","s2","s4","s5","s7","s9","s12"], q:["dom"], authentic:true },
+      { cat: "Lage ATTYA 105", p:["z8","8","8","8","8","8","8","8"], d:["s7","s8","s10","s8","s7","s5","s7"], q:["min"], authentic:true },
+      { cat: "TriadPair ATTYA 43", p:["4","4","8","8","4"], d:["s6","s9","s4","s2","s6"], q:["maj"], tp:true, hint:"実フレーズ Bbm+Cm", authentic:true },
+      { cat: "Triad ATTYA 99", p:["4","4","8","8","8","8"], d:["s7","s12","s15","s12","s7","s3"], q:["min"], authentic:true },
+      { cat: "Triad ATTYA 119", p:["4","8","8","4","z8","8"], d:["s15","s12","s7","s3","s15"], q:["min"], authentic:true },
+      { cat: "TriadPair ATTYA 170", p:["4","8","8","4","4"], d:["s0","s4","s7","s12","s10"], q:["dom"], tp:true, hint:"実フレーズ Eb+Am", authentic:true },
+      { cat: "TriadPair ATTYA 95", p:["z8","8","8","8","8","z8","8","z8"], d:["s0","s3","s7","s10","s17"], q:["min"], tp:true, hint:"実フレーズ Gbm+E", authentic:true },
+      { cat: "MinorScale ATTYA 193", p:["z4","8","8","8","8","8","8"], d:["s10","s6","s4","s6","s10","s12"], q:["dom"], ms:true, hint:"実フレーズ リディアン♭7", authentic:true },
+    ];
+
     // 2小節にまたがる ii-V（m7 1小節 → 4度上の7th 1小節）フレーズ。d2 は後半小節の音（基準は ii のルート）
     const IIV_2BAR_PHRASES = [
       { cat: "Parker Donna Lee iiV 2bar 1", p:["8","8","8","8","8","8","8","8"], d:["s17","s11","s12","s15","s19","s22","s26","s29"], p2:["8","8","8","8","8","8","8","8"], d2:["s27","s19","s22","s26","s25","s18","s17","s15"], q:["min"], span2:true, authentic:true, w:DONNA_WEIGHT }, // 原曲5-6小節（Bbm7→Eb7）
@@ -1726,7 +1847,9 @@ const AUTUMN_LEAVES_MELODY = [
       ...CHRISTIAN_PHRASES,
       // 15. 「John Coltrane Patterns」
       ...COLTRANE_PATTERN_PHRASES,
-      ...COLTRANE_PATTERN_IIV_PHRASES
+      ...COLTRANE_PATTERN_IIV_PHRASES,
+      // 16. ラーゲ・ルンド（Lage Lund）
+      ...LAGE_PHRASES
     ];
 
     // 16分系（16分・3連16分）を含むフレーズか
@@ -3290,7 +3413,7 @@ const AUTUMN_LEAVES_MELODY = [
 
                 if (category !== "ALL") {
                   if (category === "TRIAD" && !cell.cat.includes("Triad") && !cell.cat.includes("Drop")) return false;
-                  if (category === "BEBOP" && !cell.cat.includes("Parker") && !cell.cat.includes("Coltrane") && !cell.cat.includes("Christian") && !cell.cat.includes("Bach") && !cell.cat.includes("V7")) return false;
+                  if (category === "BEBOP" && !cell.cat.includes("Parker") && !cell.cat.includes("Coltrane") && !cell.cat.includes("Christian") && !cell.cat.includes("Lage") && !cell.cat.includes("Bach") && !cell.cat.includes("V7")) return false;
                   if (category === "PENTA" && !cell.cat.includes("Mechanical")) return false;
                 }
                 // Donna Lee由来フレーズは、元のコード種別（ii-Vは2コード）に合う小節にだけ使う
@@ -3307,14 +3430,16 @@ const AUTUMN_LEAVES_MELODY = [
               });
 
               // Barry Harris：6thディミニッシュ・スケールから、その場でラインを作る（表拍にコードトーン）
+              // 実フレーズのうち、そのモードの考え方で弾いているもの（ラーゲ・ルンドなど）も候補に混ぜる
+              const flaggedFor = (flag) => c2Str ? [] : PHRASE_DICTIONARY.filter(c => c[flag] && c.q && c.q.includes(chordQuality(chord1.name)) && !c.q2 && (allow16th || !hasSixteenth(c)));
               if (category === "BH" && !spanNow) {
                 const bhPool = makeBarryHarrisCells(chord1, chord2, !!c2Str, true);
-                if (bhPool.length) pool = bhPool;
+                if (bhPool.length) pool = [...bhPool, ...flaggedFor("bh")];
               }
               // Triad Pair：共通音のない2つのメジャー・トライアドを切り替えるラインを、その場で作る
               if (category === "TP" && !spanNow) {
                 const tpPool = makeTriadPairCells(chord1, chord2, !!c2Str, true);
-                if (tpPool.length) pool = tpPool;
+                if (tpPool.length) pool = [...tpPool, ...flaggedFor("tp")];
               }
               // Minor Scales：メロディックマイナー／ハーモニックマイナーのモードで、その場でラインを作る
               if (category === "MS" && !spanNow) {
@@ -3329,7 +3454,7 @@ const AUTUMN_LEAVES_MELODY = [
                 const focus = (typeof msFocus === "undefined") ? "both" : msFocus;
                 let msPool = makeMinorScaleCells(chord1, chord2, !!c2Str, true, nx, focus);
                 if (!msPool.length && focus !== "both") msPool = makeMinorScaleCells(chord1, chord2, !!c2Str, true, nx, "both");
-                if (msPool.length) pool = msPool;
+                if (msPool.length) pool = [...msPool, ...flaggedFor("ms")];
               }
               if (pool.length === 0) {
                 pool = PHRASE_DICTIONARY.filter(c => (!allow16th ? !hasSixteenth(c) : true) && !c.onlyV7 && !c.onlyMajor && !c.onlyMinor && !c.q && !c.span2);
