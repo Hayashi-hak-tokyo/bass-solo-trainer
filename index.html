@@ -15,6 +15,8 @@
 
   <style>
     .abcjs-css-warning { display: none !important; }
+    #score-wrapper .bar-sel { fill: #2563eb !important; stroke: #2563eb; }
+    #score-wrapper .bar-cur { fill: #b45309 !important; stroke: #b45309; }
     
     /* タイトル・五線・音符・記号をくっきりと濃く描画 */
     .abcjs-title { fill: #0f172a !important; font-weight: 800 !important; font-size: 20px !important; }
@@ -2190,6 +2192,110 @@ const AUTUMN_LEAVES_MELODY = [
       { cat: "MinorScale ATTYA 193", p:["z4","8","8","8","8","8","8"], d:["s10","s6","s4","s6","s10","s12"], q:["dom"], ms:true, hint:"実フレーズ リディアン♭7", authentic:true },
     ];
 
+    // ジム・ホール「Stella by Starlight」とラーゲ・ルンド「Celia」の実フレーズ（ギター版トレーナーから）。単音のものだけを選んだ
+    const HALL_CELIA_PHRASES = [
+      { cat: "Jim Hall Stella 5", p:["trip8","trip8","trip8","8","8","trip8","trip8","trip8","8","8"], d:["s10","s11","s10","s7","s3","s0","s2","s3","s7","s10"], q:["min"], authentic:true },
+      { cat: "Jim Hall Stella 8", p:["z8","8","z8","8","8","8","z8","8"], d:["s14","s10","s9","s7","s12"], q:["dom"], authentic:true },
+      { cat: "Jim Hall Stella 11", p:["z8","8","8","8","8","8","8","8"], d:["s7","s12","s14","s16","s19","s16","s12"], q:["maj"], authentic:true },
+      { cat: "Jim Hall Stella 12", p:["8","8","8","8","8","8","8","8"], d:["s9","s18","s17","s15","s8","s4","s7","s4"], q:["hdim"], q2:["dom"], authentic:true },
+      { cat: "Jim Hall Stella 13", p:["8","8","trip8","trip8","trip8","8","8","z4"], d:["s0","s2","s3","s4","s5","s7","s12"], q:["min"], authentic:true },
+      { cat: "Jim Hall Stella 15", p:["z8","8","8","8","8","8","8","8"], d:["s7","s12","s16","s17","s16","s14","s12"], q:["maj"], authentic:true },
+      { cat: "Jim Hall Stella 16", p:["8","8","8","8","8","8","8","8"], d:["s8","s11","s5","s0","s22","s19","s13","s10"], q:["hdim"], q2:["dom"], authentic:true },
+      { cat: "TriadPair Jim Hall Stella 18", p:["8","8","8","8","8","8","8","8"], d:["s4","s7","s10","s15","s12","s7","s4","s0"], q:["dom"], tp:true, hint:"実フレーズ B+Dm", authentic:true },
+      { cat: "Jim Hall Stella 21", p:["8","8","8","8","8","8","8","8"], d:["s15","s7","s14","s11","s12","s14","s15","s19"], q:["min"], authentic:true },
+      { cat: "Jim Hall Stella 24", p:["trip8","trip8","trip8","8","8","8","8","trip8","trip8","trip8"], d:["s10","s14","s18","s14","s10","s16","s5","s6","s9","s16"], q:["dom"], authentic:true },
+      { cat: "Jim Hall Stella 25", p:["8","8","8","8","trip8","trip8","trip8","8","8"], d:["s11","s7","s12","s3","s4","s7","s14","s11","s7"], q:["maj"], authentic:true },
+      { cat: "Jim Hall Stella 33", p:["8","8","z8","8","8","8","8","8"], d:["s7","s12","s16","s17","s16","s17","s16"], q:["maj"], authentic:true },
+      { cat: "Lage Celia 3", p:["z4","8","8","8","8","8","8"], d:["s7","s9","s17","s14","s10","s7"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 5", p:["4","z8","8","8","8","8","8"], d:["s14","s7","s21","s19","s14","s10"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 9", p:["z4","8","8","8","8","8","8"], d:["s5","s7","s4","s5","s9","s12"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 11", p:["4.","8","8","16","16","8","8"], d:["s7","s2","s7","s9","s7","s4","s6"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 17", p:["z8","8","8","8","8","8","8","8"], d:["s11","s12","s16","s14","s16","s14","s12"], q:["maj"], authentic:true },
+      { cat: "Lage Celia 18", p:["8","8","8","8","8","8","8","8"], d:["s11","s9","s8","s5","s4","s2","s0","s1"], q:["maj"], authentic:true },
+      { cat: "Lage Celia 19", p:["4","8","8","8","8","z8","8"], d:["s8","s12","s17","s21","s22","s20"], q:["dom"], authentic:true },
+      { cat: "Lage Celia 20", p:["z8","8","8","8","8","8","8","8"], d:["s15","s12","s8","s10","s12","s15","s16"], q:["dom"], authentic:true },
+      { cat: "Lage Celia 22", p:["8","8","8","8","8","8","8","8"], d:["s14","s12","s11","s9","s7","s3","s0","s7"], q:["min"], authentic:true },
+      { cat: "Lage Celia 25", p:["8","8","trip8","trip8","trip8","8","8","8","8"], d:["s2","s3","s7","s10","s14","s12","s9","s6","s3"], q:["min"], authentic:true },
+      { cat: "Lage Celia 26", p:["trip8","trip8","trip8","8","8","8","8","8","8"], d:["s13","s15","s13","s12","s10","s8","s4","s3","s1"], q:["dom"], authentic:true },
+      { cat: "Lage Celia 28", p:["8","8","8","8","4.","8"], d:["s2","s3","s7","s10","s9","s7"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 31", p:["z8","8","8","8","8","8","8","8"], d:["s3","s7","s11","s9","s12","s6","s4"], q:["min"], authentic:true },
+      { cat: "Lage Celia 32", p:["8","8","8","8","8","8","8","8"], d:["s7","s6","s5","s4","s10","s12","s9","s5"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 33", p:["4","trip8","trip8","trip8","4","trip8","trip8","trip8"], d:["s16","s12","s7","s6","s8","s10","s14","s17"], q:["maj"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 34", p:["trip8","trip8","trip8","trip8","trip8","trip8","8","8","8","8"], d:["s10","s12","s15","s13","s14","s19","s12","s9","s7","s5"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 39", p:["8","8","8","8","8","8","8","8"], d:["s9","s10","s7","s3","s9","s10","s14","s17"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 41", p:["8","8","8","8","4","8","8"], d:["s3","s7","s10","s14","s19","s14","s17"], q:["min"], authentic:true },
+      { cat: "Lage Celia 46", p:["z8","8","8","8","8","8","8","8"], d:["s7","s9","s12","s11","s14","s9","s12"], q:["maj"], authentic:true },
+      { cat: "Lage Celia 47", p:["8","8","8","8","8","8","8","8"], d:["s11","s9","s7","s5","s4","s3","s2","s0"], q:["maj"], authentic:true },
+      { cat: "Lage Celia 48", p:["8","8","8","8","4.","8"], d:["s9","s10","s11","s12","s5","s3"], q:["dom"], authentic:true },
+      { cat: "Lage Celia 49", p:["8","8","8","8","8","8","8","8"], d:["s4","s8","s10","s12","s13","s15","s17","s16"], q:["dom"], authentic:true },
+      { cat: "Lage Celia 51", p:["8","8","8","8","8","8","trip8","trip8","trip8"], d:["s2","s5","s2","s3","s6","s11","s14","s11","s14"], q:["min"], authentic:true },
+      { cat: "Lage Celia 53", p:["4","8","8","8","8","8","8"], d:["s0","s1","s4","s9","s12","s10","s9"], q:["dom"], authentic:true },
+      { cat: "Lage Celia 54", p:["8","8","8","8","8","8","8","8"], d:["s10","s7","s3","s0","s2","s3","s7","s10"], q:["min"], authentic:true },
+      { cat: "Lage Celia 56", p:["8","8","8","8","8","8","4"], d:["s12","s16","s14","s12","s11","s9","s7"], q:["maj"], authentic:true },
+      { cat: "Lage Celia 57", p:["z8","8","z8","8","8","8","8","8"], d:["s3","s7","s12","s11","s9","s7"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 58", p:["8","8","8","8","4","8","8"], d:["s4","s7","s2","s0","s4","s2","s0"], q:["maj"], authentic:true },
+      { cat: "Lage Celia 60", p:["z8","8","trip8","trip8","trip8","8","8","8","8"], d:["s0","s3","s7","s10","s8","s9","s13","s16"], q:["min"], q2:["min"], authentic:true },
+      { cat: "Lage Celia 61", p:["8","8","8","8","8","8","8","8"], d:["s7","s9","s10","s11","s12","s13","s14","s13"], q:["min"], authentic:true },
+      { cat: "Lage Celia 62", p:["8","8","8","8","8","8","trip8","trip8","trip8"], d:["s17","s15","s14","s12","s10","s7","s8","s12","s15"], q:["dom"], authentic:true },
+      { cat: "Lage Celia 63", p:["8","8","trip8","trip8","trip8","4","trip8","trip8","trip8"], d:["s14","s2","s3","s7","s10","s9","s9","s7","s5"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 67", p:["8","8","8","8","8","8","8","8"], d:["s12","s9","s7","s2","s10","s14","s16","s19"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 70", p:["8","8","8","8","8","8","8","8"], d:["s2","s4","s5","s1","s11","s8","s4","s10"], q:["maj"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 71", p:["8","8","8","8","trip8","trip8","trip8","16","16","z8"], d:["s18","s15","s11","s9","s5","s9","s12","s17","s21"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 85", p:["8","8","trip8","trip8","trip8","4","8","8"], d:["s5","s2","s3","s7","s10","s14","s9","s14"], q:["min"], authentic:true },
+      { cat: "Lage Celia 86", p:["4","trip8","trip8","trip8","4","4"], d:["s21","s16","s14","s10","s9","s10"], q:["dom"], authentic:true },
+      { cat: "Lage Celia 87", p:["z8","8","8","8","8","8","8","8"], d:["s0","s5","s2","s3","s7","s10","s12"], q:["dom"], authentic:true },
+      { cat: "Lage Celia 88", p:["8","8","8","8","8","8","8","8"], d:["s5","s4","s3","s5","s2","s1","s0","s2"], q:["maj"], authentic:true },
+      { cat: "Lage Celia 89", p:["8","8","8","8","8","8","8","8"], d:["s11","s10","s9","s11","s8","s7","s6","s4"], q:["maj"], authentic:true },
+      { cat: "Lage Celia 90", p:["8","8","8","8","8","8","8","8"], d:["s6","s12","s16","s21","s19","s6","s12","s17"], q:["maj"], authentic:true },
+      { cat: "Lage Celia 92", p:["8","8","8","8","8","8","8","8"], d:["s17","s19","s15","s16","s12","s7","s5","s2"], q:["maj"], authentic:true },
+      { cat: "Lage Celia 95", p:["8","8","8","8","8","8","8","8"], d:["s3","s8","s3","s0","s9","s14","s13","s12"], q:["min"], q2:["dom"], authentic:true },
+      { cat: "Lage Celia 96", p:["z8","8","8","8","trip8","trip8","trip8","8","8"], d:["s4","s2","s0","s2","s3","s5","s7","s10"], q:["maj"], q2:["dom"], authentic:true },
+    ];
+
+    // ラーゲ・ルンド「Using Sixth Intervals（The Days of Wine and Roses）」：6度のダブルストップをラインに混ぜる実フレーズ（ギター版から）。
+    // All Mix でたまに出る程度に、選ばれやすさは控えめ（0.5）
+    const LUND_SIXTHS_PHRASES = [
+      {"cat": "Lund Sixths 1", "p": ["z2", "8", "8", "8", "8"], "d": ["s12", "s9", "s4", "s0"], "q": ["dom"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 2", "p": ["4", "8", "8", "z4", "z8", "8"], "d": ["s21", "s23", ["s24", "s16"], ["s17", "s8"]], "q": ["maj"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 3", "p": ["z4", "z8", "4", "4", "8"], "d": ["s9", "s7", "s9"], "q": ["dom"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 4", "p": ["z4", "8", "8", "8", "8", "8", "8"], "d": ["s17", "s13", "s15", "s13", "s12", "s9"], "q": ["min"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 5", "p": ["4", "trip8", "trip8", "trip8", "8", "4", "8"], "d": ["s15", "s12", "s8", "s5", "s12", "s4", "s7"], "q": ["dom"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 6", "p": ["4", "z8", "8", "z4", "8", "8"], "d": [["s15", "s7"], ["s11", "s2"], "s14", ["s12", "s3"]], "q": ["min"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 7", "p": ["z2", "8", "8", "8", "8"], "d": ["s2", "s3", "s6", "s10"], "q": ["min"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 8", "p": ["8", "8", "8", "8", "4", "8", "8"], "d": ["s14", "s11", "s12", "s14", "s16", "s18", "s14"], "q": ["min"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 9", "p": ["z4", "trip8", "trip8", "trip8", "trip4", "trip4", "trip4"], "d": ["s19", "s14", "s10", "s9", "s7", ["s11", "s2"]], "q": ["dom"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 10", "p": ["z4", "8", "4", "8", "8", "8"], "d": ["s15", ["s19", "s12", "s3"], "s10", "s7", "s8"], "q": ["min"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 11", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s7", "s10", "s14", "s17", "s14", "s15", "s19", "s22"], "q": ["min"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 12", "p": ["4", "8", "4.", "8", "8"], "d": ["s14", "s3", "s12", "s10", ["s9", "s0"]], "q": ["dom"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 13", "p": ["z8", "4.", "8", "4."], "d": [["s10", "s2"], "s12", "s14"], "q": ["dom"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 14", "p": ["z8", "4", "4.", "8", "8"], "d": [["s15", "s6"], ["s17", "s9"], "s4", "s7"], "q": ["hdim"], "authentic": true, "w": 0.5, "q2": ["dom"], "six": true},
+      {"cat": "Lund Sixths 15", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s2", "s3", "s5", "s14", "s10", "s7", "s3"], "q": ["min"], "authentic": true, "w": 0.5, "q2": ["dom"], "six": true},
+      {"cat": "Lund Sixths 16", "p": ["4", "8", "4.", "8", "8"], "d": ["s17", "s14", ["s15", "s7"], "s18", ["s19", "s10"]], "q": ["min"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 17", "p": ["z4", "8", "4.", "8", "8"], "d": ["s12", ["s13", "s4"], "s11", "s12"], "q": ["dom"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 18", "p": ["z4", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s16", "s14", "s12", "s11", "s12", "s16", "s19"], "q": ["maj"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 19", "p": ["2", "4.", "8"], "d": [["s12", "s4"], ["s12", "s4"], ["s14", "s6"]], "q": ["dom"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 20", "p": ["z2", "8", "8", "trip8", "trip8", "trip8"], "d": ["s2", "s3", "s6", "s10", "s14"], "q": ["min"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 21", "p": ["8", "4", "4", "4."], "d": ["s12", "s10", ["s15", "s7"], ["s13", "s4"]], "q": ["dom"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 22", "p": ["4.", "8", "4.", "8"], "d": [["s19", "s10"], ["s17", "s9"], ["s14", "s3"], "s10"], "q": ["min"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 23", "p": ["z4", "8", "8", "8", "8", "8", "8"], "d": ["s19", "s15", "s14", "s12", "s10", "s7"], "q": ["min"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 24", "p": ["4", "8", "8", "z8", "8", "4"], "d": ["s11", "s11", ["s9", "s0"], "s9", "s11"], "q": ["min"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 25", "p": ["z2", "z8", "8", "8", "8"], "d": ["s1", "s6", "s9"], "q": ["dom"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 26", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s2", "s5", "s3", "s2", "s7", "s10", "s7", "s8"], "q": ["min"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 27", "p": ["8", "8", "8", "8", "8", "4", "8"], "d": ["s7", "s10", "s14", "s10", "s12", "s14", "s12"], "q": ["min"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 28", "p": ["z4", "4.", "8", "8", "8"], "d": [["s15", "s6"], "s27", "s26", "s25"], "q": ["hdim"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 29", "p": ["z4", "z8", "4.", "8", "8"], "d": [["s21", "s10"], ["s10", "s1"], ["s11", "s2"]], "q": ["dom"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 30", "p": ["z4", "8", "8", "8", "8", "4"], "d": ["s3", "s7", "s5", ["s6", "s4"], "s12"], "q": ["min"], "authentic": true, "w": 0.5, "q2": ["min"], "six": true},
+      {"cat": "Lund Sixths 31", "p": ["4", "4", "4.", "8"], "d": [["s12", "s10"], "s17", "s9", "s12"], "q": ["min"], "authentic": true, "w": 0.5, "q2": ["dom"], "six": true},
+      {"cat": "Lund Sixths 32", "p": ["8", "8", "8", "8", "4", "8", "8"], "d": ["s14", "s12", "s11", "s16", "s9", "s4", "s7"], "q": ["maj"], "authentic": true, "w": 0.5, "six": true},
+      {"cat": "Lund Sixths 33", "p": ["4", "4", "4", "4"], "d": [["s20", "s11"], ["s17", "s8"], ["s14", "s5"], ["s11", "s2"]], "q": ["maj"], "authentic": true, "w": 0.5, "six": true},
+    ];
+
+    // ラーゲ・ルンドの実フレーズのうち、6度のダブルストップを含むもの（ギター版トレーナーの完コピから）
+    const LAGE_SIXTH_PHRASES = [
+      { cat: "Lund Interval 1", p:["8","8","8","8","8","8","8","8"], d:["s12","s7","s12","s15","s19","s24","s27",["s29","s20"]], q:["min"], authentic:true, six:true },
+      { cat: "Lund Interval GD48", p:["4","4","4","8","8"], d:[["s24","s16"],"s13","s12","s10","s9"], q:["dom"], authentic:true, six:true }
+    ];
+
     // 2小節にまたがる ii-V（m7 1小節 → 4度上の7th 1小節）フレーズ。d2 は後半小節の音（基準は ii のルート）
     const IIV_2BAR_PHRASES = [
       { cat: "Parker Donna Lee iiV 2bar 1", p:["8","8","8","8","8","8","8","8"], d:["s17","s11","s12","s15","s19","s22","s26","s29"], p2:["8","8","8","8","8","8","8","8"], d2:["s27","s19","s22","s26","s25","s18","s17","s15"], q:["min"], span2:true, authentic:true, w:DONNA_WEIGHT }, // 原曲5-6小節（Bbm7→Eb7）
@@ -2315,7 +2421,11 @@ const AUTUMN_LEAVES_MELODY = [
       ...COLTRANE_PATTERN_PHRASES,
       ...COLTRANE_PATTERN_IIV_PHRASES,
       // 16. ラーゲ・ルンド（Lage Lund）
-      ...LAGE_PHRASES
+      ...LAGE_PHRASES,
+      // 17. ジム・ホール／ラーゲ・ルンド「Celia」
+      ...HALL_CELIA_PHRASES,
+      ...LAGE_SIXTH_PHRASES,
+      ...LUND_SIXTHS_PHRASES
     ];
 
     // 16分系（16分・3連16分）を含むフレーズか
@@ -2695,6 +2805,57 @@ const AUTUMN_LEAVES_MELODY = [
       return cells;
     };
 
+    // ── 6度のダブルストップ（ラーゲ・ルンドのインターバルのフレーズから）──
+    // 上の声はコードのスケールを順次進行、下の声はそのスケールで6度下（長6度・短6度がスケールどおりに混ざる）。
+    // 形はラーゲの実フレーズ（2声→単音→2声…と交互、裏拍の休符を挟む）と、6度だけで続けて動く形
+    const SIXTH_RATE = 0.08;   // All Mix で6度のダブルストップのラインになる割合
+    const SIXTH_SCALES = { maj: [0, 2, 4, 5, 7, 9, 11], dom: [0, 2, 4, 5, 7, 9, 10], min: [0, 2, 3, 5, 7, 9, 10], hdim: [0, 1, 3, 5, 6, 8, 10], dim: [0, 2, 3, 5, 6, 8, 9, 11] };
+    const SIXTH_SHAPES = [
+      { k: "Lage alt", p: ["8", "8", "z8", "4", "8", "z8", "8"], v: "DSDSD" },        // ラーゲ：2声と単音を交互に（Transcription 3）
+      { k: "Lage alt2", p: ["z8", "8", "z8", "4", "8", "z8", "8"], v: "SDSD" },        // ラーゲ：裏拍の単音から（Transcription 4）
+      { k: "run", p: ["8", "8", "8", "8", "8", "8", "8", "8"], v: "DDDDDDDD" },
+      { k: "run 4", p: ["4", "8", "8", "4", "4"], v: "DDDDD" },
+      { k: "triplet", p: ["trip8", "trip8", "trip8", "8", "8", "4", "z4"], v: "DDDDDD" },
+      { k: "call", p: ["4", "4", "z8", "8", "8", "8"], v: "DDDDD" }
+    ];
+    const sixthLine = (q, n, startOff, dir) => {
+      // スケールの段（ルートからの半音）を並べ、startOff から dir 向きに n 段。下の声は5段下
+      const sc = SIXTH_SCALES[q] || SIXTH_SCALES.dom, lad = [];
+      for (let o = -12; o <= 36; o++) if (sc.includes(((o % 12) + 12) % 12)) lad.push(o);
+      let i = lad.indexOf(startOff); if (i < 0) return null;
+      const out = [];
+      for (let j = 0; j < n; j++) {
+        const ti = i + dir * j; if (ti - 5 < 0 || ti >= lad.length) return null;
+        out.push([lad[ti], lad[ti - 5]]);
+      }
+      return out;
+    };
+    const makeSixthCells = (chord1, chord2, twoChords) => {
+      const cells = [];
+      const q1 = chordQuality(chord1.name);
+      const T = (q) => ({ maj: [0, 4, 7, 11], dom: [0, 4, 7, 10], min: [0, 3, 7, 10], hdim: [0, 3, 6, 10], dim: [0, 3, 6, 9] })[q] || [0, 4, 7, 10];
+      const tones = (q) => { const t = T(q), out = []; for (let o = 12; o <= 26; o++) if (t.includes(o % 12)) out.push(o); return out; };
+      if (twoChords) {
+        const q2 = chordQuality(chord2.name);
+        tones(q1).forEach(s1 => [1, -1].forEach(dir => {
+          const a = sixthLine(q1, 4, s1, dir); if (!a) return;
+          // 後半は chord2 のルート基準。前半の最後の上の声に近いコードトーンから
+          tones(q2).forEach(s2 => {
+            const b = sixthLine(q2, 4, s2, dir); if (!b) return;
+            const d = [...a, ...b].map(([t, l]) => ["s" + t, "s" + l]);
+            cells.push({ cat: `Sixths Lage 2+2`, p: Array(8).fill("8"), d, authentic: true, six: true, hint: "6度のダブルストップ" });
+          });
+        }));
+        return cells.sort(() => Math.random() - 0.5).slice(0, 40);
+      }
+      SIXTH_SHAPES.forEach(sh => tones(q1).forEach(st => [1, -1].forEach(dir => {
+        const line = sixthLine(q1, sh.v.length, st, dir); if (!line) return;
+        const d = line.map(([t, l], j) => sh.v[j] === "D" ? ["s" + t, "s" + l] : "s" + t);
+        cells.push({ cat: `Sixths ${sh.k}`, p: sh.p, d, q: [q1], authentic: true, six: true, hint: `6度のダブルストップ（${dir > 0 ? "上行" : "下行"}）` });
+      })));
+      return cells;
+    };
+
     const hasSixteenth = (cell) => [...cell.p, ...(cell.p2 || [])].some(x => x === "16" || x === "trip16");
 
     // 音価の解決（完コピ譜面・アドリブ生成の両方で共通利用）
@@ -2721,6 +2882,11 @@ const AUTUMN_LEAVES_MELODY = [
       else if (durType === "8") { durBeat = 0.5; abcDur = ""; }
       else if (durType === "16") { durBeat = 0.25; abcDur = "/2"; }
       else if (durType === "32") { durBeat = 0.125; abcDur = "/4"; }
+      else if (durType === "trip4") { // 4分の3連（3つで2拍）
+        durBeat = 2 / 3; abcDur = "2";
+        if (tripCounter === 0) prefix = "(3";
+        tripCounter = (tripCounter + 1) % 3;
+      }
       else if (durType === "ztrip8") { // 3連8分の休符
         isRest = true; durBeat = 1 / 3; abcDur = "z";
         if (tripCounter === 0) prefix = "(3";
@@ -3016,6 +3182,10 @@ const AUTUMN_LEAVES_MELODY = [
             base += Math.max(0, 9 - fret) * 0.4;
             base += Math.max(0, fret - 14) * 0.4;
             if (force !== -1 && s !== force) base += 12;
+            if (n.chordExtra && n.chordExtra.length && !n.fixedTab) {
+              const low = Math.min(...n.chordExtra), lowOk = [0, 1, 2].filter(t => t < s).some(t => { const lf = low - BASS_STRINGS[t]; return lf >= 0 && lf <= 20 && Math.abs(lf - fret) <= 2; });
+              if (!lowOk) base += 20;                 // 下の声を押さえられない弦には置かない
+            }
             if (fret === 0) open = { stringIdx: s, fret: "0", fretNum: 0, free: true, base };
             else fretted.push({ stringIdx: s, fret: String(fret), fretNum: fret, free: false, base });
           }
@@ -3224,6 +3394,43 @@ const AUTUMN_LEAVES_MELODY = [
       const out = [];
       // トライアドのフレーズの一部を、ジャズの実フレーズのリズム（2拍ぶんの型）で弾く
       const onGrid = Math.abs(startAbs - Math.round(startAbs)) < 1e-6;
+      // 6度のダブルストップ：上の声はコードのスケールを順次進行、下の声はそのスケールで6度下（ダイアトニックな6度）
+      if (type === "sixths") {
+        const q = chordQuality(chordName);
+        const SC = { maj: [0, 2, 4, 5, 7, 9, 11], dom: [0, 2, 4, 5, 7, 9, 10], min: [0, 2, 3, 5, 7, 9, 10], hdim: [0, 1, 3, 5, 6, 8, 10], dim: [0, 2, 3, 5, 6, 8, 9, 11] }[q] || [0, 2, 4, 5, 7, 9, 10];
+        const inSc = (m) => SC.includes(cmPcRel(m, r));
+        const ladder = []; for (let m = MIN_BASS_MIDI; m <= 60; m++) if (inSc(m)) ladder.push(m);
+        const RH = len >= 2 - 1e-6
+          ? [["8", "8", "8", "8"], ["4", "8", "8"], ["8", "8", "4"], ["trip8", "trip8", "trip8", "8", "8"], ["z8", "8", "8", "8"], ["4", "4"]]
+          : [["8", "8"], ["trip8", "trip8", "trip8"], ["4"]];
+        const BT = { "8": .5, "4": 1, "trip8": 1 / 3, z8: .5 };
+        const fits = RH.filter(p => Math.abs(p.reduce((a, t) => a + BT[t], 0) - len) < 1e-6);
+        if (onGrid && fits.length) {
+          const rp = fits[Math.floor(rnd() * fits.length)];
+          const k = rp.filter(t => !t.startsWith("z")).length;
+          // 最後の上の声は、直前のメロディに近いコードトーン（3度か5度か7度）
+          const ref = prevMidi !== null ? prevMidi : 48;
+          const cts = ladder.filter(m => m >= 45 && m <= 55 && [T.third, T.fifth, T.sev, 0].includes(cmPcRel(m, r)));
+          if (cts.length) {
+            const end = cts.sort((a, b) => Math.abs(a - ref) - Math.abs(b - ref))[Math.floor(rnd() * Math.min(2, cts.length))];
+            const ei = ladder.indexOf(end), dir = rnd() < 0.5 ? 1 : -1;      // 上から下りてくる／下から上がってくる
+            const tops = []; for (let j = k - 1; j >= 0; j--) tops.push(ladder[ei + dir * j]);
+            if (tops.every(v => v !== undefined)) {
+              let t0 = startAbs, j = 0;
+              rp.forEach(tk => {
+                const d = BT[tk];
+                if (tk.startsWith("z")) { out.push({ abs: t0, dur: d, notes: null }); t0 += d; return; }
+                const top = tops[j++], li = ladder.indexOf(top), low = ladder[li - 5];
+                out.push({ abs: t0, dur: d, notes: (low !== undefined && low >= MIN_BASS_MIDI) ? [top, low] : [top] });
+                t0 += d;
+              });
+              out.style = `フィル：6度のダブルストップ（${dir > 0 ? "上から下りる" : "下から上がる"}。下の声はスケールの6度下）`;
+              return out;
+            }
+          }
+        }
+        type = "bebop";
+      }
       // ビバップ：実フレーズの一節（8分と3連）をそのままのリズムで。直前のメロディから近い高さに置く
       if (type === "bebop") {
         const q = chordQuality(chordName);
@@ -3357,10 +3564,11 @@ const AUTUMN_LEAVES_MELODY = [
       items.forEach((it, i) => {
         const nx = nextAttack(i), nxChord = nx ? nx.chord : null;
         // フィルの種類：ビバップの一節（8分・3連）を中心に
+        // フィルの種類：ビバップの一節（8分・3連）と6度のダブルストップを中心に
         const pickType = () => { const x = rnd();
-          if (level === 1) return x < 0.55 ? "bebop" : x < 0.8 ? "walk" : "triad";
-          if (level === 2) return x < 0.65 ? "bebop" : x < 0.85 ? "triad" : "arp";
-          return x < 0.6 ? "bebop" : x < 0.8 ? "chord" : "triad"; };
+          if (level === 1) return x < 0.45 ? "bebop" : x < 0.7 ? "sixths" : x < 0.85 ? "walk" : "triad";
+          if (level === 2) return x < 0.45 ? "bebop" : x < 0.8 ? "sixths" : x < 0.92 ? "triad" : "arp";
+          return x < 0.4 ? "bebop" : x < 0.8 ? "sixths" : x < 0.9 ? "chord" : "triad"; };
         const prevMel = () => { for (let k = filled.length - 1; k >= 0; k--) if (!filled[k].rest) return filled[k].midi; return null; };
         const pushFill = (fl) => { const g = "f" + (fillNo++);
           fl.forEach(f => filled.push(f.notes ? { abs: f.abs, dur: f.dur, rest: false, midi: f.notes[0], fixedNotes: f.notes, chord: chordAtAbs(f.abs), fill: true, info: { group: g, style: fl.style } }
@@ -3469,7 +3677,7 @@ const AUTUMN_LEAVES_MELODY = [
     };
 
     const CIRCLED = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
-    const BassTab = ({ measures, perLine = 4, startMeasure = 0, curBeat = -1, hideFrets = false, showDegrees = true, showChordInfo = false }) => {
+    const BassTab = ({ measures, perLine = 4, startMeasure = 0, curBeat = -1, hideFrets = false, showDegrees = true, showChordInfo = false, selBar = null, onBarClick = null }) => {
       // 和音の説明：小節ごとに、同じグループ（続けて動かす和音など）をまとめて番号を振る
       const marks = {};
       const legends = measures.map((m, mIdx) => {
@@ -3559,8 +3767,12 @@ const AUTUMN_LEAVES_MELODY = [
               rhythm.forEach(r => { if (isShort(r.dur)) { const g = Math.floor(r.beatPos + 1e-6); (groups[g] = groups[g] || []).push(r); } });
 
               return (
-                <g key={mIdx}>
-                  {isCur && <rect x={mStart + 1} y={TOP - 30} width={measureWidth - 2} height={H - TOP + 26} fill="#fef3c7" opacity="0.45" />}
+                <g key={mIdx} onClick={onBarClick ? () => onBarClick(gIdx) : undefined} style={onBarClick ? { cursor: "pointer" } : undefined}>
+                  <rect x={mStart} y={0} width={measureWidth} height={H} fill="transparent" />
+                  {gIdx === selBar && !isCur && <rect x={mStart + 1} y={TOP - 30} width={measureWidth - 2} height={H - TOP + 26} fill="#bfdbfe" opacity="0.55" rx="6" />}
+                  {isCur && <rect x={mStart + 1} y={TOP - 30} width={measureWidth - 2} height={H - TOP + 26} fill="#fcd34d" opacity="0.5" rx="6" />}
+                  {isCur && <rect x={mStart + 1} y={TOP - 30} width="5" height={H - TOP + 26} fill="#d97706" rx="2" />}
+                  {gIdx === selBar && <text x={mStart + measureWidth - 6} y={H - 2} textAnchor="end" fill="#2563eb" fontSize="10" fontWeight="800" fontFamily="sans-serif">▶ ここから再生</text>}
                   {m.hint && (
                     <text x={mStart + measureWidth - 6} y={TOP - 31} textAnchor="end" fill="#7c3aed" fontSize="10.5" fontWeight="700" fontFamily="sans-serif">{m.hint}</text>
                   )}
@@ -3717,6 +3929,8 @@ const AUTUMN_LEAVES_MELODY = [
       const [isPlaying, setIsPlaying] = useState(false);
       const [playProgress, setPlayProgress] = useState(0);
       const [curBeat, setCurBeat] = useState(-1);           // 再生位置（曲頭からの拍数）
+      const [selBar, setSelBar] = useState(null);           // 押して選んだ小節（そこから再生する）
+      const selRef = useRef(null);
       const [showStaff, setShowStaff] = useState(false);    // 五線譜は初期状態で畳む（TAB主役）
       const [showDegrees, setShowDegrees] = useState(true);
       const [hideFrets, setHideFrets] = useState(false);    // TABを隠して先に音だけ聴く
@@ -3911,7 +4125,7 @@ const AUTUMN_LEAVES_MELODY = [
 
                 if (category !== "ALL") {
                   if (category === "TRIAD" && !cell.cat.includes("Triad") && !cell.cat.includes("Drop")) return false;
-                  if (category === "BEBOP" && !cell.cat.includes("Parker") && !cell.cat.includes("Coltrane") && !cell.cat.includes("Christian") && !cell.cat.includes("Lage") && !cell.cat.includes("Bach") && !cell.cat.includes("V7")) return false;
+                  if (category === "BEBOP" && !cell.cat.includes("Parker") && !cell.cat.includes("Coltrane") && !cell.cat.includes("Christian") && !cell.cat.includes("Lage") && !cell.cat.includes("Hall") && !cell.cat.includes("Bach") && !cell.cat.includes("V7")) return false;
                   if (category === "PENTA" && !cell.cat.includes("Mechanical")) return false;
                 }
                 // Donna Lee由来フレーズは、元のコード種別（ii-Vは2コード）に合う小節にだけ使う
@@ -3933,6 +4147,12 @@ const AUTUMN_LEAVES_MELODY = [
               if (category === "BH" && !spanNow) {
                 const bhPool = makeBarryHarrisCells(chord1, chord2, !!c2Str, true);
                 if (bhPool.length) pool = [...bhPool, ...flaggedFor("bh")];
+              }
+              // 6ths：6度のダブルストップのラインを、その場で作る（ラーゲの実フレーズも混ぜる）
+              // All Mix では、たまに（約8%の小節）6度のダブルストップのラインにする
+              if (category === "ALL" && !spanNow && Math.random() < SIXTH_RATE) {
+                const sixPool = makeSixthCells(chord1, chord2, !!c2Str);
+                if (sixPool.length) pool = sixPool;
               }
               // Triad Pair：共通音のない2つのメジャー・トライアドを切り替えるラインを、その場で作る
               if (category === "TP" && !spanNow) {
@@ -3968,7 +4188,7 @@ const AUTUMN_LEAVES_MELODY = [
               let candidates = [];
 
               pool.forEach(candCell => {
-                const allDegs = [...candCell.d, ...(candCell.d2 || [])];
+                const allDegs = [...candCell.d, ...(candCell.d2 || [])].flat();
                 if (allDegs.some(deg => degrees1[deg] === undefined)) return;        // 計算できない音（範囲外）を含むフレーズは使わない
                 const offs = allDegs.map(deg => degrees1[deg]);
                 const minOff = Math.min(...offs);
@@ -4116,14 +4336,16 @@ const AUTUMN_LEAVES_MELODY = [
                   measureAbc += prefix + abcDur;
                   measureRests.push({ beatPos: measureBeat, dur: durBeat });
                 } else {
-                  const degName = cell.d[noteIdx] || 'R';
+                  const dEntry = cell.d[noteIdx] || 'R';
+                  const degName = Array.isArray(dEntry) ? dEntry[0] : dEntry;              // 2声（ダブルストップ）は上の声が代表
+                  const dyadLows = Array.isArray(dEntry) ? dEntry.slice(1) : [];
                   const offset = degrees[degName] !== undefined ? degrees[degName] : 0;
                   let realMidi = activeRoot + offset;
                   let label = degName.startsWith('s') ? getDegreeLabelFromMidi(realMidi, activeChord) : formatDegreeLabel(degName, cell.isHarm);
 
                   // 小節の最後の音（かつメカニカルやハーモニクスでない通常フレーズ）で、次の小節のコードの主要音と同音になりそうな場合やアプローチ可能な場合、スケール上の隣または半音上下のアプローチノートに調整
                   const isMechPhrase = cell.cat.includes("Mechanical");
-                  if (!cell.isHarm && !isMechPhrase && !cell.authentic && noteIdx === totalNotesInCell - 1 && nextChord1 && measureNotesData.length > 0) {
+                  if (!dyadLows.length && !cell.isHarm && !isMechPhrase && !cell.authentic && noteIdx === totalNotesInCell - 1 && nextChord1 && measureNotesData.length > 0) {
                     const prevNoteMidi = measureNotesData[measureNotesData.length - 1].midi;
                     const nextThird = nextChord1.isMinor || nextChord1.isDim ? 3 : 4;
                     const nextFifth = nextChord1.isDim ? 6 : 7;
@@ -4190,20 +4412,27 @@ const AUTUMN_LEAVES_MELODY = [
 
                   // ベースは実音より1オクターブ高く記譜する移調楽器のため、+12して描画する
                   const writtenMidi = realMidi + 12;
-                  const abcNote = midiToAbcByKey(writtenMidi, currentSong.key, measureAccRef);
-                  measureAbc += prefix + abcNote + abcDur;
-                  if (tiedTail) measureAbc += midiToAbcByKey(writtenMidi, currentSong.key, measureAccRef);
+                  const lowMidis = dyadLows.map(x => activeRoot + (degrees[x] !== undefined ? degrees[x] : 0)).filter(m => m >= MIN_BASS_MIDI && m < realMidi);
+                  if (lowMidis.length) {
+                    const ns = [...lowMidis].sort((a, b) => a - b).map(m => midiToAbcByKey(m + 12, currentSong.key, measureAccRef)).join("") + midiToAbcByKey(writtenMidi, currentSong.key, measureAccRef);
+                    measureAbc += prefix + "[" + ns + "]" + abcDur;
+                  } else {
+                    const abcNote = midiToAbcByKey(writtenMidi, currentSong.key, measureAccRef);
+                    measureAbc += prefix + abcNote + abcDur;
+                    if (tiedTail) measureAbc += midiToAbcByKey(writtenMidi, currentSong.key, measureAccRef);
+                  }
 
                   lineWords += label + " ";
                   if (tiedTail) lineWords += "* "; // タイの後ろ側の音は歌詞（度数）行でスキップして位置を合わせる
 
                   // TAB計算を後回しにしてバッファに保存
-                  const chordOffsets = cell.d.map(deg => (degrees[deg] !== undefined ? degrees[deg] : 0));
+                  const chordOffsets = cell.d.flat().map(deg => (degrees[deg] !== undefined ? degrees[deg] : 0));
                   measureNotesData.push({
                     beatPos: measureBeat,
                     dur: durBeat,
                     label,
                     midi: realMidi,
+                    chordExtra: lowMidis.length ? lowMidis : null,
                     isHarm: !!cell.isHarm,
                     // Minor Scales のラインは使ったスケールのポジション、それ以外はコードから決めた親スケール（メカニカルは使わない）
                     parent: category === "PENTA" ? null : ((cell.msParents && cell.msParents[(c2Str && measureBeat >= 2 - 1e-6) ? 1 : 0]) || parentAt(globalMeasureIdx, measureBeat)),
@@ -4427,6 +4656,24 @@ const AUTUMN_LEAVES_MELODY = [
         });
       }, [systemsData, showStaff]);
 
+      // 曲全体の小節数（小節を押して途中から再生するとき、位置の割合を出すのに使う）
+      const effMeasures = systemsData.reduce((a, s) => a + ((s.tabMeasures && s.tabMeasures.length) || 0), 0);
+      // 五線譜側も、再生中の小節（黄）・選んだ小節（青）の音符に色を付ける
+      const perLineNow = (systemsData[0] && systemsData[0].perLine) || 4;
+      const curBar = isPlaying && curBeat >= 0 ? Math.floor(curBeat / 4) : -1;
+      useEffect(() => {
+        document.querySelectorAll("#score-wrapper .bar-cur, #score-wrapper .bar-sel").forEach(n => n.classList.remove("bar-cur", "bar-sel"));
+        const mark = (bar, cls) => {
+          if (bar == null || bar < 0) return;
+          const sysI = Math.floor(bar / perLineNow), mI = bar % perLineNow;
+          document.querySelectorAll(`#abc-system-${sysI} .abcjs-m${mI}`).forEach(n => n.classList.add(cls));
+        };
+        mark(selBar, "bar-sel");
+        mark(curBar, "bar-cur");
+      }, [curBar, selBar, systemsData, showStaff]);
+      // 曲や生成し直しで、選んだ小節は解除
+      useEffect(() => { setSelBar(null); selRef.current = null; playerRef.current.pendingPct = null; }, [systemsData]);
+
       // 再生中の段が画面外に出たら自動でスクロール（譜面を追いやすく）
       const activeSys = (isPlaying && curBeat >= 0) ? Math.floor(curBeat / 4 / ((systemsData[0] && systemsData[0].perLine) || 4)) : -1;
       useEffect(() => {
@@ -4530,6 +4777,9 @@ const AUTUMN_LEAVES_MELODY = [
             }
             setMixInfo(P.custom ? "独立ミキサー" : "標準ミキサー");
           }
+          if (P.pendingPct != null) {               // 再生前に小節が選ばれていたら、そこから
+            if (P.custom) P.cOffset = P.pendingPct * P.bassBuf.duration;
+          }
           if (P.custom) {
             const startAt = P.cOffset || 0;
             if (!P.started && startAt > 0 && P.timing.setProgress) P.timing.setProgress(startAt / P.bassBuf.duration);
@@ -4539,9 +4789,11 @@ const AUTUMN_LEAVES_MELODY = [
           } else if (!P.started) {
             P.bass.start(); P.piano.start(); P.timing.start();
             P.started = true;
+            if (P.pendingPct != null) { P.bass.seek(P.pendingPct); P.piano.seek(P.pendingPct); P.timing.setProgress(P.pendingPct); }
           } else {
             P.bass.resume(); P.piano.resume(); P.timing.start();
           }
+          P.pendingPct = null;
           setIsPlaying(true);
         } catch (e) {
           console.error("再生の開始に失敗:", e);
@@ -4578,6 +4830,7 @@ const AUTUMN_LEAVES_MELODY = [
       };
 
       const restartPlayback = () => {
+        setSelBar(null); selRef.current = null; playerRef.current.pendingPct = null;
         seekPlayback(0);
         clearHighlights();
         if (!isPlaying) startPlayback();
@@ -4591,7 +4844,19 @@ const AUTUMN_LEAVES_MELODY = [
         clearHighlights();
         setIsPlaying(false);
         setPlayProgress(0);
-        if (loopRef.current) startPlayback();
+        if (loopRef.current) {
+          if (selRef.current != null && effMeasures > 0) P.pendingPct = selRef.current / effMeasures;   // ループは選んだ小節から
+          startPlayback();
+        }
+      };
+
+      // 小節を押す：その小節を選び、そこから再生する（再生中ならすぐそこへ移動）
+      const onBarClick = (g) => {
+        const P = playerRef.current;
+        setSelBar(g); selRef.current = g;
+        const pct = effMeasures > 0 ? g / effMeasures : 0;
+        if (P.primed && P.started) { seekPlayback(pct); setCurBeat(g * 4); }
+        else P.pendingPct = pct;
       };
 
       // 曲・フレーズ・テンポが変わるたびに、再生用のベース／ピアノ2系統のシンセを作り直す（音量変更では作り直さない）
@@ -4966,7 +5231,8 @@ const AUTUMN_LEAVES_MELODY = [
               <div key={idx} id={`system-${idx}`} className="mb-2 last:mb-0">
                 <div id={`abc-system-${idx}`} className="w-full" style={{ display: showStaff ? "block" : "none" }}></div>
                 <BassTab measures={sys.tabMeasures} perLine={sys.perLine || 4} startMeasure={idx * (sys.perLine || 4)}
-                  curBeat={isPlaying ? curBeat : -1} hideFrets={hideFrets} showDegrees={showDegrees} showChordInfo={isCmMode && showChordInfo} />
+                  curBeat={isPlaying ? curBeat : -1} hideFrets={hideFrets} showDegrees={showDegrees} showChordInfo={isCmMode && showChordInfo}
+                  selBar={selBar} onBarClick={onBarClick} />
               </div>
             ))}
             <div id="audio-hidden-paper" style={{ position: 'absolute', top: '-9999px', visibility: 'hidden' }}></div>
