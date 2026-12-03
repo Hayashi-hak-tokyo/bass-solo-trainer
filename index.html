@@ -4003,6 +4003,16 @@ const AUTUMN_LEAVES_MELODY = [
       const [hideFrets, setHideFrets] = useState(false);    // TABを隠して先に音だけ聴く
       const [showChordInfo, setShowChordInfo] = useState(true);   // 和音・フィルの意図（コードメロディのモード）
       const [loopOn, setLoopOn] = useState(false);
+      // 再生ボタンが画面外に出たら、画面下に小さな再生・停止ボタンを出す（長い曲で上まで戻らなくてよい）
+      const ctrlRef = useRef(null);
+      const [ctrlOffscreen, setCtrlOffscreen] = useState(false);
+      useEffect(() => {
+        const el = ctrlRef.current;
+        if (!el || typeof IntersectionObserver === "undefined") return;
+        const io = new IntersectionObserver(([e]) => setCtrlOffscreen(!e.isIntersecting), { threshold: 0 });
+        io.observe(el);
+        return () => io.disconnect();
+      }, []);
       const [playerError, setPlayerError] = useState("");
       const [isPriming, setIsPriming] = useState(false); // 初回再生時の音声生成中
       const [mixInfo, setMixInfo] = useState(""); // 再生方式の表示（独立ミキサー / abcjs標準）
@@ -5252,8 +5262,33 @@ const AUTUMN_LEAVES_MELODY = [
               </div>)}
             </div>
 
+            {/* 追従する再生ボタン：上の再生コントロールが見えない時だけ画面下に出る */}
+            {ctrlOffscreen && (
+              <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-white/95 backdrop-blur border border-slate-200 shadow-lg rounded-full pl-2 pr-4 py-1.5">
+                <button
+                  onClick={() => (isPlaying ? pausePlayback() : startPlayback())}
+                  disabled={!playerReady || isPriming}
+                  title={isPlaying ? "一時停止" : "再生"}
+                  className={`w-11 h-11 flex items-center justify-center rounded-full text-base font-bold shadow-sm ${playerReady ? "bg-amber-500 text-white hover:bg-amber-600" : "bg-slate-100 text-slate-400"}`}
+                >
+                  {isPriming ? "…" : (isPlaying ? "❚❚" : "▶")}
+                </button>
+                <button
+                  onClick={restartPlayback}
+                  disabled={!playerReady}
+                  title="頭から"
+                  className="w-9 h-9 flex items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 text-sm hover:bg-slate-100 disabled:opacity-40"
+                >
+                  ⏮
+                </button>
+                <span className="text-xs font-bold text-slate-600 tabular-nums min-w-[4.5rem] text-center">
+                  {effMeasures > 0 ? `${curBeat >= 0 ? Math.min(effMeasures, Math.floor(curBeat / 4) + 1) : (selBar != null ? selBar + 1 : 1)} / ${effMeasures}小節` : ""}
+                </span>
+              </div>
+            )}
+
             {/* 再生コントロール（Play / Pause、頭出し、ループ、シークバー） */}
-            <div className="flex items-center gap-2">
+            <div ref={ctrlRef} className="flex items-center gap-2">
               <button
                 onClick={() => (isPlaying ? pausePlayback() : startPlayback())}
                 disabled={!playerReady || isPriming}
