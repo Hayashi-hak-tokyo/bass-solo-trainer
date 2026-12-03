@@ -2808,7 +2808,6 @@ const AUTUMN_LEAVES_MELODY = [
     // ── 6度のダブルストップ（ラーゲ・ルンドのインターバルのフレーズから）──
     // 上の声はコードのスケールを順次進行、下の声はそのスケールで6度下（長6度・短6度がスケールどおりに混ざる）。
     // 形はラーゲの実フレーズ（2声→単音→2声…と交互、裏拍の休符を挟む）と、6度だけで続けて動く形
-    const SIXTH_RATE = 0.08;   // All Mix で6度のダブルストップのラインになる割合
     const SIXTH_SCALES = { maj: [0, 2, 4, 5, 7, 9, 11], dom: [0, 2, 4, 5, 7, 9, 10], min: [0, 2, 3, 5, 7, 9, 10], hdim: [0, 1, 3, 5, 6, 8, 10], dim: [0, 2, 3, 5, 6, 8, 9, 11] };
     const SIXTH_SHAPES = [
       { k: "Lage alt", p: ["8", "8", "z8", "4", "8", "z8", "8"], v: "DSDSD" },        // ラーゲ：2声と単音を交互に（Transcription 3）
@@ -2854,6 +2853,69 @@ const AUTUMN_LEAVES_MELODY = [
         cells.push({ cat: `Sixths ${sh.k}`, p: sh.p, d, q: [q1], authentic: true, six: true, hint: `6度のダブルストップ（${dir > 0 ? "上行" : "下行"}）` });
       })));
       return cells;
+    };
+
+    // ── ローインターバル・リミット（LIL）：音程ごとに、下の音がこれより低いと濁る、という限界（実音のMIDI）──
+    // 一般的な表（m2:E3 M2:Eb3 m3:C3 M3/P4:Bb2 TT:B2 P5:Bb1 6度・7度:F2、9度:E2〜D2、10度:C2〜Bb1、オクターブ・12度は制限なし）
+    const LIL = { 1: 52, 2: 51, 3: 48, 4: 46, 5: 46, 6: 47, 7: 34, 8: 41, 9: 41, 10: 41, 11: 41, 12: 0,
+      13: 40, 14: 38, 15: 36, 16: 34, 17: 34, 18: 38, 19: 0, 20: 36, 21: 34, 22: 34, 23: 34, 24: 0 };
+    // 和音のどの2音の組でも、下の音がその音程のリミット以上なら OK
+    const lilOk = (notes) => {
+      const ns = [...notes].sort((a, b) => a - b);
+      for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) {
+        const d = ns[j] - ns[i]; if (d <= 0) continue;
+        const lim = LIL[d > 24 ? ((d - 1) % 12) + 13 : d];
+        if (lim !== undefined && ns[i] < lim) return false;
+      }
+      return true;
+    };
+
+    // ── 和音（ダブルストップ）のアクセント：ラーゲ・ルンドやジャコのように、単音のラインの「ここぞ」という所にだけ和音を足す ──
+    // 選ぶ所：休符の後の入り・休符の前の一撃・長い音・裏拍のシンコペーション・フレーズの最後（1小節に2か所まで）
+    const CHORD_ACCENT_PROB = 0.7;
+    const pickAccentIdx = (p) => {
+      const BT = { "16": .25, "8": .5, "8.": .75, "4": 1, "4.": 1.5, "2": 2, "2.": 3, "1": 4, "2.5": 2.5, "trip8": 1 / 3, "trip16": 1 / 6, "trip4": 2 / 3, "q8": .4 };
+      let t = 0; const ev = [];
+      p.forEach((tk, i) => { const rest = tk.startsWith("z"); const d = BT[rest ? tk.slice(1) : tk] || .5; ev.push({ i, t, d, rest }); t += d; });
+      const notes = ev.filter(e => !e.rest), lastI = notes.length ? notes[notes.length - 1].i : -1;
+      const cands = [];
+      notes.forEach(e => {
+        if (e.d < 0.5 - 1e-6) return;                                   // 16分・3連の速い音には付けない
+        const prevRest = e.i > 0 && ev[e.i - 1].rest, nextRest = e.i < ev.length - 1 && ev[e.i + 1].rest;
+        const off = Math.abs(e.t - Math.round(e.t)) > 1e-6;
+        let sc = 0;
+        if (e.d >= 1 - 1e-6) sc += 2;                                   // 長い音
+        if (prevRest) sc += 1.5;                                        // 休符の後の入り
+        if (nextRest) sc += 1.5;                                        // 休符の前の一撃
+        if (off && (nextRest || e.d >= 0.75)) sc += 1.5;                // 裏拍のシンコペーション
+        if (e.i === lastI) sc += 1;                                     // フレーズの最後
+        if (sc >= 1.5) cands.push({ i: e.i, sc: sc + Math.random() });
+      });
+      return new Set(cands.sort((a, b) => b.sc - a.sc).slice(0, 2).filter(() => Math.random() < CHORD_ACCENT_PROB).map(c => c.i));
+    };
+    // 上の音 top の下に置く音（実音MIDIの配列）。6度（スケールどおり）を中心に、ジャコの10度・ルート＋7度、ラーゲの4度・3度、長い音には3声のシェル
+    const accentLows = (top, chord, root, long) => {
+      const q = chordQuality(chord.name), rel = (m) => ((m - chord.rootPc) % 12 + 12) % 12;
+      const sc = SIXTH_SCALES[q] || SIXTH_SCALES.dom;
+      const T = ({ maj: [0, 4, 7, 11], dom: [0, 4, 7, 10], min: [0, 3, 7, 10], hdim: [0, 3, 6, 10], dim: [0, 3, 6, 9] })[q] || [0, 4, 7, 10];
+      const opts = [];
+      [8, 9].forEach(iv => { if (sc.includes(rel(top - iv))) opts.push({ lows: [top - iv], w: 4, kind: "6度" }); });
+      [15, 16].forEach(iv => { if (rel(top - iv) === 0) opts.push({ lows: [top - iv], w: 2, kind: "10度（ジャコ）" }); });
+      [10, 11].forEach(iv => { if (rel(top - iv) === 0 && T.includes(rel(top))) opts.push({ lows: [top - iv], w: 2, kind: "ルート＋7度" }); });
+      if (T.includes(rel(top - 5))) opts.push({ lows: [top - 5], w: 1, kind: "4度（ラーゲ）" });
+      [3, 4].forEach(iv => { if (T.includes(rel(top - iv))) opts.push({ lows: [top - iv], w: 1, kind: "3度" }); });
+      if (long && T.includes(rel(top)) && rel(top) !== 0) {
+        // 3声：ルート＋（3度か7度）＋上の音
+        for (let b = top - 24; b <= top - 7; b++) if (rel(b) === 0) {
+          const mid = [T[1], T[3]].map(x => { let m = b + x; while (m < b + 3) m += 12; return m; }).find(m => m < top - 2 && m > b + 2 && rel(m) !== rel(top));
+          if (mid) opts.push({ lows: [mid, b], w: 1.5, kind: "3声シェル" });
+        }
+      }
+      const ok = opts.filter(o => o.lows.every(m => m >= MIN_BASS_MIDI) && lilOk([top, ...o.lows]));   // ローインターバル・リミットで濁る形は使わない
+      if (!ok.length) return [];
+      let x = Math.random() * ok.reduce((a, o) => a + o.w, 0);
+      for (const o of ok) { x -= o.w; if (x <= 0) return o.lows; }
+      return ok[0].lows;
     };
 
     const hasSixteenth = (cell) => [...cell.p, ...(cell.p2 || [])].some(x => x === "16" || x === "trip16");
@@ -3320,8 +3382,10 @@ const AUTUMN_LEAVES_MELODY = [
         if (kind === "dbl") below(T.all.filter(x => x !== rel), 3, 9).forEach(v => { if (!out.some(o => o.notes[0] === v)) out.push({ notes: [v], cost: 0, style: "dbl" }); });
         out.push({ notes: [], cost: 3, style: null });   // ハモりを足せないとき
       }
-      if (!out.length) out.push({ notes: [], cost: 0, style: null });
-      return out;
+      // ローインターバル・リミット：低い所で音程が狭くて濁る形は使わない
+      const clean = out.filter(o => lilOk([m, ...o.notes]));
+      if (!clean.length) clean.push({ notes: [], cost: 0, style: null });
+      return clean;
     };
 
     // 再生成のたびに少しずつ違うフィルになるよう、種（seed）付きの乱数を使う
@@ -3421,7 +3485,7 @@ const AUTUMN_LEAVES_MELODY = [
                 const d = BT[tk];
                 if (tk.startsWith("z")) { out.push({ abs: t0, dur: d, notes: null }); t0 += d; return; }
                 const top = tops[j++], li = ladder.indexOf(top), low = ladder[li - 5];
-                out.push({ abs: t0, dur: d, notes: (low !== undefined && low >= MIN_BASS_MIDI) ? [top, low] : [top] });
+                out.push({ abs: t0, dur: d, notes: (low !== undefined && low >= MIN_BASS_MIDI && lilOk([top, low])) ? [top, low] : [top] });
                 t0 += d;
               });
               out.style = `フィル：6度のダブルストップ（${dir > 0 ? "上から下りる" : "下から上がる"}。下の声はスケールの6度下）`;
@@ -3500,7 +3564,7 @@ const AUTUMN_LEAVES_MELODY = [
         for (let k = 0; k < n; k++) {
           if (k === n - 1 && changes && n > 1 && rnd() < 0.6) { out.push({ ...slots[k], notes: [approach(R0)] }); break; }
           const up = ups[k % ups.length];
-          out.push({ ...slots[k], notes: [R0 + up, R0] });
+          out.push({ ...slots[k], notes: lilOk([R0 + up, R0]) ? [R0 + up, R0] : (lilOk([R0 + up + 12, R0]) ? [R0 + up + 12, R0] : [R0]) });
         }
         out.style = `フィル：和音の刻み（ルート＋7度・10度。上の声が動く） ${apText}`;
         return out;
@@ -3900,6 +3964,7 @@ const AUTUMN_LEAVES_MELODY = [
     function App() {
       const [category, setCategory] = useState("ALL");
       const [allow16th, setAllow16th] = useState(false);
+      const [useChords, setUseChords] = useState(false);   // 和音（ダブルストップ）をアクセントに使う
       const [bpm, setBpm] = useState(120);
       const [backingVol, setBackingVol] = useState(70);
       const [isBackingOnly, setIsBackingOnly] = useState(false);
@@ -3911,12 +3976,14 @@ const AUTUMN_LEAVES_MELODY = [
       const cmMode = CM_MODES.find(m => m.id === category) || null;
       const isCmMode = !!cmMode && !!currentSong.melodyBars && !currentSong.isTranscription;
       const [cmSeed, setCmSeed] = useState(1);            // 「再生成」でフィルを変える
+      const [choruses, setChoruses] = useState(1);              // 何コーラス生成するか（完コピ曲以外）
       const [msFocus, setMsFocus] = useState("both");      // Minor Scales：MM・HMのどちらを中心にするか
       const playSong = React.useMemo(() => {
         if (!isCmMode) return currentSong;
-        const cm = arrangeBassChordMelody(currentSong.melodyBars, chords, cmMode.cm, cmSeed);
+        const rep2 = (a) => choruses === 2 ? [...a, ...a] : a;   // 2コーラス：テーマもコードも2回分（フィルは2回目で別のものになる）
+        const cm = arrangeBassChordMelody(rep2(currentSong.melodyBars), rep2(chords), cmMode.cm, cmSeed);
         return { ...currentSong, isTranscription: true, isChordMelody: true, noBacking: true, transcriptionBars: cm.bars, transcriptionTab: cm.tabs, transcriptionInfo: cm.infos };
-      }, [currentSong, category, chords, cmSeed]);
+      }, [currentSong, category, chords, cmSeed, choruses]);
       useEffect(() => {
         if (cmMode && (!currentSong.melodyBars || currentSong.isTranscription)) setCategory("ALL");
       }, [currentSong]);
@@ -3947,8 +4014,13 @@ const AUTUMN_LEAVES_MELODY = [
       const isPrimingRef = useRef(false);
       const volRef = useRef({ vol: 70, backingOnly: false });
 
+      const baseChords = chords, baseMeasureCount = measureCount;
       const generateEtude = () => {
         const currentSong = playSong;   // コードメロディのモードでは、編曲したテーマを完コピと同じ形で扱う
+        // 2コーラス：コード進行を2回並べて、1曲分を続けて生成する（アドリブは小節ごとに作るので2コーラス目は別のフレーズになる）
+        const nCh = (choruses === 2 && (!currentSong.isTranscription || currentSong.isChordMelody)) ? 2 : 1;
+        const chords = nCh === 2 ? [...baseChords, ...baseChords] : baseChords;
+        const measureCount = baseMeasureCount * nCh;
         let genSystems = [];
         let allAudioMelody = "";
         let allComping = "";
@@ -4149,11 +4221,6 @@ const AUTUMN_LEAVES_MELODY = [
                 if (bhPool.length) pool = [...bhPool, ...flaggedFor("bh")];
               }
               // 6ths：6度のダブルストップのラインを、その場で作る（ラーゲの実フレーズも混ぜる）
-              // All Mix では、たまに（約8%の小節）6度のダブルストップのラインにする
-              if (category === "ALL" && !spanNow && Math.random() < SIXTH_RATE) {
-                const sixPool = makeSixthCells(chord1, chord2, !!c2Str);
-                if (sixPool.length) pool = sixPool;
-              }
               // Triad Pair：共通音のない2つのメジャー・トライアドを切り替えるラインを、その場で作る
               if (category === "TP" && !spanNow) {
                 const tpPool = makeTriadPairCells(chord1, chord2, !!c2Str, true);
@@ -4321,8 +4388,11 @@ const AUTUMN_LEAVES_MELODY = [
               let noteIdx = 0;
               let measureBeat = 0;
               let tripCounter = 0;
+              // 和音のスイッチがオンなら、リズムのポイントになる音を選んでおく
+              const chordsOn = (typeof useChords === "undefined") ? false : useChords;
+              const accentIdx = (chordsOn && !cell.isHarm && !cell.cat.includes("Mechanical")) ? pickAccentIdx(cell.p) : new Set();
 
-              cell.p.forEach((durType) => {
+              cell.p.forEach((durType, pIdx) => {
                 const dur = resolveDuration(durType, tripCounter);
                 const { durBeat, abcDur, isRest, prefix, tiedTail } = dur;
                 tripCounter = dur.tripCounter;
@@ -4338,7 +4408,7 @@ const AUTUMN_LEAVES_MELODY = [
                 } else {
                   const dEntry = cell.d[noteIdx] || 'R';
                   const degName = Array.isArray(dEntry) ? dEntry[0] : dEntry;              // 2声（ダブルストップ）は上の声が代表
-                  const dyadLows = Array.isArray(dEntry) ? dEntry.slice(1) : [];
+                  const dyadLows = (Array.isArray(dEntry) && chordsOn) ? dEntry.slice(1) : [];   // 和音オフなら実フレーズの2声も上の声だけ
                   const offset = degrees[degName] !== undefined ? degrees[degName] : 0;
                   let realMidi = activeRoot + offset;
                   let label = degName.startsWith('s') ? getDegreeLabelFromMidi(realMidi, activeChord) : formatDegreeLabel(degName, cell.isHarm);
@@ -4412,7 +4482,10 @@ const AUTUMN_LEAVES_MELODY = [
 
                   // ベースは実音より1オクターブ高く記譜する移調楽器のため、+12して描画する
                   const writtenMidi = realMidi + 12;
-                  const lowMidis = dyadLows.map(x => activeRoot + (degrees[x] !== undefined ? degrees[x] : 0)).filter(m => m >= MIN_BASS_MIDI && m < realMidi);
+                  let lowMidis = dyadLows.map(x => activeRoot + (degrees[x] !== undefined ? degrees[x] : 0)).filter(m => m >= MIN_BASS_MIDI && m < realMidi);
+                  if (tiedTail) lowMidis = [];                                   // タイでつなぐ音は単音のまま
+                  if (lowMidis.length && !lilOk([realMidi, ...lowMidis])) lowMidis = [];   // 実フレーズの2声も、この高さで濁るなら単音
+                  if (!lowMidis.length && !tiedTail && accentIdx.has(pIdx)) lowMidis = accentLows(realMidi, activeChord, activeRoot, durBeat >= 1 - 1e-6);
                   if (lowMidis.length) {
                     const ns = [...lowMidis].sort((a, b) => a - b).map(m => midiToAbcByKey(m + 12, currentSong.key, measureAccRef)).join("") + midiToAbcByKey(writtenMidi, currentSong.key, measureAccRef);
                     measureAbc += prefix + "[" + ns + "]" + abcDur;
@@ -4637,7 +4710,7 @@ const AUTUMN_LEAVES_MELODY = [
 
       useEffect(() => {
         generateEtude();
-      }, [category, allow16th, currentSong, chords, playSong, msFocus]);
+      }, [category, allow16th, currentSong, chords, playSong, msFocus, useChords, choruses]);
 
       // スコア描画
       useEffect(() => {
@@ -4968,7 +5041,7 @@ const AUTUMN_LEAVES_MELODY = [
           if (token !== P.token) return; // より新しい作り直しが始まっていたら破棄
           P.bass = res.bass;
           P.piano = res.piano;
-          P.totalMs = visualObj.millisecondsPerMeasure() * measureCount;
+          P.totalMs = visualObj.millisecondsPerMeasure() * (effMeasures || measureCount);
           P.timing = new window.ABCJS.TimingCallbacks(visualObj, {
             eventCallback: (ev) => {
               if (token !== P.token) return "continue";
@@ -5042,6 +5115,26 @@ const AUTUMN_LEAVES_MELODY = [
                 />
                 <span>16分音符を使用</span>
               </label>
+
+              <label title="ラーゲ・ルンドやジャコのように、リズムのポイント（休符の前後・長い音・シンコペーション）に6度・10度などのダブルストップや3声のシェルを足す" className={`flex items-center gap-2 cursor-pointer text-xs font-bold px-3 py-1.5 rounded-xl border shadow-sm transition ${useChords ? "bg-amber-50 border-amber-300 text-slate-800" : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"}`}>
+                <input
+                  type="checkbox"
+                  checked={useChords}
+                  onChange={(e) => setUseChords(e.target.checked)}
+                  className="w-3.5 h-3.5 text-amber-500 rounded border-slate-300 focus:ring-0 cursor-pointer"
+                />
+                <span>和音（ダブルストップ）</span>
+              </label>
+
+              {!currentSong.isTranscription && (
+                <div title="コード進行を2回続けて生成（2コーラス目は別のフレーズ）" className="flex items-center gap-1 text-xs font-bold text-slate-700 bg-white px-2 py-1 rounded-xl border border-slate-200 shadow-sm">
+                  <span className="px-1">コーラス</span>
+                  {[1, 2].map(n => (
+                    <button key={n} onClick={() => setChoruses(n)}
+                      className={`px-2 py-1 rounded-lg ${choruses === n ? "bg-amber-500 text-white" : "text-slate-500 hover:bg-slate-100"}`}>{n}</button>
+                  ))}
+                </div>
+              )}
 
 
               <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
