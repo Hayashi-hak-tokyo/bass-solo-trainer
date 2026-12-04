@@ -2432,13 +2432,14 @@ const AUTUMN_LEAVES_MELODY = [
       {"cat": "GM251 JulianL 21-4", "p": ["trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8"], "d": ["s9", "s8", "s9", "s10", "s11", "s12", "s13", "s14", "s15", "s16", "s17", "s18"], "q": ["maj"], "authentic": true, "w": 1.5, "hint": "ジュリアン・ラージのII-V-I"}
     ];
     // 藤井慎一「Chord Tone Soloing」（Autumn Leaves・All the Things You Are・F Blues、7th→3rdの接続）
+    // 7th→3rd の接続（ギター版の修正に合わせる）：4度進行の2小節をつなげたまま使う。前のコードの7thが次のコードの3rdへ半音・全音で進む
+    const CT_7TO3_SPAN = [{"cat": "ChordTone 7-3 Cm7-F7", "p": ["4", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s15", "s12", "s10", "s7", "s10", "s7", "s12", "s10"], "p2": ["8", "8", "8", "2.5"], "d2": ["s9", "s5", "s12", "s15"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "7th→3rd：次のコードの3rdへ", "hint2": "7th→3rd：前のコードの7thから"},
+      {"cat": "ChordTone 7-3 F7-Bbmaj7", "p": ["8", "8", "8", "2.5"], "d": ["s16", "s12", "s19", "s22"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s21", "s17", "s16", "s12", "s9", "s12", "s16", "s14"], "q": ["dom"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "7th→3rd：次のコードの3rdへ", "hint2": "7th→3rd：前のコードの7thから"},
+      {"cat": "ChordTone 7-3 Bbmaj7-Ebmaj7", "p": ["8", "8", "8", "8", "8", "8", "4"], "d": ["s16", "s12", "s11", "s7", "s4", "s7", "s11"], "p2": ["4", "8", "4.", "8", "8"], "d2": ["s9", "s5", "s12", "s16", "s14"], "q": ["maj"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "7th→3rd：次のコードの3rdへ", "hint2": "7th→3rd：前のコードの7thから"},
+      {"cat": "ChordTone 7-3 Am7b5-D7", "p": ["4", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s15", "s12", "s10", "s6", "s10", "s6", "s10", "s10"], "p2": ["8", "8", "8", "4.", "8", "8"], "d2": ["s9", "s5", "s12", "s15", "s17", "s15"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "7th→3rd：次のコードの3rdへ", "hint2": "7th→3rd：前のコードの7thから"},
+      {"cat": "ChordTone 7-3 D7-Gm7", "p": ["8", "8", "8", "4.", "8", "8"], "d": ["s4", "s0", "s7", "s10", "s12", "s10"], "p2": ["8", "8", "z4", "z2"], "d2": ["s8", "s5"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "7th→3rd：次のコードの3rdへ", "hint2": "7th→3rd：前のコードの7thから"}];
     const CHORDTONE_PHRASES = [
-      {"cat": "ChordTone AL73 1", "p": ["4", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s15", "s12", "s10", "s7", "s10", "s7", "s12", "s10"], "q": ["min"], "authentic": true, "w": 1.2, "hint": "7th→3rdの接続"},
-      {"cat": "ChordTone AL73 2", "p": ["8", "8", "8", "2.5"], "d": ["s4", "s0", "s7", "s10"], "q": ["dom"], "authentic": true, "w": 1.2, "hint": "7th→3rdの接続"},
-      {"cat": "ChordTone AL73 3", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s16", "s12", "s11", "s7", "s4", "s7", "s11", "s9"], "q": ["maj"], "authentic": true, "w": 1.2, "hint": "7th→3rdの接続"},
-      {"cat": "ChordTone AL73 4", "p": ["z4", "8", "4.", "8", "8"], "d": ["s0", "s7", "s11", "s9"], "q": ["maj"], "authentic": true, "w": 1.2, "hint": "7th→3rdの接続"},
-      {"cat": "ChordTone AL73 5", "p": ["z4", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s12", "s10", "s6", "s10", "s6", "s10", "s10"], "q": ["hdim"], "authentic": true, "w": 1.2, "hint": "7th→3rdの接続"},
-      {"cat": "ChordTone AL73 6", "p": ["8", "8", "8", "4.", "8", "8"], "d": ["s4", "s0", "s7", "s10", "s12", "s10"], "q": ["dom"], "authentic": true, "w": 1.2, "hint": "7th→3rdの接続"},
+      ...CT_7TO3_SPAN,
       {"cat": "ChordTone AL 1", "p": ["4", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s22", "s19", "s15", "s12", "s10", "s7", "s10", "s12"], "q": ["min"], "authentic": true, "w": 1.2, "hint": "コードトーン"},
       {"cat": "ChordTone AL 2", "p": ["4", "8", "4", "8", "4"], "d": ["s16", "s16", "s12", "s12", "s10"], "q": ["dom"], "authentic": true, "w": 1.2, "hint": "コードトーン"},
       {"cat": "ChordTone AL 3", "p": ["8", "8", "8", "4.", "z8", "8"], "d": ["s16", "s12", "s11", "s19", "s16"], "q": ["maj"], "authentic": true, "w": 1.2, "hint": "コードトーン"},
@@ -4422,7 +4423,8 @@ const AUTUMN_LEAVES_MELODY = [
                   const nxParts = nxRaw.split(/\s+/).filter(Boolean);
                   if (nxParts.length !== 1) return false;
                   const nx = parseChord(nxParts[0]);
-                  if (chordQuality(chord1.name) !== 'min' || chordQuality(nx.name) !== 'dom') return false;
+                  const qa = cell.q || ['min'], qb = cell.qNext || ['dom'];   // 既定は ii（m7）→ V7
+                  if (!qa.includes(chordQuality(chord1.name)) || !qb.includes(chordQuality(nx.name))) return false;
                   if ((nx.rootPc - chord1.rootPc + 12) % 12 !== 5) return false;
                 }
                 // 16分音符の許可判定
@@ -4587,7 +4589,7 @@ const AUTUMN_LEAVES_MELODY = [
                 actualRoot1 = spanNow.root;
                 pendingSpan = null;
               } else if (cell.span2) {
-                pendingSpan = { cell: { cat: cell.cat + " (2/2)", p: cell.p2, d: cell.d2, authentic: true, spanTail: true }, root: actualRoot1 };
+                pendingSpan = { cell: { cat: cell.cat + " (2/2)", p: cell.p2, d: cell.d2, authentic: true, spanTail: true, hint: cell.hint2 || null }, root: actualRoot1 };
               }
               // トライアドのフレーズ：音の並びはそのままに、ジャズの実フレーズのリズム（休符・3連・16分・付点）を当てる
               if (!spanNow && !cell.span2 && !cell.isHarm && !cell.tp && !cell.ms && !cell.keepRhythm && (cell.cat.includes("Triad") || cell.cat.includes("Drop")) && Math.random() < TRIAD_RHYTHM_PROB) {
