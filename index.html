@@ -108,7 +108,10 @@
       'A': 9, 'A#': 10, 'Bb': 10, 'B': 11
     };
 
-    const KEY_FLATS = { 'Gm': ['B', 'E'], 'Bb': ['B', 'E'], 'Cm': ['B', 'E', 'A'], 'Eb': ['B', 'E', 'A'], 'Ab': ['B', 'E', 'A', 'D'], 'F': ['B'], 'C': [], 'Am': [] };
+    // Solo Flight（チャーリー・クリスチャン）のコード進行
+    const SF_FORM = ["C6", "C#dim7", "Dm7", "G7", "C6", "C#dim7", "Dm7", "G7",
+      "C Bm", "Am G", "F Em", "Dm A7", "G", "G G7", "C6", "C6"];
+    const KEY_FLATS = { 'Gm': ['B', 'E'], 'Bb': ['B', 'E'], 'Cm': ['B', 'E', 'A'], 'Eb': ['B', 'E', 'A'], 'Ab': ['B', 'E', 'A', 'D'], 'Db': ['B', 'E', 'A', 'D', 'G'], 'F': ['B'], 'C': [], 'Am': [] };
     const KEY_SHARPS = { 'G': ['F'], 'Em': ['F'], 'D': ['F', 'C'], 'Bm': ['F', 'C'], 'A': ['F', 'C', 'G'], 'F#m': ['F', 'C', 'G'], 'E': ['F', 'C', 'G', 'D'], 'C#m': ['F', 'C', 'G', 'D'] };
 
     // チャーリー・パーカー版「Donna Lee」完コピデータ（全3コーラス・96小節：[リズム種別, ト音記号基準MIDI]）
@@ -1194,6 +1197,86 @@ const AUTUMN_LEAVES_MELODY = [
         ]
       },
       {
+        title: "Solo Flight のコード進行", key: "C", measures: 16,
+        chords: SF_FORM
+      },
+      {
+        title: "On Green Dolphin Street", key: "Eb", measures: 32,
+        chords: [
+          "Ebmaj7", "Ebmaj7", "Ebm7", "Ebm7", "F7/Eb", "Emaj7/Eb", "Ebmaj7", "C7",
+          "Fm7", "Bb7alt", "Ebmaj7", "Ebmaj7", "Abm7", "Db7alt", "Gbmaj7", "Fm7 Bb7",
+          "Ebmaj7", "Ebmaj7", "Ebm7", "Ebm7", "F7/Eb", "Emaj7/Eb", "Ebmaj7", "C7",
+          "Fm7 Fm7/Eb", "Dm7b5 G7b9", "Cm7 Cm7/Bb", "Am7b5 D7b9", "Gm7 C7", "Fm7 Bb7", "Eb6", "Fm7 Bb7"
+        ]
+      },
+      {
+        title: "Rhythm Changes in Bb", key: "Bb", measures: 32,
+        chords: [
+          "Bb6 G7", "Cm7 F7", "Bb6 G7", "Cm7 F7", "Fm7 Bb7", "Eb6 Ebm6", "Dm7 G7", "Cm7 F7",
+          "Bb6 G7", "Cm7 F7", "Bb6 G7", "Cm7 F7", "Fm7 Bb7", "Eb6 Ebm6", "Cm7 F7", "Bb6",
+          "D7", "D7", "G7", "G7", "C7", "C7", "F7", "F7",
+          "Bb6 G7", "Cm7 F7", "Bb6 G7", "Cm7 F7", "Fm7 Bb7", "Eb6 Ebm6", "Cm7 F7", "Bb6"
+        ]
+      },
+      {
+        title: "Stella By Starlight", key: "Bb", measures: 32,
+        chords: [
+          "Em7b5", "A7b9", "Cm7", "F7", "Fm7", "Bb7", "Ebmaj7", "Ab7#11",
+          "Bbmaj7", "Em7b5 A7b9", "Dm7", "Bbm7 Eb7", "Fmaj7", "Em7b5 A7b9", "Am7b5", "D7b9",
+          "G7#5", "G7#5", "Cm7", "Cm7", "Ab7#11", "Ab7#11", "Bbmaj7", "Bbmaj7",
+          "Em7b5", "A7b9", "Dm7b5", "G7b9", "Cm7b5", "F7b9", "Bbmaj7", "Bbmaj7"
+        ]
+      },
+      {
+        title: "All of Me", key: "C", measures: 32,
+        chords: [
+          "Cmaj7", "Cmaj7", "E7", "E7", "A7", "A7", "Dm7", "Dm7",
+          "E7", "E7", "Am7", "Am7", "D7", "D7", "Dm7", "G7",
+          "Cmaj7", "Cmaj7", "E7", "E7", "A7", "A7", "Dm7", "Dm7",
+          "Fmaj7", "Fm6", "Em7", "A7", "Dm7", "G7", "C6", "Dm7 G7"
+        ]
+      },
+      {
+        title: "Oleo", key: "Bb", measures: 32,          // リズム・チェンジ（サビはドミナントが2小節ずつ）
+        chords: [
+          "Bbmaj7 G7", "Cm7 F7", "Bbmaj7 G7", "Cm7 F7", "Fm7 Bb7", "Ebmaj7 Ab7", "Dm7 G7", "Cm7 F7",
+          "Bbmaj7 G7", "Cm7 F7", "Bbmaj7 G7", "Cm7 F7", "Fm7 Bb7", "Ebmaj7 Ab7", "Cm7 F7", "Bb6",
+          "D7", "D7", "G7", "G7", "C7", "C7", "F7", "F7",
+          "Bbmaj7 G7", "Cm7 F7", "Bbmaj7 G7", "Cm7 F7", "Fm7 Bb7", "Ebmaj7 Ab7", "Cm7 F7", "Bb6"
+        ]
+      },
+      {
+        title: "Billie's Bounce", key: "F", measures: 12,   // パーカーのブルース
+        chords: [
+          "F7", "Bb7", "F7", "Cm7 F7", "Bb7", "Bdim7", "F7", "Am7 D7",
+          "Gm7", "C7", "F7 D7", "Gm7 C7"
+        ]
+      },
+      {
+        title: "Body and Soul", key: "Db", measures: 32,
+        chords: [
+          "Ebm7 Bb7", "Ebm7 Ab7", "Dbmaj7 Ebm7", "Fm7 Edim7", "Ebm7", "Cm7b5 F7", "Bbm7 Ab7", "Dbmaj7 Bb7",
+          "Ebm7 Bb7", "Ebm7 Ab7", "Dbmaj7 Ebm7", "Fm7 Edim7", "Ebm7", "Cm7b5 F7", "Bbm7 Ab7", "Dbmaj7 A7",
+          "Dmaj7 Em7 F#m7", "Gm7 C7", "F#m7 B7", "Em7 A7", "Dmaj7", "Dm7 G7", "Cmaj7 Ebdim7 Dm7 G7", "C7 B7 Bb7",
+          "Ebm7 Bb7", "Ebm7 Ab7", "Dbmaj7 Ebm7", "Fm7 Edim7", "Ebm7", "Cm7b5 F7", "Bbm7 Ab7", "Dbmaj7"
+        ]
+      },
+      {
+        title: "Inner Urge", key: "C", measures: 24,     // 調号なしで表記。前半は4小節ずつ、後半は1小節ずつ短3度下へ
+        chords: [
+          "F#m7b5", "F#m7b5", "F#m7b5", "F#m7b5", "Fmaj7#11", "Fmaj7#11", "Fmaj7#11", "Fmaj7#11",
+          "Ebmaj7#11", "Ebmaj7#11", "Ebmaj7#11", "Ebmaj7#11", "Dbmaj7#11", "Dbmaj7#11", "Dbmaj7#11", "Dbmaj7#11",
+          "Emaj7", "Dbmaj7", "Dmaj7", "Bmaj7", "Cmaj7", "Amaj7", "Bb7#11", "Gmaj7"
+        ]
+      },
+      {
+        title: "Sunny", key: "Am", measures: 16,
+        chords: [
+          "Am7", "Gm7 C7", "Fmaj7", "Bm7b5 E7", "Am7", "Gm7 C7", "Fmaj7", "Bm7b5 E7",
+          "Am7", "C7", "Fmaj7", "Bb7", "Bm7b5", "E7", "Am7", "Bm7b5 E7"
+        ]
+      },
+      {
         title: "Giant Steps", key: "C", measures: 16,
         chords: [
           "Bmaj7 D7", "Gmaj7 Bb7", "Ebmaj7", "Am7 D7",
@@ -1225,12 +1308,12 @@ const AUTUMN_LEAVES_MELODY = [
       const match = chordStr.match(/^[A-G][#b]?/);
       const root = match ? match[0] : 'C';
       const rootPc = PITCH_CLASSES[root] || 0;
-      const type = chordStr.substring(root.length);
+      const type = chordStr.substring(root.length).split('/')[0];   // 分数コードのベース音は無視
       
-      const isMinor = type.includes('m') && !type.includes('maj');
-      const isMajor = type.includes('maj') || type.includes('M7') || type.includes('△') || type === '';
-      const isDim = type.includes('dim') || type.includes('m7b5');
-      const isV7 = type.includes('7') && !isMinor && !isMajor && !isDim;
+      const isMinor = type.includes('m') && !type.includes('maj') && !type.includes('dim');
+      const isDim = type.includes('dim') || type.includes('m7b5') || type.includes('°');
+      const isMajor = !isDim && (type.includes('maj') || type.includes('M7') || type.includes('△') || type === '' || (type === '6' || type === '69' || type === '6/9'));
+      const isV7 = (type.includes('7') || /^(9|11|13)/.test(type)) && !isMinor && !isMajor && !isDim;
 
       let roots = [];
       for (let oct of [1, 2, 3]) { 
@@ -1247,12 +1330,12 @@ const AUTUMN_LEAVES_MELODY = [
     // コード種別（フレーズの適合判定用）: maj / dom / min / hdim(m7b5) / dim
     const chordQuality = (name) => {
       const m = String(name || '').match(/^[A-G][#b]?/);
-      const t = String(name || '').substring(m ? m[0].length : 0);
+      const t = String(name || '').substring(m ? m[0].length : 0).split('/')[0];
       if (t.includes('dim')) return 'dim';
       if (t.includes('m7b5') || t.includes('ø')) return 'hdim';
       if (t.includes('maj') || t.includes('M7') || t.includes('△')) return 'maj';
       if (t.includes('m')) return 'min';
-      if (t.includes('7')) return 'dom';
+      if (t.includes('7') || /^(9|11|13)/.test(t)) return 'dom';
       return 'maj';
     };
 
@@ -2551,6 +2634,7 @@ const AUTUMN_LEAVES_MELODY = [
       {"cat": "Triad Book 15", "p": ["z8", "8", "8", "8", "4", "8", "8"], "d": ["s12", "s7", "s4", "s10", "s12", "s9"], "q": ["dom"], "authentic": true, "w": 1.2, "hint": "ガイドトーン：3 → 次のコードの7へ", "keepRhythm": true}
     ];
 
+
     const PHRASE_DICTIONARY = [
       // 1. トライアド＆展開形 (4拍目を8分で動かす)
       { cat: "Triad Root",        p: ["8","8", "8","8", "8","8", "8","8"], d: ['R', '3', '5', '3', '5', 'R8', '38', 'R8'] },
@@ -3556,7 +3640,85 @@ const AUTUMN_LEAVES_MELODY = [
     const CM_DUR_NAME = { 0.25: "16", 0.5: "8", 1: "4", 1.5: "4.", 2: "2", 3: "2.", 3.5: "2..", 4: "1" };
     const CM_BEATS = { "16": .25, "8": .5, "4": 1, "4.": 1.5, "2": 2, "2.": 3, "2..": 3.5, "1": 4, z16: .25, z8: .5, z4: 1, z2: 2, z1: 4 };
     const cmPcRel = (m, r) => ((m - r) % 12 + 12) % 12;
-    const cmChordAt = (chordStr, beat) => { const parts = String(chordStr || "").split(/\s+/).filter(Boolean); return parts.length === 2 && beat >= 2 ? parts[1] : parts[0]; };
+    // 1小節のコードを拍で分ける：1つ→4拍、2つ→2拍ずつ、3つ→2・1・1拍、4つ→1拍ずつ
+    const barChordSegs = (chordRaw) => {
+      const parts = String(chordRaw || "").split(/\s+/).filter(Boolean).slice(0, 4);
+      const lens = parts.length === 4 ? [1, 1, 1, 1] : parts.length === 3 ? [2, 1, 1] : parts.length === 2 ? [2, 2] : [4];
+      let b = 0;
+      return parts.map((nm, i) => { const seg = { name: nm, chord: parseChord(nm), b0: b, b1: b + lens[i] }; b += lens[i]; return seg; });
+    };
+    const segIndexAt = (chordRaw, beat) => {
+      const segs = barChordSegs(chordRaw);
+      const i = segs.findIndex(sg => beat < sg.b1 - 1e-6);
+      return i < 0 ? Math.max(0, segs.length - 1) : i;
+    };
+    // 1小節に3〜4コードあるとき：拍頭にガイドトーン（3度・7度）を置き、前の音から半音・全音でつなぐライン。
+    // 1拍のコードは「ガイドトーン＋コードトーン」か「ガイドトーン＋次のガイドトーンへの半音アプローチ」、2拍のコードはアルペジオ
+    const makeMultiChordCell = (segs, nextRaw) => {
+      const tonesOf = (ch) => {
+        const q = chordQuality(ch.name);
+        const third = (ch.isMinor || ch.isDim) ? 3 : 4;
+        const fifth = (q === "dim" || q === "hdim") ? 6 : (/aug|\+|#5/.test(ch.name) ? 8 : 7);
+        const seventh = q === "dim" ? 9 : (q === "maj" ? (/6/.test(ch.name) && !/maj7/.test(ch.name) ? 9 : 11) : 10);
+        return { r: ch.rootPc, third, fifth, seventh };
+      };
+      const nearestPc = (pc, ref, lo = 36, hi = 60) => {
+        let best = null;
+        for (let m = lo; m <= hi; m++) if (((m % 12) + 12) % 12 === ((pc % 12) + 12) % 12) { if (best === null || Math.abs(m - ref) < Math.abs(best - ref)) best = m; }
+        return best;
+      };
+      const guide = (ch, ref) => { const t = tonesOf(ch); const a = nearestPc(t.r + t.third, ref), b = nearestPc(t.r + t.seventh, ref);
+        return Math.abs(a - ref) <= Math.abs(b - ref) ? a : b; };
+      const ctList = (ch) => { const t = tonesOf(ch); return [0, t.third, t.fifth, t.seventh].map(iv => t.r + iv); };
+      const nextChord = nextRaw ? parseChord(String(nextRaw).split(/\s+/).filter(Boolean)[0]) : null;
+      const base = 36 + segs[0].chord.rootPc;               // オフセットの基準（1つ目のコードのルート）
+      let cur = guide(segs[0].chord, 45);                    // 最初は A2 あたり（D弦・G弦の低いポジション）のガイドトーンから
+      const p = [], ms = [];
+      segs.forEach((sg, i) => {
+        const len = sg.b1 - sg.b0;
+        const ch = sg.chord;
+        const nx = segs[i + 1] ? segs[i + 1].chord : nextChord;
+        const gt = i === 0 ? cur : guide(ch, cur);
+        const nextGt = nx ? guide(nx, gt) : null;
+        const cts = ctList(ch);
+        if (len === 1) {
+          const r = Math.random();
+          if (nextGt !== null && Math.abs(nextGt - gt) >= 2 && r < 0.45) {
+            // 次のガイドトーンへ半音で入る
+            const ap = nextGt + (nextGt > gt ? -1 : 1);
+            p.push("8", "8"); ms.push(gt, ap);
+          } else if (r < 0.7) {
+            // 3連：ガイドトーンからコードトーンを2つ（次のコードの方向へ）
+            const dir = nextGt !== null ? Math.sign(nextGt - gt) || 1 : 1;
+            const a = nearestPc(cts.find(pc => (((pc - gt) % 12) + 12) % 12 !== 0 && (((pc - gt) * dir % 12) + 12) % 12 <= 4) ?? cts[2], gt + dir * 3);
+            const b = nearestPc(cts.find(pc => ((pc - a) % 12 + 12) % 12 !== 0 && ((pc - gt) % 12 + 12) % 12 !== 0) ?? cts[0], a + dir * 3);
+            p.push("trip8", "trip8", "trip8"); ms.push(gt, a, b);
+          } else {
+            // ガイドトーン＋近いコードトーン
+            const other = cts.map(pc => nearestPc(pc, gt)).filter(m => m !== gt).sort((x, y) => Math.abs(x - (nextGt ?? gt)) - Math.abs(y - (nextGt ?? gt)))[0];
+            p.push("8", "8"); ms.push(gt, other);
+          }
+        } else {
+          // 2拍以上：ガイドトーンから上か下へアルペジオ（次のコードのガイドトーンへ向かう向き）
+          const dir = nextGt !== null && nextGt < gt - 2 ? -1 : 1;
+          const seq = [gt]; let m = gt;
+          const n = len >= 4 ? 8 : 4;
+          while (seq.length < n) {
+            const cand = [];
+            for (let k = 1; k <= 5; k++) { const x = m + dir * k; if (cts.some(pc => ((x - pc) % 12 + 12) % 12 === 0)) { cand.push(x); break; } }
+            m = cand.length ? cand[0] : m + dir * 2;
+            if (m > 60 || m < 33) { m = m > 60 ? m - 12 : m + 12; }
+            seq.push(m);
+          }
+          if (nextGt !== null) seq[seq.length - 1] = nextGt + (nextGt > seq[seq.length - 2] ? -1 : 1);   // 最後は次のガイドトーンへの半音アプローチ
+          seq.forEach(x => { p.push("8"); ms.push(x); });
+        }
+        cur = ms[ms.length - 1];
+      });
+      return { cat: "MultiChord", multi: true, authentic: true, p, d: ms.map(m => "s" + (m - base)), hint: "ガイドトーン（3・7）" };
+    };
+
+    const cmChordAt = (chordStr, beat) => { const segs = barChordSegs(chordStr); return segs.length ? segs[segIndexAt(chordStr, beat)].name : chordStr; };
     const cmTones = (name) => {
       const q = chordQuality(name);
       const third = (q === "min" || q === "hdim" || q === "dim") ? 3 : 4;
@@ -3841,7 +4003,7 @@ const AUTUMN_LEAVES_MELODY = [
         });
       });
       // コードの変わり目（小節頭・2コードの小節の3拍目）をまたぐ音は分けて弾き直す
-      const cuts = []; for (let bi = 0; bi < nBars; bi++) { cuts.push(bi * 4); if (String(chordList[bi] || "").split(/\s+/).filter(Boolean).length === 2) cuts.push(bi * 4 + 2); }
+      const cuts = []; for (let bi = 0; bi < nBars; bi++) { barChordSegs(chordList[bi] || "C").forEach(sg => cuts.push(bi * 4 + sg.b0)); }
       const split = [];
       items.forEach(it => {
         let s = it.abs; const e = it.abs + it.dur;
@@ -4067,7 +4229,7 @@ const AUTUMN_LEAVES_MELODY = [
                   {m.hint && (() => {
                     // コード名にかぶらない幅に収める（長いときは「…」で切り、全文は長押し／ホバーで）
                     const cw = (s) => [...s].reduce((a, ch) => a + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 10.5 : 6.2), 0);
-                    const chordTxt = (m.chord || "").split(/\s+/).filter(Boolean).length === 2 ? "" : (m.chord || "");
+                    const chordTxt = (m.chord || "").split(/\s+/).filter(Boolean).length >= 2 ? "" : (m.chord || "");
                     const avail = measureWidth - 14 - (chordTxt ? chordTxt.length * 9.5 + 12 : 0);
                     let txt = m.hint;
                     if (cw(txt) > avail) { const arr = [...txt]; while (arr.length > 1 && cw(arr.join("") + "…") > avail) arr.pop(); txt = arr.join("") + "…"; }
@@ -4076,10 +4238,10 @@ const AUTUMN_LEAVES_MELODY = [
                     );
                   })()}
                   <text x={mStart + 8} y={TOP - 22} fill="#0f172a" fontSize="15" fontWeight="800" fontFamily="sans-serif">
-                    {(m.chord || "").split(/\s+/).filter(Boolean).length === 2 ? "" : m.chord}
+                    {(m.chord || "").split(/\s+/).filter(Boolean).length >= 2 ? "" : m.chord}
                   </text>
-                  {(m.chord || "").split(/\s+/).filter(Boolean).length === 2 && (m.chord.split(/\s+/).filter(Boolean)).map((c, ci) => (
-                    <text key={ci} x={xOf(mStart, ci * 2) - 10} y={TOP - 22} fill="#0f172a" fontSize="15" fontWeight="800" fontFamily="sans-serif">{c}</text>
+                  {(m.chord || "").split(/\s+/).filter(Boolean).length >= 2 && barChordSegs(m.chord).map((sg, ci, all) => (
+                    <text key={ci} x={xOf(mStart, sg.b0) - (all.length >= 3 ? 6 : 10)} y={TOP - 22} fill="#0f172a" fontSize={all.length >= 3 ? 12 : 15} fontWeight="800" fontFamily="sans-serif">{sg.name}</text>
                   ))}
 
                   {(m.notes || []).map((n, nIdx) => {
@@ -4276,7 +4438,7 @@ const AUTUMN_LEAVES_MELODY = [
         let prevTabState = null;   // 直前の音の運指状態（弦・フレット・ボックス）。小節をまたいだボックス連結に使う
         // 7ポジション・システム：小節（前半・後半）ごとの親スケール
         const parentPlan = planParents(chords);
-        const parentAt = (bi, beat) => { const pp = parentPlan[bi] || []; return (beat >= 2 - 1e-6 && pp[1]) ? pp[1] : (pp[0] || null); };
+        const parentAt = (bi, beat) => { const pp = parentPlan[bi] || []; const k = segIndexAt(chords[bi], beat); return pp[k] || pp[0] || null; };
         let pendingSpan = null;    // 2小節フレーズ（ii-V）の後半小節。次の小節で強制的に使う
 
         const perLine = currentSong.measuresPerLine || 4;   // 1段あたりの小節数（曲ごとに変更可）
@@ -4330,6 +4492,9 @@ const AUTUMN_LEAVES_MELODY = [
             const [c1Str, c2Str] = chordRaw.split(/\s+/).filter(Boolean);
             const chord1 = parseChord(c1Str);
             const chord2 = c2Str ? parseChord(c2Str) : chord1;
+            const barSegs = barChordSegs(chordRaw);
+            const isMultiBar = barSegs.length >= 3;           // 1小節に3〜4コード
+            const chordAtBeat = (bt) => barSegs[segIndexAt(chordRaw, bt)].chord;
 
             let measureAbc = `"${chordRaw}"`;
             let measureTabNotes = [];
@@ -4360,7 +4525,7 @@ const AUTUMN_LEAVES_MELODY = [
                 const prevEv = evIdx > 0 ? barEvents[evIdx - 1] : (prevBarEv ? prevBarEv[prevBarEv.length - 1] : null);
                 const isTieTail = hasTie(prevEv);
 
-                const activeChord = measureBeat < 2 - 1e-6 ? chord1 : chord2;
+                const activeChord = isMultiBar ? chordAtBeat(measureBeat) : (measureBeat < 2 - 1e-6 ? chord1 : chord2);
 
                 if (isRest) {
                   measureAbc += prefix + abcDur;
@@ -4487,6 +4652,8 @@ const AUTUMN_LEAVES_MELODY = [
                 if (!msPool.length && focus !== "both") msPool = makeMinorScaleCells(chord1, chord2, !!c2Str, true, nx, "both");
                 if (msPool.length) pool = [...msPool, ...flaggedFor("ms")];
               }
+              // 1小節に3〜4コード：拍ごとのコードに合わせたガイドトーンのラインだけを使う
+              if (isMultiBar && !spanNow) pool = [0, 1, 2].map(() => makeMultiChordCell(barSegs, chords[globalMeasureIdx + 1]));
               if (pool.length === 0) {
                 pool = PHRASE_DICTIONARY.filter(c => (!allow16th ? !hasSixteenth(c) : true) && !c.onlyV7 && !c.onlyMajor && !c.onlyMinor && !c.q && !c.span2);
               }
@@ -4602,7 +4769,7 @@ const AUTUMN_LEAVES_MELODY = [
 
               // 1小節内に2つ目のコードがある場合、前半の最後の音から同音を避けて半音・全音で繋がるオクターブを選択
               let actualRoot2 = actualRoot1;
-              if (c2Str) {
+              if (c2Str && !cell.multi) {
                 // 拍で前半・後半に分ける（音の数の半分ではなく、3拍目の頭から後半）
                 const noteBeats = [];
                 { let bt = 0, tc = 0; cell.p.forEach(dt => { const r = resolveDuration(dt, tc); tc = r.tripCounter; if (!r.isRest) noteBeats.push(bt); bt += r.durBeat; }); }
@@ -4644,8 +4811,8 @@ const AUTUMN_LEAVES_MELODY = [
                 tripCounter = dur.tripCounter;
 
                 
-                const activeChord = measureBeat < 2 - 1e-6 ? chord1 : chord2;
-                const activeRoot = measureBeat < 2 - 1e-6 ? actualRoot1 : actualRoot2;
+                const activeChord = cell.multi ? chordAtBeat(measureBeat) : (measureBeat < 2 - 1e-6 ? chord1 : chord2);
+                const activeRoot = cell.multi ? actualRoot1 : (measureBeat < 2 - 1e-6 ? actualRoot1 : actualRoot2);
                 const degrees = getChordDegrees(activeChord);
 
                 if (isRest) {
@@ -4915,7 +5082,7 @@ const AUTUMN_LEAVES_MELODY = [
             // ドミナント7で弾いた音がオルタードやHM派生のスケールなら、その名前を出す（実フレーズ・完コピも含む）
             let barHint = cell && cell.hint ? cell.hint : null;
             if (!barHint && !currentSong.noDegrees) {
-              const segs = c2Str ? [[chord1, 0, 2], [chord2, 2, 4]] : [[chord1, 0, 4]];
+              const segs = barSegs.map(sg => [sg.chord, sg.b0, sg.b1]);
               const names = [];
               segs.forEach(([ch, b0, b1]) => {
                 if (!ch || chordQuality(ch.name) !== "dom") return;
@@ -4928,13 +5095,18 @@ const AUTUMN_LEAVES_MELODY = [
               });
               if (names.length) barHint = names.join(" ／ ");
             }
+            // ポジション名が近すぎて重なるとき（3〜4コードの小節など）は、後ろの方を出さない
+            { let lastB = -9; measureTabNotes.filter(n => n.isMain && n.posLabel).sort((x, y) => x.beatPos - y.beatPos).forEach(n => {
+                if (n.beatPos - lastB < 1.5 - 1e-6) { n.posLabel = null; n.posFull = null; } else lastB = n.beatPos; }); }
             tabMeasures.push({ chord: chordRaw, notes: measureTabNotes, rests: measureRests, tieTails: measureTieTails, hint: barHint });
             
             let compAccRef = {};
             const v1 = getPianoVoicing(chord1, currentSong.key, compAccRef);
             const v2 = c2Str ? getPianoVoicing(chord2, currentSong.key, compAccRef) : v1;
             // 伴奏なしの曲はピアノ声部を休符にする（音声の仕組みはそのまま）
-            allComping += currentSong.noBacking ? "z8 | " : `${v1} ${v2} | `;
+            // 3〜4コードの小節は、拍の長さに合わせて和音を置く（1拍＝4分音符）
+            const vMulti = isMultiBar ? barSegs.map(sg => getPianoVoicing(sg.chord, currentSong.key, compAccRef).replace(/\]4$/, "]" + (2 * (sg.b1 - sg.b0)))).join(" ") : null;
+            allComping += currentSong.noBacking ? "z8 | " : (vMulti ? `${vMulti} | ` : `${v1} ${v2} | `);
           });
 
           genSystems.push({
