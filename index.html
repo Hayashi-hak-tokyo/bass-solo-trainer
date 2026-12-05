@@ -1277,6 +1277,24 @@ const AUTUMN_LEAVES_MELODY = [
         ]
       },
       {
+        title: "All the Things You Are", key: "Ab", measures: 36,   // A(8)–A'(8)–B(8)–A''(12)
+        chords: [
+          "Fm7", "Bbm7", "Eb7", "Abmaj7", "Dbmaj7", "Dm7 G7", "Cmaj7", "Cmaj7",
+          "Cm7", "Fm7", "Bb7", "Ebmaj7", "Abmaj7", "Am7 D7", "Gmaj7", "Gmaj7",
+          "Am7", "D7", "Gmaj7", "Gmaj7", "F#m7b5", "B7", "Emaj7", "C7#5",
+          "Fm7", "Bbm7", "Eb7", "Abmaj7", "Dbmaj7", "Dbm7", "Cm7", "Bdim7", "Bbm7", "Eb7", "Abmaj7", "Gm7b5 C7"
+        ]
+      },
+      {
+        title: "Misty", key: "Eb", measures: 32,          // A–A–B–A（Erroll Garner）。最後は頭に戻るターンアラウンド
+        chords: [
+          "Ebmaj7", "Bbm7 Eb7", "Abmaj7", "Abm7 Db7", "Ebmaj7 Cm7", "Fm7 Bb7", "Gm7 C7", "Fm7 Bb7",
+          "Ebmaj7", "Bbm7 Eb7", "Abmaj7", "Abm7 Db7", "Ebmaj7 C7", "Fm7 Bb7", "Eb6", "Eb6",
+          "Bbm7", "Eb7", "Abmaj7", "Abmaj7", "Am7", "D7", "Gm7 C7", "Fm7 Bb7",
+          "Ebmaj7", "Bbm7 Eb7", "Abmaj7", "Abm7 Db7", "Ebmaj7 Cm7", "Fm7 Bb7", "Eb6", "Fm7 Bb7"
+        ]
+      },
+      {
         title: "Giant Steps", key: "C", measures: 16,
         chords: [
           "Bmaj7 D7", "Gmaj7 Bb7", "Ebmaj7", "Am7 D7",
@@ -2722,6 +2740,276 @@ const AUTUMN_LEAVES_MELODY = [
       ...CHORDTONE_PHRASES,
       ...TRIAD_BOOK_PHRASES
     ];
+    // ── ギター版のフレーズ整理（2026-12-05）に合わせる ──
+    //  ・完コピ由来のストックで、ii（m7／m7♭5）→4度上のV7と続く2小節は、ひとかたまりの2小節フレーズ（span2）にまとめ、元の1小節フレーズは外す
+    //  ・ジャズ・ギター・マガジンの譜例（ジョー・パス「Softly」の分析、神フレーズ、循環コードのコードトーン、ウェスの裏ii–V、クリスチャンのブルース）
+    //  ・パーカーのテーマ（Billie's Bounce・Confirmation・Moose The Mooche・Scrapple From The Apple・Chasin' The Bird）、ラーゲ「How Deep Is The Ocean」
+    //  ・実フレーズの説明を「誰の・何の考え方か」に書き直し
+    const GUITAR_SYNC_REMOVE = new Set(["Parker Donna Lee 5", "Parker Donna Lee 6", "Parker Donna Lee 15", "Parker Donna Lee 16", "Parker Donna Lee 21", "Parker Donna Lee 22", "Parker Donna Lee 37", "Parker Donna Lee 38", "Parker Donna Lee 47", "Parker Donna Lee 48", "Parker Donna Lee 53", "Parker Donna Lee 54", "Parker Donna Lee 79", "Parker Donna Lee 80", "Parker Donna Lee 85", "Parker Donna Lee 86", "Parker Donna Lee iiV 2bar 1", "Parker Donna Lee iiV 2bar 2", "Parker Donna Lee iiV 2bar 3", "Parker Donna Lee iiV 2bar 4", "Parker Donna Lee iiV 2bar 5", "Christian Solo Flight 3", "Christian Solo Flight 4", "Christian Solo Flight 7", "Christian Solo Flight 8", "Christian Solo Flight 19", "Christian Solo Flight 20", "Christian Solo Flight 23", "Christian Solo Flight 24", "Christian Solo Flight 35", "Christian Solo Flight 36", "Christian Solo Flight 39", "Christian Solo Flight 40", "Christian Solo Flight 67", "Christian Solo Flight 68", "Christian Solo Flight 71", "Christian Solo Flight 85", "Lage ATTYA 36", "Lage ATTYA 164", "Lage ATTYA 128", "Lage ATTYA 144", "Lage ATTYA 131", "Lage ATTYA 28", "Lage ATTYA 204", "Lage ATTYA 143", "Lage ATTYA 121", "Lage ATTYA 91", "Lage ATTYA 108", "Lage ATTYA 137", "Lage ATTYA 65", "Lage ATTYA 132", "Lage ATTYA 136", "Lage ATTYA 49", "TriadPair ATTYA 163", "Lage ATTYA 29", "Lage Green Dolphin 12", "Lage ATTYA 2", "Lage ATTYA 4", "Lage ATTYA 24", "Lage ATTYA 192", "Lage ATTYA 199", "Lage ATTYA 200", "Lage ATTYA 35", "Lage ATTYA 59", "Lage ATTYA 96", "Lage ATTYA 48", "BarryHarris ATTYA 64", "Lage ATTYA 92", "Lage ATTYA 127", "Lage ATTYA 13", "TriadPair ATTYA 95", "MinorScale ATTYA 193", "Jim Hall Stella 5", "Jim Hall Stella 8", "TriadPair Jim Hall Stella 18", "GM251 Christian 1-1", "GM251 Christian 1-2", "GM251 Burrell 2-1", "GM251 Burrell 2-2", "GM251 Wes 3-1", "GM251 Wes 3-2", "GM251 Pass 4-1", "GM251 Pass 4-2", "GM251 Hall 5-1", "GM251 Hall 5-2", "GM251 Abercrombie 6-1", "GM251 Abercrombie 6-2", "GM251 Martino 7-1", "GM251 Martino 7-2", "GM251 Metheny 8-1", "GM251 Metheny 8-2", "GM251 Stern 9-1", "GM251 Stern 9-2", "GM251 Rosenwinkel 10-1", "MinorScale GM Rosenwinkel 10-2", "GM251 Rosenwinkel 11-1", "MinorScale GM Rosenwinkel 11-2", "GM251 Bernstein 12-1", "GM251 Bernstein 12-2", "GM251 VanRuller 13-1", "GM251 VanRuller 13-2", "GM251 Kreisberg 14-1", "GM251 Kreisberg 14-2", "Lage GM Lund 15-1", "Lage GM Lund 15-2", "GM251 Moreno 16-1", "GM251 Moreno 16-2", "GM251 Moreno 17-1", "GM251 Moreno 17-2", "GM251 Hekselman 18-1", "GM251 Hekselman 18-2", "GM251 Hekselman 19-1", "MinorScale GM Hekselman 19-2", "GM251 JulianL 20-1", "GM251 JulianL 20-2", "GM251 JulianL 21-1", "GM251 JulianL 21-2", "ChordTone AL 1", "ChordTone AL 2", "ChordTone AL 5", "ChordTone AL 6", "ChordTone AL 9", "ChordTone AL 10", "ChordTone AL 13", "ChordTone AL 14", "ChordTone AL 17", "ChordTone AL 18", "ChordTone AL 21", "ChordTone AL 22", "ChordTone AL 25", "ChordTone AL 26", "ChordTone ATTYA 2", "ChordTone ATTYA 3", "ChordTone ATTYA 10", "ChordTone ATTYA 11", "ChordTone ATTYA 17", "ChordTone ATTYA 18", "ChordTone ATTYA 21", "ChordTone ATTYA 22", "ChordTone ATTYA 26", "ChordTone ATTYA 27", "ChordTone ATTYA 33", "ChordTone ATTYA 34", "ChordTone FBlues 9", "ChordTone FBlues 10", "ChordTone FBlues 21", "ChordTone FBlues 22", "ChordTone FBlues 33", "ChordTone FBlues 34"]);
+    const GUITAR_SYNC_HINTS = {"TriadPair ATTYA 133": "ラーゲ・ルンド：トライアド・ペア（Ⅰ＋Ⅶm）", "BarryHarris ATTYA 18": "ラーゲ・ルンド：6thディミニッシュ・スケール", "BarryHarris ATTYA 130": "ラーゲ・ルンド：6thディミニッシュ・スケール", "BarryHarris ATTYA 129": "ラーゲ・ルンド：6thディミニッシュ・スケール", "TriadPair ATTYA 9": "ラーゲ・ルンド：トライアド・ペア（Ⅰ＋Ⅶm）", "MinorScale ATTYA 98": "ラーゲ・ルンド：オルタード", "TriadPair ATTYA 43": "ラーゲ・ルンド：トライアド・ペア（Ⅵm＋Ⅶm）", "TriadPair ATTYA 170": "ラーゲ・ルンド：トライアド・ペア（♭Ⅲ＋Ⅵm）", "GM251 Christian 1-3": "チャーリー・クリスチャンのトニック・フレーズ", "GM251 Burrell 2-3": "ケニー・バレルのトニック・フレーズ", "GM251 Burrell 2-4": "ケニー・バレルのトニック・フレーズ", "GM251 Wes 3-3": "ウェス・モンゴメリーのトニック・フレーズ", "GM251 Pass 4-3": "ジョー・パスのトニック・フレーズ", "GM251 Pass 4-4": "ジョー・パスのトニック・フレーズ", "GM251 Hall 5-3": "ジム・ホールのトニック・フレーズ", "GM251 Hall 5-4": "ジム・ホールのトニック・フレーズ", "GM251 Abercrombie 6-3": "ジョン・アバークロンビーのトニック・フレーズ", "GM251 Abercrombie 6-4": "ジョン・アバークロンビーのトニック・フレーズ", "GM251 Martino 7-3": "パット・マルティーノのトニック・フレーズ", "GM251 Martino 7-4": "パット・マルティーノのトニック・フレーズ", "GM251 Metheny 8-3": "パット・メセニーのトニック・フレーズ", "GM251 Metheny 8-4": "パット・メセニーのトニック・フレーズ", "GM251 Stern 9-3": "マイク・スターンのトニック・フレーズ", "GM251 Stern 9-4": "マイク・スターンのトニック・フレーズ", "GM251 Rosenwinkel 10-3": "カート・ローゼンウィンケルのトニック・フレーズ", "GM251 Rosenwinkel 10-4": "カート・ローゼンウィンケルのトニック・フレーズ", "GM251 Rosenwinkel 11-3": "カート・ローゼンウィンケルのトニック・フレーズ", "GM251 Rosenwinkel 11-4": "カート・ローゼンウィンケルのトニック・フレーズ", "GM251 Bernstein 12-3": "ピーター・バーンスタインのトニック・フレーズ", "GM251 Bernstein 12-4": "ピーター・バーンスタインのトニック・フレーズ", "GM251 VanRuller 13-3": "ジェシ・ヴァン・ルーラーのトニック・フレーズ", "GM251 VanRuller 13-4": "ジェシ・ヴァン・ルーラーのトニック・フレーズ", "TriadPair GM Kreisberg 14-3": "ジョナサン・クライスバーグ：オーギュメント・スケール（長3度ずつの△を3つ）", "TriadPair GM Kreisberg 14-4": "ジョナサン・クライスバーグ：オーギュメント・スケール（長3度ずつの△を3つ）", "Lage GM Lund 15-3": "ラーゲ・ルンドのトニック・フレーズ", "Lage GM Lund 15-4": "ラーゲ・ルンドのトニック・フレーズ", "GM251 Moreno 16-3": "マイク・モレノのトニック・フレーズ", "GM251 Moreno 16-4": "マイク・モレノのトニック・フレーズ", "GM251 Moreno 17-3": "マイク・モレノのトニック・フレーズ", "GM251 Moreno 17-4": "マイク・モレノのトニック・フレーズ", "GM251 Hekselman 18-3": "ギラッド・ヘクセルマンのトニック・フレーズ", "GM251 Hekselman 18-4": "ギラッド・ヘクセルマンのトニック・フレーズ", "GM251 Hekselman 19-3": "ギラッド・ヘクセルマンのトニック・フレーズ", "GM251 Hekselman 19-4": "ギラッド・ヘクセルマンのトニック・フレーズ", "Triad GM JulianL 20-3": "ジュリアン・ラージ：トライアドを短3度ずつ上へ平行移動", "Triad GM JulianL 20-4": "ジュリアン・ラージ：トライアドを短3度ずつ上へ平行移動", "GM251 JulianL 21-3": "ジュリアン・ラージのトニック・フレーズ", "GM251 JulianL 21-4": "ジュリアン・ラージのトニック・フレーズ"};
+    const GUITAR_SYNC_ADD = [
+      {"cat": "Christian Solo Flight 3-4 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s12", "s9", "s7", "s6", "s5", "s4", "s0"], "p2": ["8", "8", "8", "8", "8", "8", "z4"], "d2": ["s3", "s9", "s12", "s14", "s15", "s19"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Christian Solo Flight 7-8 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s11", "s10", "s9", "s12", "s15", "s19", "s26", "s25"], "p2": ["8", "8", "8", "8", "8", "8", "z4"], "d2": ["s21", "s19", "s17", "s16", "s15", "s26"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Christian Solo Flight 19-20 iiV", "p": ["z8", "8", "z8", "8", "z8", "8", "z8", "8"], "d": ["s10", "s9", "s12", "s15"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s19", "s26", "s24", "s22", "s18", "s15", "s12", "s10"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Christian Solo Flight 23-24 iiV", "p": ["z4", "8", "8", "8", "8", "8", "8"], "d": ["s21", "s22", "s19", "s15", "s12", "s10"], "p2": ["8", "8", "8", "8", "8", "8", "z4"], "d2": ["s9", "s12", "s15", "s19", "s26", "s24"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Christian Solo Flight 35-36 iiV", "p": ["z8", "8", "4", "8", "8", "8", "8"], "d": ["s24", "s26", "s21", "s15", "s17", "s19"], "p2": ["8", "8", "8", "8", "8", "4."], "d2": ["s15", "s12", "s11", "s10", "s9", "s10"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Christian Solo Flight 39-40 iiV", "p": ["z4", "z8", "8", "8", "8", "8", "8"], "d": ["s15", "s21", "s19", "s15", "s12"], "p2": ["8", "8", "8", "z8", "8", "8", "8", "8"], "d2": ["s6", "s7", "s6", "s5", "s3", "s6", "s5"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Christian Solo Flight 67-68 iiV", "p": ["z8", "4.", "8", "8", "z8", "8"], "d": ["s12", "s10", "s9", "s7"], "p2": ["8", "8", "8", "16", "16", "8", "8", "z8", "8"], "d2": ["s9", "s5", "s12", "s15", "s19", "s26", "s24", "s22"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Lage Green Dolphin 11-12 iiV", "p": ["8", "8", "z8", "8", "8", "8", "8", "8"], "d": ["s14", "s3", "s3", "s14", "s3", "s7", "s14"], "p2": ["4", "8", "8", "8", "4", "8"], "d2": ["s9", "s12", "s9", "s5", "s3", "s2"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 2},
+      {"cat": "Lage How Deep 1", "p": ["4", "4", "8", "8", "8", "z8"], "d": ["s0", "s0", "s7", "s5", "s4"], "q": ["min"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 2", "p": ["8", "8", "z8", "8", "8", "8", "8", "8"], "d": ["s12", "s7", "s7", "s4", "s8", "s12", "s10"], "q": ["maj"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 3", "p": ["ztrip8", "trip8", "trip8", "4", "8", "z8", "4"], "d": ["s15", "s7", "s14", "s12", "s9"], "q": ["min"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 4", "p": ["4", "8", "8", "4", "trip8", "trip8", "trip8"], "d": ["s8", "s10", "s8", "s12", "s10", "s8", "s5"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 6", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s8", "s12", "s10", "s8", "s6", "s7", "s10", "s7"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 7", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s22", "s19", "s15", "s12", "s11", "s14", "s12", "s14"], "q": ["min"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 8", "p": ["4", "8", "8", "8", "8", "trip8", "trip8", "trip8"], "d": ["s1", "s3", "s5", "s3", "s0", "s4", "s7", "s12"], "q": ["hdim"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 9", "p": ["8", "16", "16", "8", "8", "4", "4"], "d": ["s5", "s7", "s5", "s3", "s5", "s14", "s7"], "q": ["min"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 10", "p": ["4", "z8", "8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8"], "d": ["s5", "s7", "s24", "s21", "s15", "s12", "s9", "s15"], "q": ["min"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 12", "p": ["8", "8", "z8", "8", "4", "8", "z8"], "d": ["s10", "s14", "s12", "s10", "s12"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 13", "p": ["ztrip8", "trip8", "ztrip8", "z16", "16", "16", "16", "8", "8", "8", "8"], "d": ["s4", "s7", "s10", "s14", "s12", "s9", "s5", "s2"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 14", "p": ["8", "8", "8", "8", "16", "16", "16", "16", "8", "8"], "d": ["s18", "s21", "s19", "s17", "s16", "s17", "s16", "s14", "s12", "s11"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 15", "p": ["8", "8", "8", "8", "4", "4"], "d": ["s7", "s10", "s9", "s7", "s9", "s7"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 16", "p": ["z4", "trip8", "trip8", "ztrip8", "trip8", "trip8", "ztrip8", "trip8", "trip8", "trip8"], "d": ["s9", "s6", "s10", "s6", "s9", "s7", "s6"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 18", "p": ["16", "16", "16", "16", "8", "16", "16", "8", "8", "8", "8"], "d": ["s0", "s2", "s3", "s5", "s6", "s8", "s9", "s12", "s10", "s4", "s5"], "q": ["hdim"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 19", "p": ["4", "8", "z8", "trip8", "trip8", "ztrip8", "trip8", "trip8", "ztrip8"], "d": ["s6", "s7", "s11", "s12", "s18", "s19"], "q": ["min"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 21", "p": ["4", "trip8", "trip8", "trip8", "8", "8", "trip8", "trip8", "ztrip8"], "d": ["s5", "s3", "s5", "s7", "s3", "s0", "s3", "s5"], "q": ["min"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 22", "p": ["4", "ztrip8", "trip8", "trip8", "trip8", "trip8", "trip8", "8", "8"], "d": ["s0", "s0", "s3", "s1", "s5", "s8", "s12", "s10"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 23", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s7", "s5", "s7", "s5", "s7", "s5", "s3", "s5"], "q": ["min"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 24", "p": ["4", "trip8", "trip8", "trip8", "trip8", "trip8", "ztrip8", "trip8", "trip8", "ztrip8"], "d": ["s17", "s6", "s11", "s17", "s10", "s8", "s10", "s15"], "q": ["hdim"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 25", "p": ["8", "8", "16", "16", "8", "4", "16", "16", "16", "16"], "d": ["s19", "s15", "s12", "s10", "s7", "s10", "s12", "s14", "s15", "s17"], "q": ["min"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 26", "p": ["16", "16", "16", "z16", "16", "z16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16"], "d": ["s13", "s14", "s17", "s15", "s11", "s14", "s19", "s17", "s16", "s14", "s12", "s10", "s9", "s7"], "q": ["min"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 27", "p": ["4", "z4", "8", "8", "8", "8"], "d": ["s0", "s7", "s9", "s10", "s7"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 28", "p": ["4", "z16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16"], "d": ["s17", "s15", "s12", "s10", "s4", "s7", "s10", "s13", "s12", "s7", "s10", "s8"], "q": ["hdim"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 29", "p": ["16", "16", "16", "16", "16", "16", "8", "16", "16", "8", "16", "16", "8"], "d": ["s2", "s3", "s7", "s10", "s13", "s14", "s19", "s13", "s14", "s19", "s13", "s14", "s19"], "q": ["min"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 30", "p": ["16", "16", "4.", "z8", "16", "16", "16", "16", "16", "16"], "d": ["s2", "s3", "s2", "s9", "s10", "s12", "s14", "s12", "s10"], "q": ["min"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 31", "p": ["16", "16", "16", "16", "8", "8", "16", "16", "z16", "16", "16", "16", "16", "z16"], "d": ["s19", "s16", "s11", "s7", "s9", "s7", "s7", "s15", "s7", "s8", "s12", "s15"], "q": ["maj"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 32", "p": ["8", "8", "8", "4", "8", "16", "16", "8"], "d": ["s2", "s2", "s2", "s2", "s7", "s6", "s4", "s6"], "q": ["min"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 33", "p": ["z4", "z16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16"], "d": ["s5", "s7", "s9", "s17", "s21", "s19", "s17", "s16", "s14", "s12", "s11"], "q": ["min"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 34", "p": ["16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16"], "d": ["s17", "s14", "s10", "s9", "s8", "s10", "s14", "s17", "s24", "s22", "s20", "s17", "s16", "s13", "s10", "s11"], "q": ["maj"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 35", "p": ["trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "ztrip8", "8", "8"], "d": ["s7", "s9", "s12", "s15", "s19", "s21", "s24", "s27", "s31", "s29"], "q": ["min"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 36", "p": ["z2", "z4", "trip8", "trip8", "trip8"], "d": ["s20", "s17", "s11"], "q": ["hdim"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 37", "p": ["8", "8", "8", "z8", "8", "8", "z4"], "d": ["s5", "s3", "s0", "s6", "s7"], "q": ["min"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 39", "p": ["z8", "8", "trip8", "trip8", "trip8", "trip8", "trip8", "ztrip8", "16", "16", "16", "16"], "d": ["s7", "s12", "s14", "s15", "s17", "s19", "s17", "s15", "s13", "s11"], "q": ["min"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 40", "p": ["z16", "16", "16", "16", "16", "16", "8", "8.", "16", "16", "16", "16", "16"], "d": ["s11", "s13", "s15", "s17", "s18", "s20", "s18", "s16", "s15", "s13", "s10", "s11"], "q": ["hdim"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 41", "p": ["16", "16", "16", "16", "16", "16", "z8", "16", "16", "16", "16", "16", "16", "16", "16"], "d": ["s7", "s10", "s14", "s12", "s10", "s7", "s13", "s10", "s6", "s5", "s4", "s12", "s7", "s10"], "q": ["min"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 42", "p": ["8", "16", "16", "16", "16", "16", "16", "8", "16", "16", "trip16", "trip16", "trip16", "16", "16"], "d": ["s15", "s11", "s14", "s12", "s10", "s9", "s7", "s12", "s10", "s9", "s16", "s19", "s22", "s19", "s20"], "q": ["min"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 43", "p": ["16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "8.", "16"], "d": ["s4", "s7", "s12", "s16", "s14", "s16", "s14", "s13", "s12", "s7", "s4", "s0", "s2", "s9"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 44", "p": ["16", "16", "z16", "16", "16", "16", "z16", "16", "16", "z16", "z16", "16", "16", "16", "16", "16"], "d": ["s19", "s14", "s19", "s17", "s12", "s16", "s14", "s16", "s14", "s9", "s7", "s12"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 46", "p": ["z8", "z16", "16", "8", "4.", "16", "8", "16"], "d": ["s4", "s12", "s10", "s7", "s15", "s13"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 47", "p": ["z4", "8", "z8", "4", "z8", "8"], "d": ["s7", "s9", "s4"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 48", "p": ["16", "16", "16", "16", "16", "16", "16", "16", "z16", "16", "16", "16", "16", "16", "8"], "d": ["s24", "s22", "s21", "s20", "s19", "s16", "s12", "s10", "s7", "s5", "s4", "s3", "s6", "s9"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 49", "p": ["16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "z4"], "d": ["s12", "s10", "s9", "s7", "s5", "s7", "s9", "s5", "s10", "s12", "s14", "s10"], "q": ["dom"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 50", "p": ["16", "16", "8", "16", "16", "8", "16", "16", "8", "16", "16", "8"], "d": ["s6", "s8", "s10", "s11", "s13", "s15", "s11", "s13", "s15", "s16", "s18", "s20"], "q": ["hdim"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 51", "p": ["4", "8", "8", "8", "8", "8", "z8"], "d": ["s14", "s10", "s7", "s10", "s14", "s12"], "q": ["min"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 52", "p": ["z2", "ztrip8", "trip8", "ztrip8", "16", "16", "16", "16"], "d": ["s0", "s3", "s4", "s7", "s5"], "q": ["hdim"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 53", "p": ["8", "8", "trip8", "trip8", "trip8", "ztrip8", "trip8", "trip8", "trip8", "trip8", "trip8"], "d": ["s22", "s19", "s17", "s15", "s19", "s17", "s14", "s12", "s10", "s9"], "q": ["min"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 55", "p": ["16", "16", "16", "z16", "16", "16", "16", "16", "16", "16", "16", "16", "16", "z16", "16", "16"], "d": ["s7", "s15", "s11", "s12", "s14", "s15", "s19", "s22", "s19", "s24", "s27", "s31", "s29", "s27"], "q": ["min"], "authentic": true, "w": 2},
+      {"cat": "Lage How Deep 60", "p": ["z4", "ztrip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8"], "d": ["s8", "s9", "s15", "s13", "s12", "s10", "s8", "s5"], "q": ["hdim"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 62", "p": ["trip8", "trip8", "trip8", "8", "8", "8", "8", "8", "8"], "d": ["s13", "s12", "s10", "s7", "s5", "s5", "s7", "s7", "s5"], "q": ["min"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 63", "p": ["8", "z8", "z8", "8", "z8", "4", "8"], "d": ["s19", "s11", "s15", "s8"], "q": ["maj"], "authentic": true, "w": 2, "q2": ["dom"]},
+      {"cat": "Lage How Deep 67", "p": ["4", "8", "8", "z2"], "d": ["s8", "s6", "s9"], "q": ["min"], "authentic": true, "w": 2},
+      {"cat": "Parker Donna Lee 5-6 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s17", "s11", "s12", "s15", "s19", "s22", "s26", "s29"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s27", "s19", "s22", "s26", "s25", "s18", "s17", "s15"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Parker Donna Lee 15-16 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s17", "s15", "s7", "s10", "s14", "s12", "s7", "s11"], "p2": ["8", "8", "8", "8", "trip8", "trip8", "trip8", "8", "8"], "d2": ["s9", "s12", "s15", "s12", "s18", "s20", "s18", "s17", "s15"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Parker Donna Lee 21-22 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s7", "s10", "s12", "s14", "s15", "s14", "s12", "s10"], "p2": ["trip8", "trip8", "trip8", "8", "8", "trip8", "trip8", "trip8", "8", "8"], "d2": ["s18", "s20", "s18", "s17", "s15", "s13", "s15", "s13", "s12", "s9"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Parker Donna Lee 37-38 iiV", "p": ["z8", "16", "16", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s0", "s3", "s7", "s10", "s14", "s17", "s16", "s15", "s14"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s12", "s11", "s10", "s9", "s8", "s7", "s6", "s4"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Parker Donna Lee 47-48 iiV", "p": ["z2", "z8", "16", "16", "8", "8"], "d": ["s0", "s3", "s7", "s10"], "p2": ["8", "8", "8", "8", "8", "8", "4"], "d2": ["s9", "s7", "s5", "s0", "s8", "s7", "s5"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Parker Donna Lee 53-54 iiV", "p": ["z4", "8", "8", "trip8", "trip8", "trip8", "8", "8"], "d": ["s12", "s10", "s9", "s12", "s15", "s18", "s17"], "p2": ["4", "trip16", "trip16", "trip16", "8", "8", "8", "8", "8"], "d2": ["s17", "s15", "s17", "s15", "s13", "s12", "s10", "s9", "s4"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Parker Donna Lee 69-70 iiV", "p": ["z8", "16", "16", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s0", "s3", "s7", "s10", "s14", "s17", "s16", "s15", "s14"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s12", "s11", "s10", "s9", "s8", "s7", "s6", "s4"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Parker Donna Lee 79-80 iiV", "p": ["4", "z4", "z8", "8", "8", "8"], "d": ["s10", "s0", "s2", "s3"], "p2": ["4", "z4", "8", "8", "8", "8"], "d2": ["s3", "s8", "s7", "s6", "s4"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Parker Donna Lee 85-86 iiV", "p": ["z2", "8", "8", "trip8", "trip8", "trip8"], "d": ["s12", "s10", "s9", "s12", "s15"], "p2": ["4", "8", "8", "4", "8", "8"], "d2": ["s18", "s12", "s17", "s17", "s15", "s12"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Lage ATTYA 1-2 iiV", "p": ["z4", "8", "8", "8", "8", "8", "8"], "d": ["s32", "s30", "s29", "s27", "s25", "s21"], "p2": ["8", "8", "8", "8", "8", "8", "4"], "d2": ["s20", "s18", "s17", "s15", "s13", "s10", "s15"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Lage ATTYA 4-5 iiV", "p": ["8", "8", "8", "8", "8", "8", "4"], "d": ["s17", "s15", "s14", "s12", "s10", "s7", "s9"], "p2": ["z2", "z4", "8", "8"], "d2": ["s12", "s14"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Lage ATTYA 12-13 iiV", "p": ["8", "8", "8", "8", "z2"], "d": ["s7", "s9", "s10", "s12"], "p2": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s5", "s7", "s9", "s10", "s12", "s14", "s17"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Lage ATTYA 23-24 iiV", "p": ["8", "8", "8", "8", "z2"], "d": ["s14", "s15", "s12", "s7"], "p2": ["z4", "8", "8", "8", "8", "8", "8"], "d2": ["s7", "s12", "s13", "s14", "s12", "s7"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Lage ATTYA 28-29 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s9", "s10", "s14", "s17", "s21", "s19", "s17"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s16", "s14", "s12", "s10", "s9", "s8", "s7", "s5"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Lage ATTYA 35-36 iiV", "p": ["8", "8", "4", "8", "8", "8", "8"], "d": ["s3", "s4", "s5", "s5", "s3", "s5", "s6"], "p2": ["8", "8", "8", "8", "8", "8", "4"], "d2": ["s7", "s6", "s7", "s6", "s7", "s8", "s9"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Lage ATTYA 48-49 iiV", "p": ["z8", "8", "8", "8", "8", "8", "z4"], "d": ["s14", "s15", "s10", "s7", "s5"], "p2": ["8", "8", "8", "8", "8", "z8", "z8", "8"], "d2": ["s13", "s14", "s9", "s6", "s4", "s11"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Lage ATTYA 59-60 iiV", "p": ["8", "z8", "8", "4", "8", "8", "8"], "d": ["s5", "s7", "s10", "s8", "s9", "s6"], "p2": ["8", "8", "8", "z8", "z2"], "d2": ["s5", "s3", "s2"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "BarryHarris ATTYA 64-65 iiV", "p": ["8", "8", "8", "8", "z8", "8", "8", "8"], "d": ["s7", "s12", "s14", "s20", "s19", "s17", "s15"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s14", "s10", "s7", "s5", "s10", "s12", "s9", "s6"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 5, "bh": true, "hint": "ラーゲ・ルンド：6thディミニッシュ・スケール", "hint2": "ラーゲ・ルンド：6thディミニッシュ・スケール"},
+      {"cat": "Lage ATTYA 91-92 iiV", "p": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s10", "s12", "s14", "s17", "s15", "s14", "s15"], "p2": ["8", "8", "8", "8", "z8", "8", "8", "8"], "d2": ["s19", "s17", "s15", "s14", "s17", "s21", "s24"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "TriadPair ATTYA 95-96 iiV", "p": ["z8", "8", "8", "8", "8", "z8", "8", "z8"], "d": ["s0", "s3", "s7", "s10", "s17"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s26", "s22", "s24", "s22", "s21", "s19", "s17", "s15"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 3, "tp": true, "hint": "ラーゲ・ルンド：トライアド・ペア（Ⅰm＋♭Ⅶ）", "hint2": "ラーゲ・ルンド：トライアド・ペア（Ⅰm＋♭Ⅶ）", "keepRhythm": true},
+      {"cat": "Lage ATTYA 107-108 iiV", "p": ["z4", "z8", "8", "8", "8", "8", "8"], "d": ["s7", "s12", "s14", "s15", "s17"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s19", "s22", "s26", "s29", "s27", "s24", "s26", "s24"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Lage ATTYA 120-121 iiV", "p": ["z8", "8", "8", "8", "z2"], "d": ["s7", "s3", "s0"], "p2": ["z4", "8", "8", "8", "8", "4"], "d2": ["s13", "s14", "s9", "s6", "s4"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Lage ATTYA 127-128 iiV", "p": ["8", "8", "8", "8", "z8", "8", "8", "8"], "d": ["s7", "s5", "s3", "s2", "s5", "s9", "s12"], "p2": ["8", "8", "8", "8", "8", "4", "8"], "d2": ["s9", "s10", "s14", "s17", "s21", "s22", "s17"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Lage ATTYA 131-132 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s20", "s17", "s18", "s15", "s17", "s15", "s12", "s10"], "p2": ["4", "z8", "8", "8", "8", "8", "8"], "d2": ["s9", "s6", "s5", "s3", "s2", "s5"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Lage ATTYA 136-137 iiV", "p": ["8", "8", "z8", "8", "8", "8", "8", "8"], "d": ["s10", "s9", "s2", "s7", "s9", "s10", "s9"], "p2": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s9", "s10", "s9", "s7", "s2", "s7", "s9"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Lage ATTYA 143-144 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s24", "s22", "s21", "s18", "s17", "s15", "s14", "s12"], "p2": ["8", "8", "8", "8", "z8", "8", "4"], "d2": ["s10", "s14", "s17", "s16", "s20", "s23"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "TriadPair ATTYA 163-164 iiV", "p": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s10", "s14", "s17", "s21", "s26", "s29", "s31"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s31", "s32", "s33", "s32", "s31", "s30", "s29", "s27"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 3, "tp": true, "hint": "ラーゲ・ルンド：トライアド・ペア（Ⅱm＋♭Ⅲ）", "hint2": "ラーゲ・ルンド：トライアド・ペア（Ⅱm＋♭Ⅲ）", "keepRhythm": true},
+      {"cat": "MinorScale ATTYA 192-193 iiV", "p": ["z4", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s10", "s9", "s10", "s15", "s17"], "p2": ["z4", "8", "8", "8", "8", "8", "8"], "d2": ["s15", "s11", "s9", "s11", "s15", "s17"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 10, "ms": true, "hint": "ラーゲ・ルンド：リディアン♭7", "hint2": "ラーゲ・ルンド：リディアン♭7"},
+      {"cat": "Lage ATTYA 199-200 iiV", "p": ["z4", "8", "8", "8", "8", "z8", "8"], "d": ["s15", "s10", "s9", "s10", "s17"], "p2": ["z4", "8", "8", "8", "8", "8", "8"], "d2": ["s15", "s11", "s10", "s11", "s15", "s17"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Lage ATTYA 203-204 iiV", "p": ["8", "8", "8", "8", "z8", "8", "8", "8"], "d": ["s21", "s22", "s24", "s27", "s22", "s21", "s19"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s17", "s15", "s14", "s13", "s12", "s10", "s9", "s7"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 0.6},
+      {"cat": "Hall Stella 5-6 iiV", "p": ["trip8", "trip8", "trip8", "8", "8", "trip8", "trip8", "trip8", "8", "8"], "d": ["s10", "s11", "s10", "s7", "s3", "s0", "s2", "s3", "s7", "s10"], "p2": ["8", "8", "8", "8", "2"], "d2": ["s14", "s17", "s13", "s10", "s12"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "Hall Stella 7-8 iiV", "p": ["z8", "8", "z8", "8", "8", "8", "z8", "8"], "d": ["s7", "s3", "s2", "s0", "s7"], "p2": ["z8", "8", "z8", "8", "8", "8", "z8", "8"], "d2": ["s7", "s3", "s2", "s0", "s5"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 1.5},
+      {"cat": "TriadPair Hall Stella 17-18 iiV", "p": ["z2", "z4", "8", "8"], "d": ["s5", "s6"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s9", "s12", "s15", "s20", "s17", "s12", "s9", "s5"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "iiVUnit": true, "w": 3, "tp": true, "hint": "ジム・ホール：トライアド・ペア（Ⅰ＋♭Ⅲm）", "hint2": "ジム・ホール：トライアド・ペア（Ⅰ＋♭Ⅲm）", "keepRhythm": true},
+      {"cat": "GM251 Christian 1-1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s19", "s15", "s12", "s15", "s20", "s15", "s12"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s9", "s15", "s19", "s24", "s15", "s21", "s24", "s25"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "チャーリー・クリスチャンのII-V", "hint2": "チャーリー・クリスチャンのII-V"},
+      {"cat": "GM251 Burrell 2-1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s14", "s11", "s12", "s14", "s15", "s17", "s19", "s26"], "p2": ["z4", "8", "4.", "z8", "8"], "d2": ["s24", "s19", "s22"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "ケニー・バレルのII-V", "hint2": "ケニー・バレルのII-V"},
+      {"cat": "GM251 Wes 3-1 iiV", "p": ["16", "16", "16", "16", "trip8", "trip8", "trip8", "8.", "16", "trip8", "trip8", "trip8"], "d": ["s14", "s15", "s14", "s12", "s10", "s7", "s3", "s2", "s0", "s3", "s7", "s10"], "p2": ["8.", "16", "trip8", "trip8", "trip8", "4", "8", "8"], "d2": ["s14", "s11", "s12", "s15", "s19", "s26", "s26", "s22"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "ウェス・モンゴメリーのII-V", "hint2": "ウェス・モンゴメリーのII-V"},
+      {"cat": "GM251 Pass 4-1 iiV", "p": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s14", "s17", "s15", "s10", "s11", "s14", "s12"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s10", "s7", "s3", "s2", "s1", "s9", "s7", "s6"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "ジョー・パスのII-V", "hint2": "ジョー・パスのII-V"},
+      {"cat": "GM251 Hall 5-1 iiV", "p": ["8", "8", "8", "4", "8", "8", "8"], "d": ["s15", "s7", "s11", "s12", "s14", "s15", "s17"], "p2": ["8", "4", "4", "8", "trip8", "trip8", "trip8"], "d2": ["s20", "s8", "s9", "s10", "s12", "s15", "s19"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "ジム・ホールのII-V", "hint2": "ジム・ホールのII-V"},
+      {"cat": "GM251 Abercrombie 6-1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s14", "s17", "s15", "s7", "s10", "s14", "s13", "s9"], "p2": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s9", "s8", "s9", "s20", "s18", "s17", "s15"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "ジョン・アバークロンビーのII-V", "hint2": "ジョン・アバークロンビーのII-V"},
+      {"cat": "GM251 Martino 7-1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s14", "s11", "s12", "s14", "s15", "s17", "s19", "s22"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s26", "s23", "s26", "s26", "s23", "s19", "s15", "s12"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "パット・マルティーノのII-V", "hint2": "パット・マルティーノのII-V"},
+      {"cat": "GM251 Metheny 8-1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s19", "s20", "s21", "s24", "s17", "s16", "s15", "s12"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s14", "s19", "s18", "s15", "s17", "s15", "s13", "s9"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "パット・メセニーのII-V", "hint2": "パット・メセニーのII-V"},
+      {"cat": "GM251 Stern 9-1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s7", "s5", "s6", "s4", "s5", "s4", "s3", "s5"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s3", "s7", "s10", "s12", "s14", "s10", "s7", "s3"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "マイク・スターンのII-V", "hint2": "マイク・スターンのII-V"},
+      {"cat": "MinorScale GM Rosenwinkel 10-2 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s26", "s22", "s21", "s19", "s24", "s18", "s19", "s20"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s21", "s18", "s15", "s11", "s17", "s13", "s9", "s6"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 5, "iiVUnit": true, "ms": true, "hint": "カート・ローゼンウィンケル：裏コードの7th＋同じルートのm△7（オルタード）", "hint2": "カート・ローゼンウィンケル：裏コードの7th＋同じルートのm△7（オルタード）"},
+      {"cat": "MinorScale GM Rosenwinkel 11-2 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s14", "s15", "s16", "s17", "s14", "s10", "s7"], "p2": ["4", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8"], "d2": ["s6", "s9", "s13", "s16", "s11", "s15", "s18", "s21", "s17", "s15"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 5, "iiVUnit": true, "ms": true, "hint": "カート・ローゼンウィンケル：裏コードをII-V分割（半音上のm7→裏コード7）", "hint2": "カート・ローゼンウィンケル：裏コードをII-V分割（半音上のm7→裏コード7）"},
+      {"cat": "GM251 Bernstein 12-1 iiV", "p": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s7", "s14", "s11", "s12", "s14", "s15", "s19"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s23", "s19", "s15", "s21", "s17", "s19", "s15", "s11"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "ピーター・バーンスタインのII-V", "hint2": "ピーター・バーンスタインのII-V"},
+      {"cat": "GM251 VanRuller 13-1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s7", "s22", "s13", "s14", "s17", "s15", "s10", "s7"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s6", "s14", "s9", "s6", "s13", "s9", "s8", "s6"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "ジェシ・ヴァン・ルーラーのII-V", "hint2": "ジェシ・ヴァン・ルーラーのII-V"},
+      {"cat": "GM251 Kreisberg 14-1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s7", "s6", "s7", "s14", "s17", "s12", "s11"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s10", "s3", "s10", "s3", "s9", "s12", "s15", "s18"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "ジョナサン・クライスバーグのII-V", "hint2": "ジョナサン・クライスバーグのII-V"},
+      {"cat": "Lage GM Lund 15-1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s22", "s19", "s14", "s11", "s14", "s19", "s23", "s26"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s24", "s21", "s18", "s15", "s17", "s14", "s9", "s6"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.5, "iiVUnit": true, "hint": "ラーゲ・ルンドのII-V", "hint2": "ラーゲ・ルンドのII-V"},
+      {"cat": "GM251 Moreno 16-1 iiV", "p": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s7", "s14", "s15", "s19", "s22", "s26"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s24", "s27", "s21", "s24", "s22", "s26", "s19", "s22"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "マイク・モレノのII-V", "hint2": "マイク・モレノのII-V"},
+      {"cat": "GM251 Moreno 17-1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s3", "s7", "s14", "s12", "s9", "s10", "s14", "s17"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s19", "s14", "s10", "s17", "s14", "s19", "s22", "s24"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "マイク・モレノのII-V", "hint2": "マイク・モレノのII-V"},
+      {"cat": "GM251 Hekselman 18-1 iiV", "p": ["4", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s2", "s3", "s7", "s10", "s12", "s14"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s15", "s17", "s18", "s21", "s23", "s25", "s21", "s18"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "ギラッド・ヘクセルマンのII-V", "hint2": "ギラッド・ヘクセルマンのII-V"},
+      {"cat": "MinorScale GM Hekselman 19-2 iiV", "p": ["4", "8", "8", "8", "8", "4"], "d": ["s19", "s17", "s19", "s16", "s12", "s7"], "p2": ["4", "8", "8", "8", "8", "8", "8"], "d2": ["s18", "s16", "s18", "s15", "s11", "s6", "s5"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 5, "iiVUnit": true, "ms": true, "hint": "ギラッド・ヘクセルマン：裏コードの7th", "hint2": "ギラッド・ヘクセルマン：裏コードの7th"},
+      {"cat": "GM251 JulianL 20-1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s3", "s7", "s9", "s10", "s12", "s14", "s15", "s18"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s17", "s15", "s14", "s11", "s8", "s9", "s10", "s14"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "ジュリアン・ラージのII-V", "hint2": "ジュリアン・ラージのII-V"},
+      {"cat": "GM251 JulianL 21-1 iiV", "p": ["4", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8"], "d": ["s27", "s24", "s22", "s19", "s17", "s15", "s12", "s10", "s7", "s10"], "p2": ["8.", "16", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8", "trip8"], "d2": ["s3", "s0", "s3", "s5", "s7", "s10", "s12", "s15", "s17", "s19", "s21"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "iiVUnit": true, "hint": "ジュリアン・ラージのII-V", "hint2": "ジュリアン・ラージのII-V"},
+      {"cat": "ChordTone AL iiV 1", "p": ["4", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s22", "s19", "s15", "s12", "s10", "s7", "s10", "s12"], "p2": ["4", "8", "4", "8", "4"], "d2": ["s9", "s9", "s5", "s5", "s3"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone AL iiV 5", "p": ["4", "4", "8", "8", "8", "8"], "d": ["s27", "s24", "s22", "s18", "s22", "s21"], "p2": ["z8", "8", "8", "4", "8", "8", "8"], "d2": ["s17", "s15", "s12", "s9", "s12", "s10"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone AL iiV 9", "p": ["4", "8", "4", "8", "8", "8"], "d": ["s19", "s15", "s12", "s10", "s12", "s10"], "p2": ["8", "8", "8", "2.5"], "d2": ["s9", "s5", "s3", "s9"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone AL iiV 13", "p": ["4", "8", "8", "8", "8", "8", "8"], "d": ["s18", "s15", "s12", "s10", "s12", "s15", "s18"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s21", "s17", "s15", "s12", "s9", "s5", "s9", "s12"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone AL iiV 17", "p": ["z4", "8", "8", "8", "8", "8", "8"], "d": ["s34", "s36", "s34", "s30", "s27", "s24"], "p2": ["8", "8", "8", "4", "8", "8", "8"], "d2": ["s21", "s17", "s15", "s12", "s9", "s12", "s15"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone AL iiV 21", "p": ["z4", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s19", "s15", "s24", "s22", "s19"], "p2": ["8", "8", "8", "4", "8", "trip8", "trip8", "trip8"], "d2": ["s21", "s17", "s12", "s9", "s15", "s12", "s9", "s5"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone AL iiV 25", "p": ["8", "4.", "8", "4."], "d": ["s0", "s3", "s10", "s6"], "p2": ["8", "4.", "8", "8", "8", "8"], "d2": ["s12", "s9", "s15", "s12", "s9", "s21"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone ATTYA iiV 2", "p": ["z4", "z8", "8", "8", "8", "8", "8"], "d": ["s24", "s22", "s19", "s15", "s12"], "p2": ["z4", "8", "4", "8", "8", "8"], "d2": ["s9", "s12", "s15", "s17", "s21"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone ATTYA iiV 10", "p": ["4", "8", "4.", "8", "8"], "d": ["s15", "s19", "s15", "s12", "s10"], "p2": ["8", "8", "8", "4.", "8", "8"], "d2": ["s9", "s5", "s9", "s12", "s17", "s14"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone ATTYA iiV 17", "p": ["z8", "8", "8", "8", "z8", "8", "8", "8"], "d": ["s15", "s12", "s19", "s22", "s19", "s15"], "p2": ["z8", "8", "8", "8", "z8", "8", "8", "8"], "d2": ["s12", "s5", "s9", "s15", "s12", "s14"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone ATTYA iiV 21", "p": ["4", "8", "8", "8", "8", "8", "8"], "d": ["s18", "s15", "s12", "s10", "s12", "s15", "s18"], "p2": ["4", "8", "4.", "8", "8"], "d2": ["s17", "s15", "s21", "s24", "s21"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone ATTYA iiV 26", "p": ["z4", "8", "4.", "8", "8"], "d": ["s3", "s10", "s3", "s9"], "p2": ["z4", "8", "4.", "8", "8"], "d2": ["s3", "s9", "s3", "s5"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone ATTYA iiV 33", "p": ["z4", "z8", "8", "8", "8", "8", "8"], "d": ["s3", "s7", "s10", "s7", "s17"], "p2": ["z4", "4", "4", "8", "8"], "d2": ["s12", "s9", "s12", "s10"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone FBlues iiV 9", "p": ["8", "8", "z8", "8", "8", "8", "8", "8"], "d": ["s12", "s12", "s22", "s22", "s19", "s15", "s12"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s9", "s12", "s15", "s17", "s15", "s12", "s9", "s10"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone FBlues iiV 21", "p": ["4", "4", "8", "8", "8", "8"], "d": ["s15", "s12", "s10", "s7", "s10", "s12"], "p2": ["8", "8", "8", "4", "8", "8", "8"], "d2": ["s9", "s5", "s3", "s0", "s3", "s5", "s10"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "ChordTone FBlues iiV 33", "p": ["8", "8", "8", "8", "4", "8", "8"], "d": ["s15", "s12", "s10", "s7", "s3", "s0", "s5"], "p2": ["z4", "4", "4", "8", "8"], "d2": ["s5", "s9", "s12", "s10"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.4, "iiVUnit": true, "hint": "コードトーン（ii–V）", "hint2": "コードトーン（ii–V）"},
+      {"cat": "JGM JoePass m-HM", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s3", "s5", "s7", "s11", "s14", "s15", "s17", "s19"], "q": ["min"], "authentic": true, "w": 4, "hint": "m7でメロディック／ハーモニック・マイナー（♮7を経過音に）", "ms": true},
+      {"cat": "JGM JoePass V-aug", "p": ["8", "8", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s13", "s15", "s16", "s15", "s13", "s12", "s8", "s4", "s0"], "authentic": true, "w": 4, "hint": "V7のオーギュメント・アルペジオ（ハーモニック・マイナーP5↓に含まれる）", "q": ["dom"], "vWhole": true, "ms": true},
+      {"cat": "JGM JoePass m-M7", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s14", "s11", "s12", "s14", "s15", "s14", "s12", "s11"], "q": ["min"], "authentic": true, "w": 4, "hint": "M7th（♮7）を経由して3拍目の♭3へ着地", "ms": true},
+      {"cat": "JGM JoePass iiV-enc", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s8", "s6", "s3", "s4", "s12", "s7", "s10", "s7"], "q": ["hdim"], "authentic": true, "w": 1.5, "hint": "3拍目のルートを挟み込みでアプローチ", "q2": ["dom"]},
+      {"cat": "JGM JoePass V-dim", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s1", "s4", "s7", "s10", "s13", "s16", "s19"], "authentic": true, "w": 4, "hint": "V7上で♭9からのディミニッシュ・アルペジオ（ハーモニック・マイナーP5↓に含まれる）", "q": ["dom"], "vWhole": true, "ms": true},
+      {"cat": "JGM JoePass mMaj7", "p": ["8", "8", "8", "8", "4", "4"], "d": ["s0", "s3", "s7", "s11", "s14", "s15"], "q": ["min"], "authentic": true, "w": 4, "hint": "トニック・マイナーはいつでもm△7のアルペジオが使える", "ms": true},
+      {"cat": "JGM JoePass iiV-q", "p": ["4", "4", "4", "4"], "d": ["s12", "s10", "s3", "s1"], "q": ["hdim"], "authentic": true, "w": 1.5, "hint": "4分音符で：V7は♯9→♭9", "q2": ["dom"]},
+      {"cat": "JGM JoePass 5th-orn", "p": ["8", "16", "16", "8", "8", "4", "z4"], "d": ["s7", "s8", "s7", "s6", "s7", "s12"], "q": ["min"], "authentic": true, "w": 1.5, "hint": "5度の装飾（上下からアプローチ）→ルート"},
+      {"cat": "JGM JoePass tonic", "p": ["4", "4", "4", "8", "8"], "d": ["s18", "s17", "s15", "s14", "s11"], "authentic": true, "w": 3, "hint": "ii–Vをトニック・マイナーのトーナリティだけで：ブルーノート（♭5）から", "q": ["min"], "tonicWhole": true},
+      {"cat": "JGM JoePass seq", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s15", "s14", "s12", "s10", "s14", "s12", "s10"], "q": ["min"], "authentic": true, "w": 1.5, "hint": "同じ形で下降（モチーフの反復）"},
+      {"cat": "JGM JoePass iiV-close", "p": ["8", "8", "8", "8", "4", "4"], "d": ["s6", "s10", "s8", "s6", "s0", "s7"], "q": ["hdim"], "authentic": true, "w": 1.5, "hint": "同型モチーフに対する結びの2音（V7のR・5）", "q2": ["dom"]},
+      {"cat": "JGM JoePass II7", "p": ["4", "8", "8", "z8", "8", "z8", "8"], "d": ["s4", "s13", "s3", "s7", "s5"], "q": ["hdim"], "authentic": true, "w": 1.5, "hint": "m7(♭5)をⅡ7化（3rd・♭9）→V7、最後の音は次のトニックの先取り", "q2": ["dom"]},
+      {"cat": "JGM JoePass ivm", "p": ["z8", "8", "trip8", "trip8", "trip8", "8", "8", "z8", "8"], "d": ["s3", "s6", "s10", "s13", "s0", "s3", "s3"], "q": ["hdim"], "authentic": true, "w": 1.5, "hint": "m7(♭5)＝サブドミナント・マイナー代理：短3度上のm7（Ⅳm7）を弾く", "q2": ["dom"]},
+      {"cat": "JGM JoePass tonic2", "p": ["trip8", "trip8", "trip8", "2", "8", "8"], "d": ["s18", "s17", "s15", "s17", "s15", "s10"], "authentic": true, "w": 3, "hint": "ii–Vをトニック・マイナーのトーナリティで：ブルーノート（♭5）の3連", "q": ["min"], "tonicWhole": true},
+      {"cat": "JGM JoePass delay", "p": ["8", "8", "z8", "8", "4", "z4"], "d": ["s11", "s14", "s13", "s12"], "q": ["min"], "authentic": true, "w": 1.5, "hint": "前のV7をずらし込んで3拍目でトニックに解決"},
+      {"cat": "JGM JoePass toI", "p": ["z4", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s2", "s10", "s12", "s14", "s16"], "q": ["min"], "authentic": true, "w": 1.5, "hint": "次の小節（Ⅰ△7）へ向かうフレーズ", "q2": ["dom"]},
+      {"cat": "JGM JoePass maj-up", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s2", "s4", "s5", "s7", "s9", "s7", "s5"], "q": ["maj"], "authentic": true, "w": 1.5, "hint": "スケールで上行（11thは経過音）"},
+      {"cat": "JGM JoePass maj-orn", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s16", "s12", "s7", "s5", "s4", "s7", "s9", "s11"], "q": ["maj"], "authentic": true, "w": 1.5, "hint": "コードトーンの装飾：11thから3rdへ"},
+      {"cat": "JGM JoePass blue", "p": ["trip8", "trip8", "trip8", "4", "z4", "z8", "8"], "d": ["s5", "s6", "s10", "s5", "s1"], "q": ["dom"], "authentic": true, "w": 1.5, "hint": "V7上のブルーノート（♭5）"},
+      {"cat": "JGM JoePass enc-ant", "p": ["4", "8", "8", "8", "8", "8", "8"], "d": ["s4", "s13", "s11", "s12", "s11", "s10", "s8"], "q": ["dom"], "authentic": true, "w": 1.5, "hint": "ルートへの挟み込み＋次のコードの♭3を先取り"},
+      {"cat": "JGM JoePass alt", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s13", "s12", "s10", "s8", "s4", "s3", "s1"], "q": ["dom"], "authentic": true, "w": 4, "hint": "7thコード上の定番オルタード・フレーズ", "ms": true},
+      {"cat": "JGM JoePass dim-app", "p": ["8", "8", "16", "16", "16", "16", "8", "8", "8", "8"], "d": ["s7", "s5", "s4", "s7", "s10", "s13", "s10", "s11", "s12", "s10"], "q": ["dom"], "authentic": true, "w": 4, "hint": "V7上の♭9からのdimアルペジオ（16分）＋半音アプローチ", "ms": true},
+      {"cat": "JGM JoePass aug-root", "p": ["8", "8", "8", "8", "8", "8", "z8", "8"], "d": ["s20", "s16", "s13", "s11", "s12", "s20", "s20"], "q": ["dom"], "authentic": true, "w": 4, "hint": "オーギュメント・アルペジオからルートを挟み込み、トニックの♭3を先取り", "ms": true},
+      {"cat": "JGM JoePass motif1", "p": ["4", "4", "4", "4"], "d": ["s15", "s12", "s7", "s3"], "q": ["min"], "authentic": true, "w": 1.5, "hint": "モチーフの提示（4分音符のコードトーン）"},
+      {"cat": "JGM JoePass motif2", "p": ["z8", "8", "4", "4", "4"], "d": ["s15", "s12", "s7", "s3"], "q": ["min"], "authentic": true, "w": 1.5, "hint": "モチーフの発展（リズムを変える）"},
+      {"cat": "JGM JoePass motif3", "p": ["z8", "8", "4", "4", "4"], "d": ["s18", "s15", "s12", "s7"], "q": ["min"], "authentic": true, "w": 1.5, "hint": "モチーフの終止：ブルーノート（♭5）から"},
+      {"cat": "JGM JoePass II7b", "p": ["4", "4", "4", "8", "8"], "d": ["s4", "s13", "s7", "s4", "s5"], "q": ["hdim"], "authentic": true, "w": 1.5, "hint": "Ⅱ7化（3rd→♭9）→V7、最後は次のトニックの先取り", "q2": ["dom"]},
+      {"cat": "JGM JoePass blue2", "p": ["4", "8", "8", "8", "4."], "d": ["s0", "s3", "s0", "s6", "s5"], "q": ["min"], "authentic": true, "w": 1.5, "hint": "ブルーノート（♭5）から11thへ"},
+      {"cat": "JGM JoePass scale", "p": ["8", "8", "8", "8", "4", "8", "8"], "d": ["s10", "s7", "s5", "s3", "s2", "s3", "s0"], "q": ["min"], "authentic": true, "w": 1.5, "hint": "トニックに着地したあとスケールで歌う"},
+      {"cat": "JGM JoePass Ex8", "p": ["8", "8", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s13", "s15", "s16", "s15", "s13", "s12", "s8", "s4", "s0"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s7", "s4", "s5", "s7", "s8", "s7", "s5", "s4"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "V7一発：オーギュメント・アルペジオ", "hint2": "M7thを経由して3拍目の♭3へ着地", "allowIIV": true, "ms": true},
+      {"cat": "JGM JoePass Ex9", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s1", "s4", "s7", "s10", "s13", "s16", "s19"], "p2": ["8", "8", "8", "8", "4", "4"], "d2": ["s17", "s20", "s24", "s28", "s31", "s32"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "V7一発：♭9からのdimアルペジオ", "hint2": "トニック・マイナーでm△7アルペジオ", "allowIIV": true, "ms": true},
+      {"cat": "JGM JoePass Ex10", "p": ["8", "8", "16", "16", "16", "16", "8", "8", "8", "8"], "d": ["s19", "s17", "s16", "s19", "s22", "s25", "s22", "s23", "s24", "s22"], "p2": ["8", "8", "8", "8", "8", "8", "z8", "8"], "d2": ["s20", "s16", "s13", "s11", "s12", "s20", "s20"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "♭9からのdimアルペジオ＋半音アプローチ", "hint2": "オーギュメントからルートの挟み込み", "nextIv": [0], "ms": true},
+      {"cat": "JGM JoePass Ex11a", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s16", "s15", "s14", "s13", "s12", "s8", "s4", "s0"], "p2": ["8", "8", "8", "8", "8", "8", "z4"], "d2": ["s7", "s4", "s5", "s7", "s8", "s5"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "半音階でオーギュメント・アルペジオへ", "hint2": "トニックのコードトーンへ解決", "allowIIV": true, "ms": true},
+      {"cat": "JGM JoePass Ex11b", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s16", "s19", "s22", "s20", "s16", "s12", "s10"], "p2": ["4", "8", "2.5"], "d2": ["s8", "s19", "s17"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "コードトーンでオーギュメント・アルペジオへ", "hint2": "♭7から♭3へ解決", "allowIIV": true, "ms": true},
+      {"cat": "JGM JoePass Ex11c", "p": ["8", "16", "16", "8", "8", "8", "8", "8", "8"], "d": ["s20", "s22", "s20", "s19", "s17", "s16", "s12", "s8", "s4"], "p2": ["8", "8", "8", "8", "8", "4."], "d2": ["s7", "s5", "s4", "s5", "s8", "s12"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "スケールでオーギュメント・アルペジオへ", "hint2": "ルートを挟み込んで♭3・5へ", "allowIIV": true, "ms": true},
+      {"cat": "JGM JoePass Ex11d", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s24", "s20", "s16", "s12", "s13", "s16", "s19", "s22"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s20", "s17", "s12", "s8", "s10", "s12", "s8", "s5"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "オーギュメント→♭9からのdimアルペジオへ", "hint2": "トニックのアルペジオ", "allowIIV": true, "ms": true},
+      {"cat": "JGM JoePass Ex12a", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s4", "s7", "s10", "s13", "s12", "s10", "s9", "s7"], "p2": ["4", "8", "8", "z8", "8", "4"], "d2": ["s8", "s8", "s5", "s5", "s0"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "♭9からのdimアルペジオ→半音階でアプローチ", "hint2": "トニックの3rdに着地", "allowIIV": true, "ms": true},
+      {"cat": "JGM JoePass Ex12b", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s25", "s22", "s19", "s16", "s15", "s13", "s10", "s11"], "p2": ["8", "8", "8", "8", "z2"], "d2": ["s12", "s7", "s10", "s8"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "dimアルペジオ→挟み込みでアプローチ", "hint2": "トニックの5thに着地", "allowIIV": true, "ms": true},
+      {"cat": "JGM JoePass Ex12c", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s16", "s7", "s10", "s13", "s12", "s11", "s10", "s7"], "p2": ["4", "8", "8", "z2"], "d2": ["s8", "s12", "s17"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "順序を変えたdimアルペジオ→半音階", "hint2": "トニックの3rdに着地", "allowIIV": true, "ms": true},
+      {"cat": "JGM JoePass Ex12d", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s16", "s19", "s22", "s25", "s24", "s20", "s16", "s13"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s12", "s6", "s7", "s10", "s8", "s4", "s7", "s5"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "dim→オーギュメントを連結", "hint2": "V7を2拍延長して3拍目でトニックの3rdへ", "allowIIV": true, "ms": true},
+      {"cat": "JGM JoePass Ex5", "p": ["z2", "z8", "8", "z8", "8"], "d": ["s7", "s4"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s5", "s8", "s12", "s15", "s12", "s8", "s7", "s5"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "3・4拍目：次のルートへの挟み込み（休符入り）", "hint2": "1拍目のルートからアルペジオ→スケールで流す", "allowIIV": true},
+      {"cat": "JGM JoePass Ex6", "p": ["z2", "trip8", "trip8", "trip8", "8", "8"], "d": ["s16", "s17", "s18", "s19", "s16"], "p2": ["8", "8", "trip8", "trip8", "trip8", "4", "8", "8"], "d2": ["s17", "s7", "s8", "s12", "s15", "s19", "s20", "s17"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "3連符を使ったルートへの挟み込み", "hint2": "♭3へのアプローチを入れたアルペジオ", "allowIIV": true},
+      {"cat": "JGM JoePass Ex7", "p": ["z2", "8", "8", "8", "8"], "d": ["s15", "s14", "s13", "s11"], "p2": ["8", "8", "8", "8", "4", "8", "8"], "d2": ["s12", "s15", "s17", "s20", "s24", "s17", "s20"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "1拍目の5thへの挟み込み", "hint2": "5thからアルペジオ、3拍目の5thにも半音下から", "allowIIV": true},
+      {"cat": "JGM KamiPhrase m0", "p": ["8", "8", "8", "8", "z2"], "d": ["s3", "s0", "s2", "s0"], "q": ["min"], "authentic": true, "w": 1.5, "hint": "短いマイナー・モチーフ（休符で位置を自由に動かせる）"},
+      {"cat": "JGM KamiPhrase m1", "p": ["z4", "8", "8", "8", "8", "z4"], "d": ["s3", "s0", "s2", "s0"], "q": ["min"], "authentic": true, "w": 1.5, "hint": "短いマイナー・モチーフを1拍休んでから"},
+      {"cat": "JGM KamiPhrase m2", "p": ["z2", "8", "8", "8", "8"], "d": ["s3", "s0", "s2", "s0"], "q": ["min"], "authentic": true, "w": 1.5, "hint": "短いマイナー・モチーフを2拍休んでから"},
+      {"cat": "JGM KamiPhrase d0", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s4", "s7", "s10", "s12", "s13", "s15", "s12", "s10"], "q": ["dom"], "authentic": true, "w": 1.5, "hint": "ドミナント・フレーズ（Ⅰの3度へ解決する形）"},
+      {"cat": "JGM KamiPhrase d1", "p": ["z4", "8", "8", "8", "8", "8", "8"], "d": ["s10", "s12", "s13", "s15", "s12", "s10"], "q": ["dom"], "authentic": true, "w": 1.5, "hint": "ドミナント・フレーズの1拍目を削る"},
+      {"cat": "JGM KamiPhrase d2", "p": ["z2", "8", "8", "8", "8"], "d": ["s13", "s15", "s12", "s10"], "q": ["dom"], "authentic": true, "w": 1.5, "hint": "ドミナント・フレーズの1・2拍目を削る"},
+      {"cat": "JGM KamiPhrase s1", "p": ["8", "8", "8", "8", "z2"], "d": ["s15", "s12", "s14", "s12"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s9", "s12", "s15", "s17", "s18", "s20", "s17", "s15"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "Ⅱm7は短いモチーフで（誰が）", "hint2": "Ⅴ7のフレーズ（どうした）"},
+      {"cat": "JGM KamiPhrase s2", "p": ["z2", "z4", "8", "8"], "d": ["s3", "s0"], "p2": ["8", "8", "z4", "8", "8", "8", "8"], "d2": ["s2", "s0", "s6", "s8", "s5", "s3"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "Ⅱm7のモチーフを後ろへずらす", "hint2": "Ⅱm7のモチーフがⅤ7にずれ込んでも成立する"},
+      {"cat": "JGM KamiPhrase s3", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s4", "s7", "s10", "s12", "s13", "s15", "s12", "s10"], "p2": ["2", "8", "8", "8", "8"], "d2": ["s9", "s12", "s9", "s7", "s5"], "q": ["dom"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "Ⅴ7のフレーズ→Ⅰの3度に解決", "hint2": "解決音を2分音符にして、メジャー・フレーズは3拍目から"},
+      {"cat": "JGM KamiPhrase s4", "p": ["2", "8", "8", "8", "8"], "d": ["s16", "s19", "s16", "s14", "s12"], "p2": ["4", "8", "2.5"], "d2": ["s11", "s7", "s9"], "q": ["maj"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "3度を伸ばしてからメジャー・フレーズ", "hint2": "（次のⅣ△7は無視してⅠ△7の2小節として）", "nextIv": [0, 5]},
+      {"cat": "JGM KamiPhrase s5", "p": ["8", "8", "8", "8", "4", "8", "8"], "d": ["s19", "s16", "s14", "s12", "s11", "s7", "s9"], "p2": ["1"], "d2": ["s9"], "q": ["maj"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "メジャー・フレーズ（1拍目から）", "hint2": "6thを伸ばす", "nextIv": [0, 5]},
+      {"cat": "JGM KamiPhrase s6", "p": ["z4", "8", "8", "8", "8", "4"], "d": ["s19", "s16", "s14", "s12", "s11"], "p2": ["8", "2.", "z8"], "d2": ["s7", "s9"], "q": ["maj"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "メジャー・フレーズを2拍目から（開始位置をずらす）", "nextIv": [0, 5]},
+      {"cat": "JGM KamiPhrase s7", "p": ["z2", "z4", "8", "8"], "d": ["s19", "s16"], "p2": ["8", "8", "4", "8", "4."], "d2": ["s14", "s12", "s11", "s7", "s9"], "q": ["maj"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "メジャー・フレーズを4拍目から（開始位置をずらす）", "nextIv": [0, 5]},
+      {"cat": "JGM KamiPhrase s8", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s4", "s7", "s10", "s12", "s13", "s15", "s12", "s10"], "p2": ["1"], "d2": ["s8"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "Ⅴ7のフレーズ（短調でも同じ形）", "hint2": "♭3に解決"},
+      {"cat": "ChordTone Cycle6 1", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s11", "s12", "s16", "s19", "s23", "s24", "s28", "s31"], "q": ["maj"], "authentic": true, "w": 0.6, "hint": "コードトーン"},
+      {"cat": "ChordTone Cycle6 2", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s24", "s22", "s19", "s16", "s12", "s10", "s7", "s4"], "q": ["dom"], "authentic": true, "w": 0.6, "hint": "コードトーン"},
+      {"cat": "ChordTone Cycle6 3", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s3", "s7", "s10", "s12", "s15", "s19", "s22"], "q": ["min"], "authentic": true, "w": 0.6, "hint": "コードトーン"},
+      {"cat": "ChordTone Cycle6 4", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s28", "s24", "s22", "s19", "s16", "s12", "s10", "s7"], "q": ["dom"], "authentic": true, "w": 0.6, "hint": "コードトーン"},
+      {"cat": "ChordTone Cycle7 1", "p": ["z8", "8", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s11", "s12", "s16", "s19", "s23", "s24", "s19", "s16"], "q": ["maj"], "authentic": true, "w": 1.2, "hint": "コードトーン"},
+      {"cat": "ChordTone Cycle7 2", "p": ["8", "z8", "8", "8", "8", "8", "8", "8"], "d": ["s4", "s7", "s10", "s4", "s7", "s0", "s4"], "q": ["dom"], "authentic": true, "w": 1.2, "hint": "コードトーン"},
+      {"cat": "ChordTone Cycle7 3", "p": ["4", "8", "8", "8", "8", "8", "8"], "d": ["s10", "s7", "s3", "s0", "s3", "s7", "s10"], "q": ["min"], "authentic": true, "w": 1.2, "hint": "コードトーン"},
+      {"cat": "ChordTone Cycle7 4", "p": ["8", "z8", "8", "8", "8", "8", "4"], "d": ["s4", "s16", "s12", "s10", "s7", "s4"], "q": ["dom"], "authentic": true, "w": 1.2, "hint": "コードトーン"},
+      {"cat": "JGM Wes maj", "p": ["8", "4", "8", "8", "8", "8", "8"], "d": ["s16", "s7", "s14", "s11", "s12", "s16", "s19"], "q": ["maj"], "authentic": true, "w": 1.5, "hint": "メジャー・スケール基盤のストレートなライン"},
+      {"cat": "JGM Wes sub1", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s4", "s8", "s11", "s8", "s15", "s13", "s11", "s10"], "q": ["dom"], "authentic": true, "w": 4, "hint": "裏のツー・ファイヴ：半音上のm7→裏コード7（Ⅴ7上で）", "ms": true},
+      {"cat": "JGM Wes split", "p": ["4.", "8", "8", "4."], "d": ["s5", "s2", "s4", "s7"], "q": ["dom"], "authentic": true, "w": 1.5, "hint": "Ⅴ7をⅡm7→Ⅴ7に分割（ミクソリディアン）"},
+      {"cat": "JGM Wes alt", "p": ["z4", "z8", "8", "4", "trip8", "trip8", "trip8"], "d": ["s14", "s15", "s13", "s12", "s10"], "q": ["dom"], "authentic": true, "w": 4, "hint": "♯9・♭9のオルタード・テンション", "ms": true},
+      {"cat": "JGM Wes maj2", "p": ["z4", "z8", "8", "8", "8", "8", "8"], "d": ["s7", "s9", "s11", "s12", "s14"], "q": ["maj"], "authentic": true, "w": 1.5, "hint": "メジャー・スケールで上行（次の裏ツー・ファイヴへ）"},
+      {"cat": "JGM Wes sub2", "p": ["8", "8", "8", "8", "z8", "8", "8", "8"], "d": ["s4", "s8", "s15", "s13", "s3", "s4", "s6"], "q": ["dom"], "authentic": true, "w": 4, "hint": "裏のツー・ファイヴ：半音上のm7→裏コード7（Ⅴ7上で）", "ms": true},
+      {"cat": "JGM Wes split2", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s2", "s4", "s5", "s7", "s9", "s7", "s5", "s2"], "q": ["dom"], "authentic": true, "w": 1.5, "hint": "Ⅴ7をⅡm7→Ⅴ7に分割（ミクソリディアン）"},
+      {"cat": "JGM Wes sub3", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s13", "s11", "s8", "s6", "s4", "s3", "s1"], "q": ["dom"], "authentic": true, "w": 4, "hint": "裏のツー・ファイヴ：半音上のm7→裏コード7（Ⅴ7上で）", "ms": true},
+      {"cat": "Christian Blues 1", "p": ["4", "4", "4", "8", "8"], "d": ["s12", "s14", "s15", "s12", "s10"], "q": ["dom"], "authentic": true, "w": 2, "hint": "クリスチャン：ブルーノート（m3rd）を3拍目に"},
+      {"cat": "Christian Blues 2", "p": ["8", "8", "8", "8", "8", "8", "z8", "8"], "d": ["s16", "s14", "s12", "s10", "s11", "s14", "s23"], "q": ["dom"], "authentic": true, "w": 2, "hint": "クリスチャン：コードトーン主体、最後は次のⅠ7の3度を先取り"},
+      {"cat": "Christian Blues 3", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s19", "s21", "s19", "s16", "s14", "s12", "s11", "s10"], "q": ["dom"], "authentic": true, "w": 2, "hint": "クリスチャン：ミクソリディアン＋クロマチック・アプローチ"},
+      {"cat": "Christian Blues 4", "p": ["8", "8", "8", "8", "4", "4"], "d": ["s14", "s10", "s7", "s6", "s5", "s4"], "q": ["dom"], "authentic": true, "w": 2, "hint": "クリスチャン：クロマチックで下降"},
+      {"cat": "Christian Blues 5", "p": ["8", "8", "8", "8", "8", "8", "z4"], "d": ["s10", "s16", "s19", "s21", "s22", "s26"], "q": ["dom"], "authentic": true, "w": 2, "hint": "クリスチャン：♭7からのコードトーン"},
+      {"cat": "Christian Blues 6", "p": ["4", "8", "8", "8", "8", "8", "8"], "d": ["s10", "s9", "s10", "s9", "s7", "s3", "s0"], "q": ["dom"], "authentic": true, "w": 2, "hint": "クリスチャン：Ⅰ7に戻る前にⅣm（Ⅳ7→Ⅳm）", "q2": ["min"]},
+      {"cat": "Christian Blues 7", "p": ["8", "8", "8", "8", "8", "8", "trip8", "trip8", "trip8"], "d": ["s4", "s7", "s5", "s3", "s4", "s0", "s1", "s4", "s7"], "q": ["dom"], "authentic": true, "w": 2, "hint": "クリスチャン：4拍目で次のⅥ7を先取り"},
+      {"cat": "Christian Blues 8", "p": ["8", "8", "z8", "4.", "8", "8"], "d": ["s2", "s7", "s15", "s12", "s9"], "q": ["dom"], "authentic": true, "w": 2, "hint": "クリスチャン：♯9を伸ばす"},
+      {"cat": "Christian Blues 9", "p": ["8", "8", "8", "8", "4", "4"], "d": ["s13", "s10", "s7", "s6", "s5", "s4"], "q": ["min"], "authentic": true, "w": 2, "hint": "クリスチャン：クロマチックの下降"},
+      {"cat": "Christian Blues 10", "p": ["8", "8", "4", "4", "8", "8"], "d": ["s10", "s16", "s19", "s26", "s24", "s21"], "q": ["dom"], "authentic": true, "w": 2, "hint": "クリスチャン：コードトーン＋9th"},
+      {"cat": "Christian Blues 11", "p": ["8", "8", "4", "8", "8", "z8", "8"], "d": ["s12", "s9", "s7", "s11", "s12", "s16"], "q": ["maj"], "authentic": true, "w": 2, "hint": "クリスチャン：Ⅰで締めくくり"},
+      {"cat": "Parker JGM Billie 1", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s6", "s7", "s12", "s14", "s16", "s14", "s10", "s12"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：コードトーン＋9th、3rdの半音下から入る"},
+      {"cat": "Parker JGM Billie 4", "p": ["8", "8", "16", "16", "16", "16", "8", "8", "8", "8"], "d": ["s15", "s16", "s12", "s14", "s12", "s9", "s12", "s14", "s12", "s12"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：9thをネイバー・トーンにした装飾"},
+      {"cat": "Parker JGM Billie 5", "p": ["z4", "z8", "8", "8", "8", "z8", "8"], "d": ["s11", "s12", "s7", "s10"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：ブルース・スケール基盤（拍の裏を多用）"},
+      {"cat": "Parker JGM Billie 6", "p": ["z8", "4.", "8", "8", "8", "8"], "d": ["s0", "s5", "s2", "s7", "s5"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：ブルース・スケール基盤のフレーズ"},
+      {"cat": "Parker JGM Billie 8", "p": ["4", "8", "8", "8", "8", "8", "8"], "d": ["s19", "s10", "s8", "s4", "s13", "s10", "s11"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー：6度音程の半音下行＋D7へのディレイド・リゾルヴ", "q2": ["dom"]},
+      {"cat": "Parker JGM Billie 9 iiV", "p": ["4", "z8", "8", "8", "8", "8", "8"], "d": ["s19", "s24", "s23", "s19", "s15", "s10"], "p2": ["4", "z8", "8", "8", "8", "8", "8"], "d2": ["s22", "s22", "s21", "s21", "s19", "s19"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 4, "hint": "パーカー：Ⅱm7のルートから半音ずつ下行するクリシェ（R→M7）", "hint2": "パーカー：クリシェの続き（V7の11th→3rdへ）", "iiVUnit": true},
+      {"cat": "Parker JGM Billie 11", "p": ["4", "z8", "8", "8", "8", "4"], "d": ["s19", "s12", "s12", "s9", "s12"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：3拍フレーズで締めくくる"},
+      {"cat": "Parker JGM Conf 2", "p": ["8", "8", "16", "16", "16", "16", "4", "8", "8"], "d": ["s3", "s10", "s6", "s8", "s6", "s3", "s12", "s4", "s10"], "q": ["hdim"], "authentic": true, "w": 2, "hint": "パーカー：16分は前半2音が装飾、後半2音が主音（A7の♭9・3rdへ）", "q2": ["dom"]},
+      {"cat": "Parker JGM Conf 4", "p": ["8", "8", "16", "16", "16", "16", "z8", "4", "8"], "d": ["s7", "s10", "s9", "s10", "s9", "s7", "s0", "s5"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー：16分の装飾音でⅡm7→V7", "q2": ["dom"]},
+      {"cat": "Parker JGM Conf 5", "p": ["8", "8", "16", "16", "16", "16", "8", "4."], "d": ["s13", "s12", "s10", "s12", "s10", "s7", "s12", "s10"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：Fマイナー・ペンタ＋♭5（ブルージー）"},
+      {"cat": "Parker JGM Conf 6", "p": ["z8", "8", "16", "16", "16", "16", "8", "8", "8", "8"], "d": ["s15", "s13", "s15", "s13", "s10", "s4", "s7", "s0", "s9"], "q": ["hdim"], "authentic": true, "w": 2, "hint": "パーカー：最後に次のV7の3rdを先取り", "q2": ["dom"]},
+      {"cat": "Parker JGM Conf 7", "p": ["4", "8", "8", "z4", "z8", "16", "16"], "d": ["s4", "s9", "s2", "s8", "s7"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：3rdから。最後は次のコードの♭5へのクロマチック・アプローチ"},
+      {"cat": "Parker JGM Conf 8", "p": ["8", "8", "8", "8", "z8", "4."], "d": ["s18", "s10", "s12", "s9", "s0"], "q": ["hdim"], "authentic": true, "w": 2, "hint": "パーカー：m7(♭5)の♭5に着地してからV7へ", "q2": ["dom"]},
+      {"cat": "Parker JGM Conf B2", "p": ["trip8", "trip8", "trip8", "4", "z8", "4", "8"], "d": ["s13", "s15", "s11", "s11", "s4", "s10"], "q": ["hdim"], "authentic": true, "w": 2, "hint": "パーカー：小節全体をV7と捉え♯11を強調", "q2": ["dom"]},
+      {"cat": "Parker JGM Conf B6", "p": ["z8", "8", "8", "8", "16", "16", "16", "16", "z4"], "d": ["s6", "s10", "s13", "s7", "s8", "s7", "s4"], "q": ["hdim"], "authentic": true, "w": 2, "hint": "パーカー：半音上の△のコードトーン→V7の5thへディレイド・リゾルヴ", "q2": ["dom"]},
+      {"cat": "Parker JGM Conf B7", "p": ["8", "8", "16", "16", "16", "16", "8", "8", "8", "8"], "d": ["s0", "s3", "s2", "s3", "s2", "s0", "s12", "s8", "s9", "s5"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー：Ⅱm7は16分の装飾、V7は♯5→13th", "q2": ["dom"]},
+      {"cat": "Parker JGM Conf C1", "p": ["4", "z16", "16", "16", "16", "8", "8", "z8", "8"], "d": ["s12", "s7", "s3", "s0", "s11", "s7", "s7"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー：Ⅰmのコード分解→ルートから半音ずつ下がるクリシェ（R→M7）", "q2": ["min"]},
+      {"cat": "Parker JGM Conf C2", "p": ["8", "16", "16", "8", "8", "8", "8", "z4"], "d": ["s10", "s12", "s10", "s7", "s3", "s3", "s1"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー：クリシェの続き（m7）→V7のテンション", "q2": ["dom"]},
+      {"cat": "Parker JGM Conf C5", "p": ["8", "16", "16", "16", "16", "8", "8", "8", "8", "8"], "d": ["s10", "s0", "s3", "s9", "s7", "s3", "s3", "s5", "s2", "s1"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー：Ⅱm7のコードトーン主体（次のⅤ7へ半音でつなぐ）"},
+      {"cat": "Parker JGM Moose 1", "p": ["4", "z8", "8", "8", "8", "4"], "d": ["s7", "s19", "s19", "s16", "s17"], "q": ["maj"], "authentic": true, "w": 2, "hint": "パーカー：Billie's Bounceと同じ3拍フレーズのリズム"},
+      {"cat": "Parker JGM Moose 2", "p": ["z8", "8", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s10", "s7", "s3", "s0", "s5", "s2", "s8", "s9"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー：Ⅱm7のコード分解（3連）→V7", "q2": ["dom"]},
+      {"cat": "Parker JGM Moose 6", "p": ["8", "8", "trip8", "trip8", "trip8", "8", "4", "8"], "d": ["s14", "s11", "s7", "s9", "s7", "s10", "s17", "s14"], "q": ["maj"], "authentic": true, "w": 2, "hint": "パーカー：Ⅳ→♭Ⅶ7：♭Ⅶ7の音で（3連のハンマリング＆プリング）", "q2": ["dom"]},
+      {"cat": "Parker JGM Moose 7", "p": ["8", "8", "8", "8", "4", "z8", "8"], "d": ["s14", "s10", "s11", "s12", "s12", "s14"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：5th下のメジャー・キーを意識した明るいフレーズ"},
+      {"cat": "Parker JGM Moose 9 iiV", "p": ["4", "z8", "8", "8", "8", "4"], "d": ["s15", "s7", "s14", "s12", "s9"], "p2": ["8", "8", "8", "8", "4.", "8"], "d2": ["s7", "s3", "s7", "s14", "s14", "s12"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー：メジャー・キーのツー・ファイヴ", "hint2": "パーカー：V7はコードトーン＋13th", "iiVUnit": true},
+      {"cat": "Parker JGM Moose 10 iiV", "p": ["4", "z8", "8", "8", "8", "8", "8"], "d": ["s5", "s2", "s3", "s2", "s1", "s2"], "p2": ["4", "z8", "8", "z8", "8", "z8", "8"], "d2": ["s3", "s8", "s6", "s4"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー：Ⅱm7の5thを半音で囲む", "hint2": "パーカー：V7はオルタード・テンション（♯9・♭9）＋3rdへの半音を拍の裏で", "iiVUnit": true},
+      {"cat": "Parker JGM Scrapple 1 iiV", "p": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s11", "s12", "s15", "s14", "s12", "s10", "s7"], "p2": ["8", "8", "z4", "z8", "8", "z8", "8"], "d2": ["s12", "s17", "s15", "s14"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー：拍のウラからオモテへハンマリング／プリングでアクセント", "hint2": "パーカー：V7は拍の裏の音を続けたリズム", "iiVUnit": true},
+      {"cat": "Parker JGM Scrapple 2 iiV", "p": ["8", "8", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s15", "s22", "s19", "s15", "s12", "s14", "s7", "s12", "s6"], "p2": ["z4", "z8", "8", "z8", "8", "z8", "8"], "d2": ["s14", "s15", "s14"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー：Ⅱm7の分散（3連）、最後に次のV7の♭9", "hint2": "パーカー：拍の裏の音を続けたリズミックなフレーズ", "iiVUnit": true},
+      {"cat": "Parker JGM Scrapple B1", "p": ["z2", "16", "16", "16", "16", "8", "8"], "d": ["s9", "s10", "s9", "s7", "s5", "s4"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：V7とツー・ファイヴになるⅡm7を意識"},
+      {"cat": "Parker JGM Scrapple B2", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s14", "s12", "s10", "s9", "s7", "s5", "s4", "s7"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：Ⅱm7→V7を意識したメロディックな下行"},
+      {"cat": "Parker JGM Scrapple B3", "p": ["8", "8", "8", "8", "8", "4."], "d": ["s5", "s7", "s9", "s5", "s7", "s2"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：V7とツー・ファイヴになるⅡm7を意識した音使い"},
+      {"cat": "Parker JGM Scrapple B4", "p": ["z4", "z8", "16", "16", "16", "16", "16", "16", "4"], "d": ["s12", "s11", "s10", "s9", "s7", "s5", "s4"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：ルートから3rdまで素早く下りる"},
+      {"cat": "Parker JGM Chasin 1", "p": ["z8", "8", "z8", "8", "8", "8", "8", "8"], "d": ["s12", "s14", "s16", "s14", "s12", "s11"], "q": ["maj"], "authentic": true, "w": 2, "hint": "パーカー：3・4拍目のオモテにコード・トーン（メジャー・スケール基盤）"},
+      {"cat": "Parker JGM Chasin 2", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s14", "s15", "s7", "s4", "s5", "s7", "s9"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー：メジャー・スケール基盤（3・4拍目のオモテにコードトーン）", "q2": ["dom"]},
+      {"cat": "Parker JGM Chasin 3", "p": ["4", "z8", "8", "z8", "8", "z8", "8"], "d": ["s7", "s10", "s11", "s9"], "q": ["maj"], "authentic": true, "w": 2, "hint": "パーカー：リズミックなアクセント（Ⅵ7のテンションを拍の裏で）", "q2": ["dom"]},
+      {"cat": "Parker JGM Chasin 4", "p": ["4", "z8", "8", "8", "8", "8", "8"], "d": ["s5", "s7", "s4", "s5", "s7", "s9"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー：Ⅱm7の11thへディレイド・リゾルヴ", "q2": ["dom"]},
+      {"cat": "Parker JGM Chasin 5", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s14", "s7", "s8", "s10", "s12", "s14", "s16", "s14"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：コード・トーン＋♭13th・9th"},
+      {"cat": "Parker JGM Chasin B1", "p": ["z4", "z8", "8", "trip8", "trip8", "trip8", "8", "8"], "d": ["s7", "s12", "s10", "s9", "s7", "s5"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：次の小節の9thを解決先にするドミナント・フレーズ"},
+      {"cat": "Parker JGM Chasin B2", "p": ["8", "8", "8", "8", "2"], "d": ["s4", "s7", "s10", "s12", "s14"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：9thに解決して伸ばす"},
+      {"cat": "Parker JGM Chasin B3", "p": ["4", "trip8", "trip8", "trip8", "2"], "d": ["s21", "s16", "s14", "s10", "s21"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：上の音（6th）を持続音に下の弦を挟むシーケンス"},
+      {"cat": "Parker JGM Chasin B5", "p": ["8", "8", "8", "8", "trip8", "trip8", "trip8", "8", "8"], "d": ["s10", "s9", "s7", "s5", "s7", "s10", "s14", "s21", "s20"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：V7とツー・ファイヴになるⅡm7を意識"},
+      {"cat": "Parker JGM Chasin B6", "p": ["8", "8", "8", "8", "8", "16", "16", "8", "8"], "d": ["s14", "s13", "s12", "s9", "s10", "s12", "s10", "s9", "s8"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：ルートに向けたクロマチック"},
+      {"cat": "Parker JGM Chasin B7", "p": ["8", "8", "trip8", "trip8", "trip8", "8", "4."], "d": ["s19", "s17", "s16", "s7", "s10", "s13", "s12"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー：3rdへ下行→♭9thを経てルートに解決"},
+      {"cat": "Parker JGM HiraEx2 iiV", "p": ["8", "8", "trip8", "trip8", "trip8", "z4", "z8", "8"], "d": ["s11", "s9", "s4", "s1", "s8", "s6"], "p2": ["8", "8", "z4", "z2"], "d2": ["s5", "s0"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 4, "hint": "パーカー：♭Ⅲm7：Ⅵ7の代わりにトライトーン上のm7（次のⅡm7へ半音下で）", "hint2": "パーカー：Ⅱm7に着地"},
+      {"cat": "Parker JGM HiraEx3 iiV", "p": ["4", "z8", "8", "8", "8", "8", "8"], "d": ["s7", "s12", "s11", "s7", "s3", "s0"], "p2": ["4", "z8", "8", "8", "8", "8", "8"], "d2": ["s10", "s10", "s9", "s9", "s7", "s7"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー：Ⅱm7→Ⅴ7で半音下行のクリシェ（R→M7）", "hint2": "パーカー：クリシェの続き（V7の11th→3rdへ）", "iiVUnit": true}
+    ];
+    for (let i = PHRASE_DICTIONARY.length - 1; i >= 0; i--) if (GUITAR_SYNC_REMOVE.has(PHRASE_DICTIONARY[i].cat)) PHRASE_DICTIONARY.splice(i, 1);
+    PHRASE_DICTIONARY.forEach(c => { if (GUITAR_SYNC_HINTS[c.cat] !== undefined) c.hint = GUITAR_SYNC_HINTS[c.cat]; });
+    PHRASE_DICTIONARY.push(...GUITAR_SYNC_ADD);
 
     // 16分系（16分・3連16分）を含むフレーズか
     // ジャズの実フレーズ（Parker・Coltrane・Christian）から取ったリズム。音の数ごとにまとめる
@@ -3407,6 +3695,77 @@ const AUTUMN_LEAVES_MELODY = [
     };
 
     // 添付ファイル（arpeggio solo etude.html）と同じピアノボイシング伴奏生成
+    // ジョー・パス流の「単語」：1・3拍目にコードトーン（ターゲット）を置き、その間を2拍以内の短い音のグループでつなぐ。
+    // グループは「挟み込み（上下から）」「3音の挟み込み」「半音階」「休符入り」「3連の半音階」「アルペジオ」。
+    // 最後のグループは次の小節の1拍目のコードトーンへ向かう
+    const makePassWordCells = (segs, nextRaw, count = 4) => {
+      if (!segs.length || segs.length > 2) return [];
+      const chordAtHalf = (h) => (segs.length === 2 ? segs[h] : segs[0]).chord;
+      const nextChord = nextRaw ? parseChord(String(nextRaw).split(/\s+/).filter(Boolean)[0]) : null;
+      const tones = (ch) => {
+        const q = chordQuality(ch.name);
+        const third = (ch.isMinor || ch.isDim) ? 3 : 4;
+        const fifth = (q === "dim" || q === "hdim") ? 6 : 7;
+        const seventh = q === "dim" ? 9 : (q === "maj" ? (/6/.test(ch.name) && !/maj7/.test(ch.name) ? 9 : 11) : 10);
+        return [[0, 2], [third, 3], [fifth, 2], [seventh, 1]].map(([iv, w]) => ({ pc: (ch.rootPc + iv) % 12, w }));
+      };
+      const isTone = (ch, mm) => tones(ch).some(t => t.pc === ((mm % 12) + 12) % 12);
+      const pickW = (arr) => { let r = Math.random() * arr.reduce((a, x) => a + x.w, 0); for (const x of arr) { r -= x.w; if (r <= 0) return x; } return arr[arr.length - 1]; };
+      const targetsNear = (ch, ref, lo, hi) => {
+        const out = [];
+        tones(ch).forEach(t => { for (let mm = 36; mm <= 57; mm++) if (mm % 12 === t.pc) { const d = Math.abs(mm - ref); if (d >= lo && d <= hi) out.push({ m: mm, w: t.w * (d <= 3 ? 2 : 1) }); } });
+        return out;
+      };
+      const NAMES = { enc: "挟み込み", enc3: "3音の挟み込み", chrom: "半音階", rest: "休符入りの挟み込み", trip: "3連の半音階", arp: "アルペジオ" };
+      const results = [];
+      for (let tries = 0; tries < count * 6 && results.length < count; tries++) {
+        const p = [], ms = [], used = [];
+        const ch0 = chordAtHalf(0);
+        let T = pickW(targetsNear(ch0, 45, 0, 8)).m;
+        let ok = true;
+        for (let h = 0; h < 2 && ok; h++) {
+          const ch = chordAtHalf(h);
+          const N = h === 0 ? chordAtHalf(1) : (nextChord || ch);
+          const types = ["enc", "enc", "enc3", "enc3", "chrom", "rest", "trip", "arp"];
+          const type = types[Math.floor(Math.random() * types.length)];
+          let notes;
+          if (type === "arp") {
+            const up = T < 45 || (T < 51 && Math.random() < 0.5);
+            const seq = [T]; let x = T;
+            while (seq.length < 4) { x += up ? 1 : -1; if (isTone(ch, x)) seq.push(x); if (Math.abs(x - T) > 14) break; }
+            if (seq.length < 4) { ok = false; break; }
+            notes = seq.map(mm => ["8", mm]);
+            const nt = targetsNear(N, seq[3], 1, 3);
+            if (!nt.length) { ok = false; break; }
+            T = pickW(nt).m;
+          } else {
+            const cand = targetsNear(N, T, 1, 5);
+            if (!cand.length) { ok = false; break; }
+            const Tn = pickW(cand).m;
+            const forms = {
+              enc: Math.random() < 0.5 ? [["4", T], ["8", Tn + 2], ["8", Tn - 1]] : [["4", T], ["8", Tn - 1], ["8", Tn + 2]],
+              enc3: Math.random() < 0.5 ? [["8", T], ["8", Tn + 2], ["8", Tn + 1], ["8", Tn - 1]] : [["8", T], ["8", Tn - 1], ["8", Tn + 2], ["8", Tn + 1]],
+              chrom: Tn < T ? [["4", T], ["8", Tn + 2], ["8", Tn + 1]] : [["4", T], ["8", Tn - 2], ["8", Tn - 1]],
+              rest: [["8", T], ["8", Tn + 2], ["z8"], ["8", Tn - 1]],
+              trip: [["trip8", T], ["trip8", Tn + 3], ["trip8", Tn + 2], ["8", Tn + 1], ["8", Tn - 1]]
+            };
+            notes = forms[type];
+            // 先頭のターゲットと直後の音が同じ／ターゲットへの経過音がターゲットと同じになる形は避ける
+            const nn = notes.filter(n => n.length > 1).map(n => n[1]);
+            if (nn.some((v, i) => i > 0 && v === nn[i - 1]) || nn.includes(Tn)) { ok = false; break; }
+            T = Tn;
+          }
+          used.push(NAMES[type]);
+          notes.forEach(n => { p.push(n[0]); if (n.length > 1) ms.push(n[1]); });
+        }
+        if (!ok || ms.some(mm => mm < 33 || mm > 60)) continue;
+        const base = 36 + segs[0].chord.rootPc;
+        results.push({ cat: "JGM PassWords", multi: true, authentic: true, w: 2, p, d: ms.map(mm => "s" + (mm - base)),
+          hint: `1・3拍目にコードトーン（${used.join("→")}）` });
+      }
+      return results;
+    };
+
     const getPianoVoicing = (chord, keySig, accRef) => {
       const rPc = chord.rootPc;
       const thirdPc = rPc + (chord.isMinor || chord.isDim ? 3 : 4);
@@ -4579,7 +4938,16 @@ const AUTUMN_LEAVES_MELODY = [
             } else {
               // 2小節フレーズの後半を予約済みなら、その小節の候補探索は不要
               const spanNow = pendingSpan;
+              // モードごとのフレーズの絞り込み（ii–V の派生フレーズにも使う）
+              const modeOk = (cell) => {
+                if (category === "ALL") return true;
+                if (category === "TRIAD") return cell.cat.includes("Triad") || cell.cat.includes("Drop");
+                if (category === "BEBOP") return ["Parker", "Coltrane", "Christian", "Lage", "Hall", "Bach", "V7", "GM251", "ChordTone", "JGM"].some(k => cell.cat.includes(k));
+                if (category === "PENTA") return cell.cat.includes("Mechanical");
+                return true;
+              };
               let pool = spanNow ? [spanNow.cell] : PHRASE_DICTIONARY.filter(cell => {
+                if (cell.tonicWhole) return false;                    // トーナリティで弾くセルは ii–V の小節にだけ（下で追加）
                 // 2小節ii-Vフレーズ：この小節が m7（1コード）で、次の小節が完全4度上の7th（1コード）のときだけ
                 if (cell.span2) {
                   if (c2Str || globalMeasureIdx + 1 >= measureCount) return false;
@@ -4590,7 +4958,7 @@ const AUTUMN_LEAVES_MELODY = [
                   const nx = parseChord(nxParts[0]);
                   const qa = cell.q || ['min'], qb = cell.qNext || ['dom'];   // 既定は ii（m7）→ V7
                   if (!qa.includes(chordQuality(chord1.name)) || !qb.includes(chordQuality(nx.name))) return false;
-                  if ((nx.rootPc - chord1.rootPc + 12) % 12 !== 5) return false;
+                  if (!(cell.nextIv || [5]).includes((nx.rootPc - chord1.rootPc + 12) % 12)) return false;
                 }
                 // 16分音符の許可判定
                 if (!allow16th && hasSixteenth(cell)) return false;
@@ -4606,11 +4974,7 @@ const AUTUMN_LEAVES_MELODY = [
                   if (uniquePcs1.size < 3 || uniquePcs2.size < 3) return false;
                 }
 
-                if (category !== "ALL") {
-                  if (category === "TRIAD" && !cell.cat.includes("Triad") && !cell.cat.includes("Drop")) return false;
-                  if (category === "BEBOP" && !cell.cat.includes("Parker") && !cell.cat.includes("Coltrane") && !cell.cat.includes("Christian") && !cell.cat.includes("Lage") && !cell.cat.includes("Hall") && !cell.cat.includes("Bach") && !cell.cat.includes("V7") && !cell.cat.includes("GM251") && !cell.cat.includes("ChordTone")) return false;
-                  if (category === "PENTA" && !cell.cat.includes("Mechanical")) return false;
-                }
+                if (!modeOk(cell)) return false;
                 // Donna Lee由来フレーズは、元のコード種別（ii-Vは2コード）に合う小節にだけ使う
                 if (cell.q) {
                   const q1 = chordQuality(chord1.name);
@@ -4624,9 +4988,59 @@ const AUTUMN_LEAVES_MELODY = [
                 return true;
               });
 
+              // ii–V（1小節に m7(♭5)／m7 → 4度上の7th）や、ii の小節のあとに V7 の小節が来るとき：
+              //  ・V7一発：V7 用のフレーズ（vWhole）を ii の部分も含めて弾く（ジョー・パスの「G7一発で処理」）
+              //  ・2小節フレーズ（V7→トニック）の1小節目をこの ii–V 小節に当てる（allowIIV）
+              //  ・トーナリティ：次がマイナーのトニックなら、ii–V をトニック・マイナーの音だけで弾く（tonicWhole）
+              if (!spanNow && !isMultiBar) {
+                const okMode = modeOk;
+                const shiftD = (d, k) => d.map(x => Array.isArray(x) ? x.map(y => "s" + (Number(y.slice(1)) + k)) : "s" + (Number(String(x).slice(1)) + k));
+                const nxRaw0 = chords[globalMeasureIdx + 1];
+                const nxParts0 = nxRaw0 ? nxRaw0.split(/\s+/).filter(Boolean) : [];
+                const nx0 = nxParts0.length ? parseChord(nxParts0[0]) : null;
+                const q1 = chordQuality(chord1.name);
+                const iiV1 = !!c2Str && ["hdim", "min"].includes(q1) && chordQuality(chord2.name) === "dom" && (chord2.rootPc - chord1.rootPc + 12) % 12 === 5;
+                const iiNext = !c2Str && ["hdim", "min"].includes(q1) && nx0 && nxParts0.length === 1 && chordQuality(nx0.name) === "dom" && (nx0.rootPc - chord1.rootPc + 12) % 12 === 5;
+                const derived = [];
+                if (iiV1 || iiNext) {
+                  const vName = iiV1 ? c2Str : nxParts0[0];
+                  PHRASE_DICTIONARY.filter(c => c.vWhole && okMode(c) && (allow16th || !hasSixteenth(c))).forEach(c =>
+                    derived.push({ ...c, cat: c.cat + " V7一発", d: shiftD(c.d, 5), wholeChord: vName, wholeBar: true, q: undefined,
+                      hint: (c.hint || "") + (iiV1 ? "／ii–VをV7一発で" : "／iiの小節からV7で") }));
+                }
+                if (iiV1 && nx0 && nxParts0.length === 1 && globalMeasureIdx + 1 < measureCount) {
+                  PHRASE_DICTIONARY.filter(c => c.span2 && c.allowIIV && okMode(c) && (allow16th || !hasSixteenth(c)) &&
+                    (c.qNext || []).includes(chordQuality(nx0.name)) && (c.nextIv || [5]).includes((nx0.rootPc - chord2.rootPc + 12) % 12)).forEach(c =>
+                    derived.push({ ...c, cat: c.cat + " V7一発", d: shiftD(c.d, 5), d2: shiftD(c.d2, 5), wholeChord: c2Str, wholeBar: true, q: undefined,
+                      hint: (c.hint || "") + "／ii–VをV7一発で" }));
+                  if (chordQuality(nx0.name) === "min" && (nx0.rootPc - chord2.rootPc + 12) % 12 === 5) {
+                    const tShift = ((nx0.rootPc - chord1.rootPc + 12) % 12) - 12;   // トニックのルートは ii の全音下
+                    PHRASE_DICTIONARY.filter(c => c.tonicWhole && okMode(c)).forEach(c =>
+                      derived.push({ ...c, cat: c.cat + " tonality", d: shiftD(c.d, tShift), wholeChord: nxParts0[0], wholeBar: true, q: undefined }));
+                  }
+                }
+                // 2小節の ii–V フレーズを倍の速さで（16分音符を使う設定のとき）。1拍＝半分の長さにして ii（前半）・V（後半）に収める
+                if (iiV1 && allow16th) {
+                  const HALF = { "8": "16", "4": "8", "4.": "8.", "2": "4", "2.": "4.", "1": "2", "trip8": "trip16", "trip4": "trip8",
+                    "z8": "z16", "z4": "z8", "z2": "z4", "z1": "z2" };
+                  PHRASE_DICTIONARY.filter(c => c.span2 && okMode(c) && (c.q || ["min"]).includes(q1) && (c.qNext || ["dom"]).includes("dom") &&
+                    (c.nextIv || [5]).includes(5) && c.d2 && !c.d.some(Array.isArray) && !c.d2.some(Array.isArray)).forEach(c => {
+                    const ps = [...c.p, ...c.p2].map(x => HALF[x]);
+                    if (ps.some(x => !x)) return;   // 16分音符・付点8分などを含むもの（倍速にすると32分以下）は使わない
+                    derived.push({ cat: c.cat + " 倍速", p: ps, d: [...c.d, ...c.d2], multi: true, authentic: true, w: (c.w || 1.5) * 0.5, ms: c.ms,
+                      hint: `${c.hint ? c.hint.replace(/（.*?）$/, "") : "ii–V"}（2小節のii–Vを倍速で）` });
+                  });
+                }
+                if (derived.length) pool = [...pool, ...derived];
+              }
+              // Jazz Phrase・All Mix：ジョー・パス流「1・3拍目にコードトーン、そこへ挟み込み／半音階で入る」単語を組み合わせたライン
+              if ((category === "BEBOP" || category === "ALL") && !spanNow && !isMultiBar) {
+                pool = [...pool, ...makePassWordCells(barSegs, chords[globalMeasureIdx + 1])];
+              }
+
               // Barry Harris：6thディミニッシュ・スケールから、その場でラインを作る（表拍にコードトーン）
               // 実フレーズのうち、そのモードの考え方で弾いているもの（ラーゲ・ルンドなど）も候補に混ぜる
-              const flaggedFor = (flag) => c2Str ? [] : PHRASE_DICTIONARY.filter(c => c[flag] && c.q && c.q.includes(chordQuality(chord1.name)) && !c.q2 && (allow16th || !hasSixteenth(c)));
+              const flaggedFor = (flag) => c2Str ? [] : PHRASE_DICTIONARY.filter(c => c[flag] && !c.span2 && !c.tonicWhole && c.q && c.q.includes(chordQuality(chord1.name)) && !c.q2 && (allow16th || !hasSixteenth(c)));
               if (category === "BH" && !spanNow) {
                 const bhPool = makeBarryHarrisCells(chord1, chord2, !!c2Str, true);
                 if (bhPool.length) pool = [...bhPool, ...flaggedFor("bh")];
@@ -4756,7 +5170,7 @@ const AUTUMN_LEAVES_MELODY = [
                 actualRoot1 = spanNow.root;
                 pendingSpan = null;
               } else if (cell.span2) {
-                pendingSpan = { cell: { cat: cell.cat + " (2/2)", p: cell.p2, d: cell.d2, authentic: true, spanTail: true, hint: cell.hint2 || null }, root: actualRoot1 };
+                pendingSpan = { cell: { cat: cell.cat + " (2/2)", p: cell.p2, d: cell.d2, authentic: true, spanTail: true, hint: cell.hint2 || null, ms: cell.ms }, root: actualRoot1 };
               }
               // トライアドのフレーズ：音の並びはそのままに、ジャズの実フレーズのリズム（休符・3連・16分・付点）を当てる
               if (!spanNow && !cell.span2 && !cell.isHarm && !cell.tp && !cell.ms && !cell.keepRhythm && (cell.cat.includes("Triad") || cell.cat.includes("Drop")) && Math.random() < TRIAD_RHYTHM_PROB) {
@@ -4769,7 +5183,7 @@ const AUTUMN_LEAVES_MELODY = [
 
               // 1小節内に2つ目のコードがある場合、前半の最後の音から同音を避けて半音・全音で繋がるオクターブを選択
               let actualRoot2 = actualRoot1;
-              if (c2Str && !cell.multi) {
+              if (c2Str && !cell.multi && !cell.wholeBar) {
                 // 拍で前半・後半に分ける（音の数の半分ではなく、3拍目の頭から後半）
                 const noteBeats = [];
                 { let bt = 0, tc = 0; cell.p.forEach(dt => { const r = resolveDuration(dt, tc); tc = r.tripCounter; if (!r.isRest) noteBeats.push(bt); bt += r.durBeat; }); }
@@ -4801,6 +5215,7 @@ const AUTUMN_LEAVES_MELODY = [
               let noteIdx = 0;
               let measureBeat = 0;
               let tripCounter = 0;
+              const wholeChordObj = cell.wholeChord ? parseChord(cell.wholeChord) : null;   // V7一発・トーナリティ：小節全体をこのコードとして度数を出す
               // 和音のスイッチがオンなら、リズムのポイントになる音を選んでおく
               const chordsOn = (typeof useChords === "undefined") ? false : useChords;
               const accentIdx = (chordsOn && !cell.isHarm && !cell.cat.includes("Mechanical")) ? pickAccentIdx(cell.p) : new Set();
@@ -4811,8 +5226,8 @@ const AUTUMN_LEAVES_MELODY = [
                 tripCounter = dur.tripCounter;
 
                 
-                const activeChord = cell.multi ? chordAtBeat(measureBeat) : (measureBeat < 2 - 1e-6 ? chord1 : chord2);
-                const activeRoot = cell.multi ? actualRoot1 : (measureBeat < 2 - 1e-6 ? actualRoot1 : actualRoot2);
+                const activeChord = cell.wholeChord ? wholeChordObj : cell.multi ? chordAtBeat(measureBeat) : (measureBeat < 2 - 1e-6 ? chord1 : chord2);
+                const activeRoot = (cell.multi || cell.wholeBar) ? actualRoot1 : (measureBeat < 2 - 1e-6 ? actualRoot1 : actualRoot2);
                 const degrees = getChordDegrees(activeChord);
 
                 if (isRest) {
