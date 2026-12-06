@@ -5182,7 +5182,7 @@ const AUTUMN_LEAVES_MELODY = [
       // Tailwind が実行時に足した <style> は保存しない（開くたびに作り直されるので）
       const html = src.replace(/<style>[^<]*tailwindcss v[\s\S]*?<\/style>/g, "").replace(tagRe, (m, a, b) => a + json + b);
       const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
-      const a = document.createElement("a"); a.href = url; a.download = "BassSoloTrainer.html";
+      const a = document.createElement("a"); a.href = url; a.download = "index.html";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       return Object.keys(um).length;
