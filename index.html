@@ -3013,6 +3013,180 @@ const AUTUMN_LEAVES_MELODY = [
     for (let i = PHRASE_DICTIONARY.length - 1; i >= 0; i--) if (GUITAR_SYNC_REMOVE.has(PHRASE_DICTIONARY[i].cat)) PHRASE_DICTIONARY.splice(i, 1);
     PHRASE_DICTIONARY.forEach(c => { if (GUITAR_SYNC_HINTS[c.cat] !== undefined) c.hint = GUITAR_SYNC_HINTS[c.cat]; });
     PHRASE_DICTIONARY.push(...GUITAR_SYNC_ADD);
+    // ── ギター版から（2026-12-09）：リックの本 ──
+    // ジェンズ・ラーセン「10 Classic Charlie Parker Licks」
+    const PARKER_JL_PHRASES = [
+      {"cat": "Parker JL Anthro 1", "p": ["z4", "z8", "8", "trip8", "trip8", "trip8", "8", "8"], "d": ["s6", "s7", "s10", "s14", "s17", "s14"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー（Anthropology）：Ⅱm7（Gm7）のアルペジオを3連で（♯11から半音で5thに入る）"},
+      {"cat": "Parker JL Anthro 2 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s16", "s12", "s13", "s14", "s12", "s10", "s9"], "p2": ["8", "8", "8", "8", "8", "8", "z4"], "d2": ["s7", "s5", "s3", "s0", "s1", "s2"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー（Anthropology）：♯9→3rd、♭9→9thの半音アプローチ（8分3つずつのまとまりで聴こえる）", "hint2": "パーカー（Anthropology）：Ⅰ7：9th→R→♭7→5th、♯5を経過して13thへ"},
+      {"cat": "Parker JL Anthro 1a-1", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s9", "s6", "s7", "s9", "s10", "s14", "s17", "s14"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー（Anthropology）：13thから♯11を経由して5thを挟み、♭7→9th→11th（Gm7の音）"},
+      {"cat": "Parker JL Anthro 1a-2", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s9", "s5", "s2", "s7", "s4", "s0", "s5", "s2"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー（Anthropology）：3度下行の連続（13→11→9、5→3→R…）＝8分3つずつのグループ"},
+      {"cat": "Parker JL AuPriv 1", "p": ["4", "8", "8", "z4", "16", "16", "16", "16"], "d": ["s19", "s16", "s9", "s7", "s9", "s12", "s16"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー（Au Privave）：5th・3rd・13th、4拍目の16分（5-6-R-3）で次の小節へ"},
+      {"cat": "Parker JL AuPriv 2", "p": ["4", "8", "8", "z2"], "d": ["s19", "s15", "s9"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー（Au Privave）：Ⅳ7→Ⅳm6：3rd（D）を半音下げて♭3（D♭）に＝ボイスリーディング"},
+      {"cat": "Parker JL AuPriv 3", "p": ["z8", "8", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s11", "s12", "s16", "s19", "s23", "s22", "s21", "s20"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー（Au Privave）：△7th（E）からⅠ7のアルペジオ、M7→♭7→6→♭6と半音で下りて次のAøの♭3へ"},
+      {"cat": "Parker JL AuPriv 4", "p": ["8", "8", "trip16", "trip16", "trip16", "8", "8", "8", "8", "8"], "d": ["s15", "s13", "s12", "s13", "s12", "s10", "s16", "s13", "s10", "s11"], "q": ["hdim"], "authentic": true, "w": 2, "hint": "パーカー（Au Privave）：Aøは♭3→♭9＋16分3連の装飾、D7(♭9)は3rd→♭9→♭7、最後は半音下からGm7の5thへ", "q2": ["dom"]},
+      {"cat": "Parker JL Billie JL1 iiV", "p": ["8", "8", "trip16", "trip16", "trip16", "8", "8", "8", "8", "8"], "d": ["s12", "s19", "s15", "s19", "s15", "s12", "s11", "s7", "s3", "s0"], "p2": ["8", "8", "8", "4.", "z8", "8"], "d2": ["s10", "s8", "s9", "s17", "s15"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー（Billie's Bounce）：Ⅱm7：R→5thへ跳躍、16分3連の装飾、M7（F♯）を経由してmのアルペジオで下行", "hint2": "パーカー（Billie's Bounce）：Ⅴ7：11th→♯9→3rd（スライド）、ルートを伸ばして♭7", "iiVUnit": true},
+      {"cat": "Parker JL Billie JL2", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s16", "s19", "s19", "s19", "s17", "s16", "s12", "s9"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー（Billie's Bounce）：3rdに半音下からスライドで入り、5thを連打→3rd・R・13th"},
+      {"cat": "Parker JL Billie JL3 iiV", "p": ["z4", "z8", "8", "8", "16", "16", "8", "8"], "d": ["s14", "s19", "s16", "s14", "s10", "s7"], "p2": ["4", "8", "16", "16", "8", "4."], "d2": ["s7", "s19", "s16", "s14", "s10", "s4"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー（Billie's Bounce）：短いモチーフ（R→3rd→9th→♭7→5th）", "hint2": "パーカー（Billie's Bounce）：同じモチーフを位置をずらして繰り返し、Ⅰ7の13th（D）で終わる＝シンプルなモチーフの発展", "nextIv": [7]},
+      {"cat": "Parker JL Moose JL1", "p": ["8", "8", "z4", "z8", "8", "trip8", "trip8", "trip8"], "d": ["s10", "s7", "s16", "s13", "s9", "s6"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー（Moose The Mooche）：Ⅲm7→Ⅵ7（経過のツー・ファイヴ）：Ⅵ7は3rd→♭9→13th→♯11の3連（ディミニッシュの響き）", "q2": ["dom"]},
+      {"cat": "Parker JL Moose JL2", "p": ["8", "16", "16", "8", "8", "8", "8", "8", "8"], "d": ["s10", "s12", "s10", "s9", "s7", "s12", "s10", "s9", "s7"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー（Moose The Mooche）：Ⅱm7は♭7を16分で装飾してスケールで下行、Ⅴ7もそのままスケールで流れ込む", "q2": ["dom"]},
+      {"cat": "Parker JL Cherokee 1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s10", "s7", "s3", "s0", "s9", "s7", "s3", "s0"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s10", "s7", "s3", "s0", "s9", "s7", "s3", "s0"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー（Cherokee）：Ⅱm7の下行アルペジオ（♭7→5→♭3→R）を2回、2回目は♭7を6thに変える", "hint2": "パーカー（Cherokee）：同じ形をⅤ7でもそのまま（11→9→♭7→5、3→9→♭7→5）＝モチーフの反復", "iiVUnit": true},
+      {"cat": "Parker JL Cherokee 2", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s11", "s7", "s4", "s0", "s9", "s7", "s4", "s0"], "q": ["maj"], "authentic": true, "w": 2, "hint": "パーカー（Cherokee）：前の小節と同じリズム・形で△7（7→5→3→R、6→5→3→R）"},
+      {"cat": "Parker JL Cherokee 3 iiV", "p": ["8", "8", "8", "8", "4", "8", "8"], "d": ["s22", "s19", "s15", "s12", "s21", "s22", "s19"], "p2": ["8", "8", "4", "8", "8", "8", "8"], "d2": ["s15", "s12", "s21", "s21", "s17", "s14", "s10"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー（Cherokee）：♭7→5→♭3→Rの形を保ったまま、リズムを変える（ドリアンの6th）", "hint2": "パーカー（Cherokee）：♭7→5→3rd、3rdを2回打ってから下行（次の△7の7thへつながる）", "iiVUnit": true},
+      {"cat": "Parker JL Cherokee 4", "p": ["2.5", "8", "8", "8"], "d": ["s11", "s7", "s4", "s0"], "q": ["maj"], "authentic": true, "w": 2, "hint": "パーカー（Cherokee）：7thを伸ばしてから同じ形（7→5→3→R）で締める"},
+      {"cat": "Parker JL Cherokee 5 iiV", "p": ["4", "trip8", "trip8", "trip8", "4", "trip8", "trip8", "trip8"], "d": ["s10", "s7", "s3", "s0", "s9", "s7", "s3", "s0"], "p2": ["4", "trip8", "trip8", "trip8", "8", "8", "z4"], "d2": ["s10", "s7", "s3", "s0", "s14", "s3"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー（Cherokee）：同じモチーフ（♭7→5→♭3→R）を今度は3連で、2回目は6thから", "hint2": "パーカー（Cherokee）：Ⅴ7でも同じ3連（11→9→♭7→5）、最後に13th→♭7", "iiVUnit": true},
+      {"cat": "Parker JL Cherokee 6 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s33", "s29", "s30", "s31", "s27", "s19", "s20", "s21"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s26", "s24", "s21", "s17", "s19", "s15", "s11", "s12"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー（Cherokee）：6thから11th→♯11→5thと半音で5thへ。後半も5thから♯5を経て6thへ（クロマチックの経過音）", "hint2": "パーカー（Cherokee）：13th→5th→3rd→R、9th→♭7→♯11（E♮）→5thへ半音で着地", "iiVUnit": true},
+      {"cat": "Parker JL Bloomdido 1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s7", "s12", "s15", "s14", "s12", "s10", "s7"], "p2": ["4", "z4", "z2"], "d2": ["s9"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー（Bloomdido）：マイナー・トライアドの転回形（♭3→5→R→♭3）からスケールで下行", "hint2": "パーカー（Bloomdido）：Ⅴ7の3rdに着地", "iiVUnit": true},
+      {"cat": "Parker JL Dexterity 1", "p": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s7", "s12", "s16", "s5", "s3", "s2", "s3"], "q": ["maj"], "authentic": true, "w": 2, "hint": "パーカー（Dexterity）：Ⅰのトライアド（5→R→3）、Ⅵm7は9th→R→M7→Rとルートを挟む", "q2": ["min"]},
+      {"cat": "Parker JL Dexterity 2", "p": ["8", "8", "8", "8", "z2"], "d": ["s12", "s10", "s14", "s6"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー（Dexterity）：Ⅱm7：R→♭7→9th→♭5（次のⅤ7のルートへ半音上から向かう）", "q2": ["dom"]},
+      {"cat": "Parker JL Camarillo 1 iiV", "p": ["8", "8", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s17", "s15", "s10", "s7", "s3", "s14", "s12", "s10", "s7"], "p2": ["4", "z2", "z4"], "d2": ["s9"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー（Relaxin' At Camarillo）：11thをサスペンションのように置いて♭3へ、3連でm7の分散、9th→R→♭7→5の下行", "hint2": "パーカー（Relaxin' At Camarillo）：Ⅴ7の3rdに着地", "iiVUnit": true},
+      {"cat": "Parker JL Confirm JL1", "p": ["8", "8", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s7", "s5", "s4", "s7", "s11", "s14", "s12", "s11", "s12"], "q": ["maj"], "authentic": true, "w": 2, "hint": "パーカー（Confirmation）：3度上のトライアド（Dm＝3・5・7）を3連で、9thから下りてルートを挟む"}
+    ];
+    // マーク・ワトキンス「Lick Book」：メジャー／マイナー／ドミナント／ツー・ファイヴ／ブルース
+    const LICKBOOK_PHRASES = [
+      {"cat": "LickBook Maj enclosure iiV", "p": ["4", "8", "8", "4", "8", "8"], "d": ["s0", "s5", "s3", "s4", "s8", "s6"], "p2": ["4", "8", "8", "4", "8", "8"], "d2": ["s7", "s12", "s10", "s11", "s15", "s13"], "q": ["maj"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "ガレスピー：クロマチック・エンクロージャー：3rd（上の半音・下の半音で挟む）、5th（上下の半音で挟む）", "hint2": "ガレスピー：同じ挟み込みで7th・9thへ（コードトーンを順に囲んで上行）", "nextIv": [0]},
+      {"cat": "LickBook Maj digital iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s14", "s11", "s12", "s14", "s11", "s7", "s9", "s11"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s7", "s4", "s6", "s7", "s4", "s0", "s2", "s4"], "q": ["maj"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "コルトレーン：9→7→R→9、7→5→6→7（3度下がって順次で戻る形を繰り返す）", "hint2": "コルトレーン：同じ形を3度下へ（♯11を使うと明るいリディアンの響き。♮11でも可）", "nextIv": [0]},
+      {"cat": "LickBook Maj Baker iiV", "p": ["4", "8", "8", "4", "8", "8"], "d": ["s12", "s12", "s14", "s12", "s0", "s2"], "p2": ["4", "8", "8", "8", "8", "4"], "d2": ["s4", "s4", "s5", "s4", "s2", "s0"], "q": ["maj"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "デヴィッド・ベイカー：R→9thの単純なモチーフをオクターブ下へ移す", "hint2": "デヴィッド・ベイカー：3rdに着地して同じリズムで順次下行→R", "nextIv": [0]},
+      {"cat": "LickBook Maj diatonic enc", "p": ["4", "8", "8", "4", "8", "8"], "d": ["s0", "s5", "s2", "s4", "s9", "s6"], "q": ["maj"], "authentic": true, "w": 2, "hint": "コルトレーン：ダイアトニック・エンクロージャー：3rdを上下の音階音で、5thを上の音階音と下の半音で挟む"},
+      {"cat": "LickBook Maj arp-enc iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s5", "s3", "s4", "s9", "s6", "s7", "s14"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s11", "s12", "s17", "s15", "s16", "s21", "s18", "s19"], "q": ["maj"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "メジャー：R、3rd（上下で挟む）、5th（上下で挟む）、9thとアルペジオを上行", "hint2": "メジャー：同じ挟み込みのままオクターブ上へ（7th→R、3rd、5th）", "nextIv": [0]},
+      {"cat": "LickBook Maj triads iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s4", "s7", "s2", "s6", "s9", "s4", "s7"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s11", "s6", "s9", "s12", "s7", "s11", "s14", "s9"], "q": ["maj"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "ジェリー・コーカー：音階の各音から3和音（G・A・B…）を8分3つずつ積み上げる（♯11のC♯を使うとリディアン）", "hint2": "ジェリー・コーカー：3和音の連続を続ける（3音ずつのまとまりが小節線をまたいで流れる）", "nextIv": [0]},
+      {"cat": "LickBook Min 1", "p": ["4", "trip8", "trip8", "trip8", "8", "8", "z4"], "d": ["s12", "s10", "s7", "s5", "s2", "s0"], "q": ["min"], "authentic": true, "w": 2, "hint": "マイナー：Rを伸ばしてから3連で♭7→5→11、9th→R"},
+      {"cat": "LickBook Min neighbor iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s2", "s1", "s2", "s3", "s5", "s4", "s5", "s7"], "p2": ["8", "8", "8", "8", "8", "z8", "z4"], "d2": ["s9", "s8", "s9", "s10", "s12"], "q": ["min"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "マイナー：ドリアンを、下の半音を入れながら上行（9th・♭3・11thを下から半音で）", "hint2": "マイナー：同じ形で5th・♭7へ、Rで締める", "nextIv": [0]},
+      {"cat": "LickBook Min scale", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s2", "s3", "s5", "s7", "s3", "s2", "s0"], "q": ["min"], "authentic": true, "w": 2, "hint": "マイナー：R→5thまで音階で上がり、♭3→9th→Rへ戻る"},
+      {"cat": "LickBook Min 4ths iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s17", "s22", "s19", "s15", "s12", "s17", "s14", "s10"], "p2": ["8", "8", "8", "8", "8", "z8", "z4"], "d2": ["s7", "s12", "s9", "s5", "s2"], "q": ["min"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "ベイカー、コーカー：4度跳躍＋3度下行の組（11→♭7、5→♭3…）を下へ繰り返す", "hint2": "ベイカー、コーカー：同じ組でドリアンの6th（A）を通って9thへ", "nextIv": [0]},
+      {"cat": "LickBook Min MrPC iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s5", "s3", "s2", "s3", "s7", "s5", "s4"], "p2": ["8", "8", "8", "8", "4", "z4"], "d2": ["s5", "s9", "s7", "s6", "s7"], "q": ["min"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "コルトレーン（Mr. P.C.）：1-4-3-2の形を音階で上へ移し、下の半音から次の音へ", "hint2": "コルトレーン（Mr. P.C.）：ドリアンの6th（B）を通って5thへ半音下から着地", "nextIv": [0]},
+      {"cat": "LickBook Dom 1", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s11", "s10", "s14", "s9", "s7", "s12", "s10"], "q": ["dom"], "authentic": true, "w": 2, "hint": "ベイカー、ロリンズ：R→M7→♭7の半音下行から9th、13th→5th、R→♭7（次のⅠの3rdへ）"},
+      {"cat": "LickBook Dom 2", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s11", "s10", "s9", "s7", "s6", "s9", "s5"], "q": ["dom"], "authentic": true, "w": 2, "hint": "ドミナント：ビバップ・スケール（R→M7→♭7）で下行し、♯11→13thを経て11th（次のⅣ△の3rd近く）へ"},
+      {"cat": "LickBook Dom alt", "p": ["4", "trip8", "trip8", "trip8", "8", "4", "8"], "d": ["s15", "s13", "s8", "s4", "s3", "s1", "s0"], "q": ["dom"], "authentic": true, "w": 2, "hint": "コーカー、スペレア：オルタード：♯9→♭9→♯5→3rd、オクターブ下の♯9→♭9→Rで解決へ", "ms": true},
+      {"cat": "LickBook Dom chrom iiV", "p": ["z2", "8", "8", "8", "8"], "d": ["s13", "s11", "s12", "s10"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s10", "s9", "s8", "s6", "s7", "s5", "s2", "s3"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "ドミナント：Rを♭9と♮7で挟み込み、♭7へ", "hint2": "ドミナント：♭7→13→♭13→♯11→5→11→9→♯9…半音を混ぜた下行で次のⅠの7th（半音下）へ", "nextIv": [0]},
+      {"cat": "LickBook Dom WT iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s4", "s8", "s2", "s6", "s10", "s4", "s8"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s10", "s6", "s10", "s14", "s8", "s12", "s16", "s10"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "ホールトーン：ホールトーン（V7♯5）：オーギュメント・トライアドを全音ずつ上へ", "hint2": "ホールトーン：オーギュメントの分散を続ける（どの音から見ても同じ形）", "nextIv": [0], "ms": true},
+      {"cat": "LickBook Dom dim up", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s10", "s15", "s13", "s18", "s16", "s21", "s19"], "q": ["dom"], "authentic": true, "w": 2, "hint": "ベイカー：コンビネーション・オブ・ディミニッシュ（V7♭9）：全音下の2音を短3度ずつ上へ", "ms": true},
+      {"cat": "LickBook Dom dim down", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s21", "s19", "s15", "s13", "s18", "s16", "s12", "s10"], "q": ["dom"], "authentic": true, "w": 2, "hint": "ベイカー：コンビネーション・オブ・ディミニッシュの2音の組を短3度ずつ下へ（V7♭9）", "ms": true},
+      {"cat": "LickBook iiV1 digital", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s2", "s3", "s7", "s0", "s2", "s4", "s7"], "q": ["min"], "authentic": true, "w": 2, "hint": "コルトレーン：1-2-3-5の形をⅡm7とⅤ7で（次のⅠの3rdへ）", "q2": ["dom"]},
+      {"cat": "LickBook iiV1 arp", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s3", "s7", "s10", "s16", "s15", "s14", "s10"], "q": ["min"], "authentic": true, "w": 2, "hint": "コルトレーン：Ⅱm7のアルペジオ→Ⅴ7は3rd→♯9→9th→♭7と半音で下りて次のⅠの3rdへ", "q2": ["dom"]},
+      {"cat": "LickBook iiV1 Parker1", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s19", "s15", "s12", "s10", "s4", "s13", "s10", "s11"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー：Ⅱm7の下行アルペジオ、Ⅴ7は3rdから♭9へ跳躍→♭7→M7（次のⅠの5thへ半音下から）", "q2": ["dom"]},
+      {"cat": "LickBook iiV1 Parker2", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s7", "s10", "s7", "s4", "s10", "s7", "s8"], "q": ["min"], "authentic": true, "w": 2, "hint": "パーカー：Ⅱm7はRと5thを行き来、Ⅴ7は3rd→♭7→5th→♯5（次のⅠの3rdへ半音下から）", "q2": ["dom"]},
+      {"cat": "LickBook iiV2 chrom iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s3", "s7", "s10", "s7", "s8", "s9", "s5"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s6", "s7", "s3", "s4", "s5", "s3", "s0", "s1"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "2小節ツー・ファイヴ：Ⅱm7のアルペジオ、後半は5thから半音で6th（B）へ", "hint2": "2小節ツー・ファイヴ：Ⅴ7のコードトーンへすべて半音下から（9th・R・5th）、最後は次のⅠの3rdへ半音下から", "iiVUnit": true},
+      {"cat": "LickBook iiV2 climb iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s3", "s7", "s3", "s4", "s5", "s9", "s5", "s6"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s7", "s10", "s7", "s8", "s9", "s12", "s15", "s19"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "2小節ツー・ファイヴ：3度上下→半音で次の音へ（同じ形を1音ずつ上げていく）", "hint2": "2小節ツー・ファイヴ：同じ形のままⅤ7へ入り、最後は3-5-7-9のアルペジオ", "iiVUnit": true},
+      {"cat": "LickBook iiV2 arp iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s19", "s15", "s12", "s7", "s11", "s7", "s10", "s7"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s9", "s12", "s15", "s19", "s18", "s15", "s16", "s17"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "2小節ツー・ファイヴ：Ⅱm7の下行アルペジオ、5thを半音下（C♯）から挟む", "hint2": "2小節ツー・ファイヴ：Ⅴ7の3-5-7-9→♭9→♭7→M7→R（次のⅠの3rdへ）", "iiVUnit": true},
+      {"cat": "LickBook iiV2 b9 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s3", "s5", "s2", "s3", "s0", "s2", "s3", "s5"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s6", "s8", "s5", "s6", "s3", "s5", "s6", "s8"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "2小節ツー・ファイヴ：♭3を上下の音で挟んでからRへ、音階で上行", "hint2": "2小節ツー・ファイヴ：同じ形をⅤ7（♭9）で：♭9・♯9を使ったオルタードの響き（次のⅠの7th＝B♮へ）", "iiVUnit": true, "ms": true},
+      {"cat": "LickBook Blues Parker", "p": ["z8", "16", "16", "8", "8", "z8", "4", "8"], "d": ["s0", "s0", "s0", "s6", "s3", "s4"], "q": ["dom"], "authentic": true, "w": 2, "hint": "パーカー（Now's the Time）：Rの連打からブルーノート（♭5）、♭3→3rdとブルース・スケールの音から長3度へ"},
+      {"cat": "LickBook Blues chrom", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s3", "s4", "s5", "s6", "s7", "s3", "s4", "s0"], "q": ["dom"], "authentic": true, "w": 2, "hint": "ブルース：♭3→3rd→11th→♭5→5thと半音で上がり、♭3→3rd→Rで締める"},
+      {"cat": "LickBook Blues Gud", "p": ["8", "8", "8", "8", "trip8", "trip8", "trip8", "8", "8"], "d": ["s10", "s12", "s10", "s12", "s14", "s12", "s10", "s7", "s2"], "q": ["dom"], "authentic": true, "w": 2, "hint": "ジョン・ガドマンドソン（The Revival）：♭7とRの行き来、3連で9th→R→♭7、5th→9th"},
+      {"cat": "LickBook Blues Gud2", "p": ["z4", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s3", "s4", "s7", "s9", "s12"], "q": ["dom"], "authentic": true, "w": 2, "hint": "ジョン・ガドマンドソン（The Revival）：R→♭3→3rd（ブルーノートから長3度へ）→5th→6th→R"},
+      {"cat": "LickBook Blues Dexter iiV", "p": ["z4", "z8", "8", "8", "8", "8", "8"], "d": ["s21", "s19", "s12", "s14", "s15"], "p2": ["4", "8", "8", "8", "8", "8", "8"], "d2": ["s15", "s12", "s7", "s5", "s0", "s3", "s0"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "デクスター・ゴードン（Watermelon Man）：13th→5th、R→9th→♭3（ブルーノート）へ", "hint2": "デクスター・ゴードン（Watermelon Man）：♭3を伸ばしてからマイナー・ペンタトニックで下行", "nextIv": [0]},
+      {"cat": "LickBook Blues Dexter2", "p": ["4", "4", "8", "8", "8", "8"], "d": ["s15", "s15", "s12", "s7", "s10", "s12"], "q": ["dom"], "authentic": true, "w": 2, "hint": "デクスター・ゴードン（Watermelon Man）：♭3（ブルーノート）を2回、R→5th→♭7→R"},
+      {"cat": "LickBook Blues Dexter3 iiV", "p": ["z4", "4", "8", "8", "8", "8"], "d": ["s15", "s12", "s12", "s12", "s9"], "p2": ["8", "8", "z8", "8", "4", "4"], "d2": ["s15", "s15", "s12", "s12", "s7"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 3, "hint": "デクスター・ゴードン（Watermelon Man）：♭3をアクセントで、Rの連打→6th", "hint2": "デクスター・ゴードン（Watermelon Man）：♭3の2音→Rを伸ばして5thへ（短いモチーフの呼びかけと応答）", "nextIv": [0]}
+    ];
+    // 「John Coltrane Patterns」：ツー・ファイヴの2小節の形（1小節ずつのパターンは別に入っている）
+    const COLTRANE_IIV_PHRASES = [
+      {"cat": "Coltrane Pattern 0 iiV", "p": ["z2", "8", "8", "8", "8"], "d": ["s12", "s11", "s12", "s14"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s15", "s17", "s19", "s22", "s21", "s19", "s17", "s15"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：2拍休んでRを下から半音で挟み、9thへ", "hint2": "コルトレーン：♭7→R→9th→11th…と上がって3rdから下行（次のⅠの3rdへ）", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 1 iiV", "p": ["z2", "8", "8", "8", "8"], "d": ["s12", "s7", "s11", "s14"], "p2": ["8", "8", "8", "8", "8", "8", "z4"], "d2": ["s12", "s7", "s10", "s7", "s9", "s5"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：R→5th、M7（C♯）から9thへ跳躍", "hint2": "コルトレーン：5thと9thを交互に、♭7・3rd→Rで締める", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 2 iiV", "p": ["z2", "z8", "8", "8", "8"], "d": ["s7", "s11", "s14"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s12", "s15", "s14", "s12", "s17", "s15", "s14", "s12"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：低音の5th→M7（C♯）→9thで上行（A7の響き＝次のⅠへの二次ドミナント的）", "hint2": "コルトレーン：5th→♭7→13th→5th、R→♭7→13th→5th（同じ形の反復）", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 3 iiV", "p": ["8", "8", "8", "8", "8", "8", "16", "16", "16", "16"], "d": ["s12", "s9", "s5", "s2", "s3", "s5", "s9", "s10", "s14", "s17"], "p2": ["4", "8", "8", "4", "z4"], "d2": ["s14", "s9", "s5", "s3"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：R→6th→11th→9thと3度で下り、16分でⅤ7のコードトーン（3→4→6→R）へ駆け上がる", "hint2": "コルトレーン：13th→3rd→R→♭7（コードトーンで下行）", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 7 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s17", "s14", "s15", "s17", "s19", "s15", "s14", "s9"], "p2": ["8", "8", "8", "8", "4", "z4"], "d2": ["s16", "s13", "s9", "s6", "s12"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：11th→9th→♭3→11th、5th→♭3→9th→6th（ドリアン）", "hint2": "コルトレーン：B△トライアド（M7・♯5・3rd）＋♭9でアウトしてから5thへ戻る", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 8 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s11", "s12", "s14", "s15", "s14", "s12", "s10"], "p2": ["8", "16", "16", "8", "8", "z2"], "d2": ["s9", "s10", "s9", "s8", "s6"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：Rを半音下から、9th→♭3と上がってスケールで下行", "hint2": "コルトレーン：3rdを装飾してから♯9→♭9と半音で下りる（オルタード）", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 9 iiV", "p": ["z8", "8", "z8", "8", "8", "8", "8", "8"], "d": ["s12", "s12", "s19", "s15", "s12", "s7"], "p2": ["8", "8", "8", "8", "8", "8", "z4"], "d2": ["s11", "s19", "s10", "s7", "s9", "s17"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：裏拍のRを2回、5th→♭3→R→5thのアルペジオ", "hint2": "コルトレーン：♯11（C♯）→9th→11th→9th、3rd→Rで締める（裏拍の跳躍）", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 10 iiV", "p": ["z8", "8", "z8", "8", "8", "8", "8", "8"], "d": ["s7", "s3", "s7", "s12", "s11", "s7"], "p2": ["8", "8", "z4", "8", "8", "8", "8"], "d2": ["s10", "s7", "s7", "s10", "s9", "s7"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：裏拍で5th→♭3、R→M7（C♯）→5th", "hint2": "コルトレーン：11th→9th、1拍休んで9th→11th→3rd→9th", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 11 iiV", "p": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s7", "s12", "s15", "s11", "s15", "s19", "s17"], "p2": ["8", "8", "8", "8", "16", "16", "16", "16", "8", "z8"], "d2": ["s15", "s14", "s12", "s10", "s9", "s12", "s15", "s19", "s17"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：5th→R→♭3、M7（D♭）から♭3→5th→11th", "hint2": "コルトレーン：♭7→13th→5th→11th、16分で3-5-7-9を駆け上がりRへ", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 12 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s3", "s7", "s10", "s14", "s12", "s10", "s7"], "p2": ["8", "4", "z8", "8", "16", "16", "8", "8"], "d2": ["s8", "s9", "s8", "s10", "s8", "s7", "s5"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：m7のアルペジオから9thへ、スケールで下行", "hint2": "コルトレーン：♯9→3rd、♯9を11thで装飾して9th→Rへ", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 35 iiV", "p": ["z8", "8", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s19", "s15", "s12", "s7", "s11", "s7", "s10", "s7"], "p2": ["1"], "d2": ["s9"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：5thから3連でm7を下り、M7（D♭）→5th→♭7→5th", "hint2": "コルトレーン：3rdを全音符で伸ばす", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 36 iiV", "p": ["z2", "8", "8", "8", "8"], "d": ["s17", "s16", "s15", "s14"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s12", "s10", "s9", "s7", "s5", "s7", "s9", "s12"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：11th→（半音）→♭3→9thと半音で下行", "hint2": "コルトレーン：5th→11th→3rd→9th→R、Rから3rd→5thへ上行", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 37 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s7", "s9", "s10", "s14", "s10", "s11", "s14", "s12"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s12", "s15", "s14", "s12", "s17", "s13", "s9", "s6"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：5th→6th→♭7→9th、Rを♭7・M7・9thで囲む", "hint2": "コルトレーン：5th→♭7→13th→5th、R→♭13→3rd→♭9（オルタードで下行）", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 38 iiV", "p": ["z2", "8", "8", "8", "8"], "d": ["s12", "s11", "s10", "s9"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s7", "s3", "s2", "s0", "s5", "s7", "s9", "s12"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：2拍休んでR→M7→♭7→6thと半音で下行", "hint2": "コルトレーン：9th→♭7→13th→5th、Rから9th→3rd→5thへ上行", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 39 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s17", "s16", "s15", "s14", "s12", "s10", "s9", "s7"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s5", "s7", "s8", "s10", "s15", "s9", "s12", "s18"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：11thから半音で♭3へ、そのまま音階で5thまで下行", "hint2": "コルトレーン：R→9th→♯9→11th、♭7→3rd→5th→♭9", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 40 iiV", "p": ["8", "2.5", "8", "8"], "d": ["s19", "s22", "s19", "s15"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s15", "s12", "s11", "s12", "s17", "s13", "s9", "s7"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：5th→♭7を伸ばして5th→♭3", "hint2": "コルトレーン：♭7→5th、5thを下から半音で、R→♭13→3rd→9th", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 41 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s3", "s5", "s7", "s9", "s10", "s11", "s14", "s12"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s12", "s15", "s14", "s12", "s17", "s15", "s14", "s12"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：♭3からドリアンで上行し、Rを♭7・M7・9thで囲む", "hint2": "コルトレーン：5th→♭7→13th→5th、R→♭7→13th→5th（同じ形の反復）", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 42 iiV", "p": ["z2", "8", "8", "8", "8"], "d": ["s11", "s12", "s14", "s10"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s12", "s11", "s10", "s9", "s7", "s3", "s2", "s0"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：Rを半音下から、9th→♭7", "hint2": "コルトレーン：5th→♭5→11th→3rd（半音下行）、9th→♭7→13th→5th", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 43 iiV", "p": ["2.5", "8", "8", "8"], "d": ["s22", "s19", "s17", "s15"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s19", "s15", "s14", "s12", "s17", "s13", "s9", "s6"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：♭7を伸ばして5th→11th→♭3", "hint2": "コルトレーン：9th→♭7→13th→5th、R→♭13→3rd→♭9（オルタード）", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 44 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s11", "s14", "s12", "s7", "s12", "s14", "s15", "s16"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s17", "s15", "s14", "s12", "s10", "s12", "s14", "s15"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：Rを上下（M7・9th）から挟む、R→9th→♭3→3rd（半音で次のRへ）", "hint2": "コルトレーン：R→♭7→13th→5th→11th、5th→13th→♭7（ミクソリディアン）", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 46 iiV", "p": ["z2", "8", "8", "8", "8"], "d": ["s7", "s3", "s2", "s0"], "p2": ["4", "z4", "8", "8", "8", "8"], "d2": ["s5", "s1", "s5", "s9", "s7"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：5th→♭3→9th→R", "hint2": "コルトレーン：Rを置いてから♭13→R→3rd→9th（オーギュメントの響き）", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 47 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s11", "s12", "s15", "s19", "s10", "s15", "s19"], "p2": ["8", "8", "4", "z2"], "d2": ["s10", "s15", "s19"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：Rを半音下から、m7のアルペジオ", "hint2": "コルトレーン：11th→♭7→9th（4度の響き）で止める", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 82 iiV", "p": ["8", "8", "8", "8", "2"], "d": ["s12", "s7", "s3", "s0", "s7"], "p2": ["z4", "8", "8", "8", "8", "8", "8"], "d2": ["s0", "s2", "s3", "s5", "s7", "s10"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：m7のトライアドで下行して5thを伸ばす", "hint2": "コルトレーン：1拍休んで5th→13th→♭7→R→9th→11th（ミクソリディアンの上行）", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 83 iiV", "p": ["4", "8", "8", "16", "16", "16", "16", "8", "8"], "d": ["s10", "s7", "s3", "s0", "s3", "s7", "s10", "s7", "s8"], "p2": ["4", "z8", "8", "4.", "8"], "d2": ["s9", "s7", "s5", "s4"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：♭7→5th→♭3、16分でm7のアルペジオを駆け上がり♭6へ", "hint2": "コルトレーン：3rd→9th→R、M7（F♯）で次のⅠのRへ半音下から", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 84 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s3", "s7", "s10", "s12", "s14", "s12", "s17", "s14"], "p2": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s14", "s10", "s7", "s12", "s10", "s7", "s2"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：♭3→5th→♭7→R→9th、11th→9th（Fメジャー・トライアド＋9th）", "hint2": "コルトレーン：13th→11th→9th、5th→11th→9th→13th（Am7の音でⅤ7のテンションを）", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 87 iiV", "p": ["2.5", "8", "8", "8"], "d": ["s12", "s14", "s15", "s17"], "p2": ["8", "8", "8", "8", "4.", "8"], "d2": ["s11", "s9", "s3", "s5", "s8", "s6"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：Rを伸ばして9th→♭3→11th", "hint2": "コルトレーン：♯11→3rd→♭7→R、♯9→♭9（オルタード）", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 133 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s17", "s19", "s21", "s19", "s17", "s16", "s15", "s19"], "p2": ["8", "8", "8", "8", "4", "8", "8"], "d2": ["s15", "s13", "s10", "s5", "s12", "s14", "s10"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：11th→5th→6th（ドリアン）→5th、11thから半音で♭3へ", "hint2": "コルトレーン：♭7→♭13→11th→R、5th→13th→11th", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 134 iiV", "p": ["4", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s17", "s20", "s19", "s18", "s17", "s16"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s15", "s19", "s12", "s15", "s14", "s12", "s9", "s5"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：♭3→11th→♭6→5thと半音で下行", "hint2": "コルトレーン：♭7→9th→5th→♭7、13th→5th→3rd→R", "iiVUnit": true},
+      {"cat": "Coltrane Pattern 144 iiV", "p": ["z2", "8", "8", "8", "8"], "d": ["s15", "s7", "s11", "s13"], "p2": ["8", "8", "8", "8", "4", "z4"], "d2": ["s12", "s6", "s7", "s12", "s7"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：♭3→5th→M7（D♭）→♭9（E♭）", "hint2": "コルトレーン：5th→♭9→9th→5th→9th（オルタードのテンション）", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 145 iiV", "p": ["4", "8", "8", "4", "8", "8"], "d": ["s19", "s17", "s19", "s17", "s15", "s17"], "p2": ["8", "8", "8", "4.", "4"], "d2": ["s15", "s13", "s15", "s13", "s9"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：5thと11thを行き来するシンプルなモチーフ", "hint2": "コルトレーン：♭7と♭13を行き来して3rdへ（オルタード）", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 146 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s9", "s11", "s12", "s14", "s15", "s17", "s13", "s12"], "p2": ["4", "z8", "8", "8", "8", "8", "8"], "d2": ["s11", "s10", "s7", "s9", "s10", "s13"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：6th→M7→R→9th→♭3→11th（メロディック・マイナー）、♭9でRを上から", "hint2": "コルトレーン：♯11→11th→9th→3rd→11th→♭13（オルタード）", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 147 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s19", "s18", "s17", "s16", "s15", "s19", "s12", "s14"], "p2": ["8", "8", "8", "8", "z8", "8", "8", "8"], "d2": ["s18", "s21", "s20", "s19", "s19", "s18", "s11"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：5thから♭3まで半音で下行、5th→R→9th", "hint2": "コルトレーン：♭9→3rd→♯9→9th、9th→♭9→♯11", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 148 iiV", "p": ["z4", "2", "8", "8"], "d": ["s19", "s14", "s17"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s15", "s13", "s9", "s6", "s5", "s4", "s3", "s5"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：5thを伸ばして9th→11th", "hint2": "コルトレーン：♭7→♭13→3rd→♭9→R、Rから半音で♭7を経てRへ", "iiVUnit": true, "ms": true},
+      {"cat": "Coltrane Pattern 150 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s14", "s11", "s7", "s12", "s14", "s15", "s19"], "p2": ["8", "8", "8", "8", "8", "8", "z4"], "d2": ["s12", "s14", "s15", "s17", "s19", "s21"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2.5, "hint": "コルトレーン：♭3→9th→M7（D♭）→5th、R→9th→♭3→5th", "hint2": "コルトレーン：5th→13th→♭7→R→9th→3rd（ミクソリディアンの上行）", "iiVUnit": true}
+    ];
+    // ヴェルナー・ヤンセン「Talking Bebop：16 common licks for single chords」
+    const JANSSEN_PHRASES = [
+      {"cat": "LickBook WJ 1 chrom maj", "p": ["8", "8", "8", "8", "8", "z8", "z4"], "d": ["s3", "s4", "s9", "s8", "s7"], "q": ["maj"], "authentic": true, "w": 2, "hint": "ビバップ定番：3rdに半音下から入り、6th→♭6→5thと半音で下りて5thに着地（C・C△7・C6）"},
+      {"cat": "LickBook WJ 2 chrom min", "p": ["8", "8", "8", "8", "8", "z8", "z4"], "d": ["s1", "s2", "s5", "s4", "s3"], "q": ["min"], "authentic": true, "w": 2, "hint": "ビバップ定番：9thに半音下から入り、11th→（半音）→♭3に着地（Dm・Dm6・Bm7♭5・G7・D♭7altにも）"},
+      {"cat": "LickBook WJ 3 bebop maj", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s2", "s4", "s5", "s7", "s8", "s9", "s11"], "q": ["maj"], "authentic": true, "w": 2, "hint": "ビバップ定番：メジャー・ビバップ・スケール（5th→♯5→6th）：8分の頭にコードトーンが来る"},
+      {"cat": "LickBook WJ 4 bebop dom", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s2", "s4", "s5", "s7", "s9", "s10", "s11"], "q": ["dom"], "authentic": true, "w": 2, "hint": "ビバップ定番：ドミナント・ビバップ・スケール（♭7→M7→R）：8分の頭にコードトーンが来る"},
+      {"cat": "LickBook WJ 5 approach maj iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s14", "s12", "s11", "s12", "s17", "s16", "s15", "s16"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s21", "s19", "s18", "s19", "s26", "s24", "s23", "s24"], "q": ["maj"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "ビバップ定番：トライアドの各音（R・3rd）を、上の音階音＋下の半音で挟む", "hint2": "ビバップ定番：同じ挟み込みで5th・Rへ", "nextIv": [0]},
+      {"cat": "LickBook WJ 6 approach min iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s14", "s12", "s11", "s12", "s17", "s15", "s14", "s15"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s20", "s19", "s18", "s19", "s26", "s24", "s23", "s24"], "q": ["min"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "ビバップ定番：マイナー・トライアドの各音（R・♭3）を、上の音階音＋下の音で挟む", "hint2": "ビバップ定番：同じ挟み込みで5th・Rへ（♭6から5thへ）", "nextIv": [0]},
+      {"cat": "LickBook WJ 7 Parker maj1", "p": ["8", "8", "8", "8", "8", "8", "z4"], "d": ["s14", "s12", "s11", "s12", "s16", "s19"], "q": ["maj"], "authentic": true, "w": 2, "hint": "パーカー：Rを9th・M7で挟んでから3rd→5th（パーカーの定番）"},
+      {"cat": "LickBook WJ 8 Parker maj2", "p": ["8", "8", "8", "4.", "z4"], "d": ["s19", "s16", "s11", "s9"], "q": ["maj"], "authentic": true, "w": 2, "hint": "パーカー：5th→3rd→7th→6th（△7の上の分散で6thに落ち着く）"},
+      {"cat": "LickBook WJ 9a Trane V-I iiV", "p": ["4", "4", "4", "4"], "d": ["s9", "s7", "s4", "s2"], "p2": ["1"], "d2": ["s0"], "q": ["dom"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "コルトレーン：13th→5th→3rd→9th（ダイアトニック）", "hint2": "コルトレーン：Ⅰの5thに解決"},
+      {"cat": "LickBook WJ 9b Trane alt iiV", "p": ["4", "4", "4", "4"], "d": ["s15", "s13", "s8", "s10"], "p2": ["1"], "d2": ["s12"], "q": ["dom"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "コルトレーン：♯9（♭10）→♭9→♭13→♭7（オルタード）", "hint2": "コルトレーン：Ⅰの5thに解決", "ms": true},
+      {"cat": "LickBook WJ 9c Trane alt2 iiV", "p": ["4", "4", "4", "4"], "d": ["s8", "s4", "s3", "s1"], "p2": ["1"], "d2": ["s0"], "q": ["dom"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 3, "hint": "コルトレーン：♭13→3rd→♯9→♭9（オルタードの変形）", "hint2": "コルトレーン：Ⅰの5thに解決", "ms": true},
+      {"cat": "LickBook WJ 10 Parker golden iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s10", "s8", "s7", "s5", "s4", "s13", "s12", "s10"], "p2": ["1"], "d2": ["s8"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "パーカー：ゴールデン・フォーミュラ：♭7→♭13→11th（A）→3rd、♭9へ跳躍して下行", "hint2": "パーカー：Ⅰmの♭3に解決"},
+      {"cat": "LickBook WJ 11 Chet b9 iiV", "p": ["8", "8", "8", "8", "4", "8", "8"], "d": ["s13", "s12", "s11", "s12", "s20", "s16", "s19"], "p2": ["1"], "d2": ["s19"], "q": ["dom"], "qNext": ["min"], "span2": true, "authentic": true, "w": 3, "hint": "チェット・ベイカー：♭9→Rを半音下から挟み、♭13→3rd→5th", "hint2": "チェット・ベイカー：Ⅰmの9th（＝前のV7の5th）を伸ばす"},
+      {"cat": "LickBook WJ 12 Cry", "p": ["8", "8", "8", "8", "8", "8", "z4"], "d": ["s14", "s12", "s7", "s3", "s2", "s0"], "q": ["min"], "authentic": true, "w": 2, "hint": "「Cry Me A River」：9th→R→5th→♭3→9th→R（Dm・Dm6・Bm7♭5・G7・D♭7altにも）"},
+      {"cat": "LickBook WJ 12b sixth", "p": ["4", "8", "2.5"], "d": ["s14", "s12", "s3"], "q": ["min"], "authentic": true, "w": 2, "hint": "「Cry Me A River」：9th→R、♭3まで6度下がって伸ばす（マイナーの響きの6度跳躍）"},
+      {"cat": "LickBook WJ 14 dim1", "p": ["4.", "8", "8", "4", "z8"], "d": ["s8", "s6", "s5", "s6"], "q": ["dim"], "authentic": true, "w": 2, "hint": "ディミニッシュ：Ⅱm7とⅢm7の間の♯Ⅱ°：B→A（dimの♭5）を半音下から装飾して次のEm7へ"},
+      {"cat": "LickBook WJ 15 dim2", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s8", "s6", "s0", "s3", "s8", "s6", "s5", "s6"], "q": ["dim"], "authentic": true, "w": 2, "hint": "ディミニッシュ：♯Ⅱ°：B→A（♭5）、R（D♯）→♭3（F♯）、Aを半音下（G♯）から挟む"},
+      {"cat": "LickBook WJ 16 Honeysuckle", "p": ["8", "8", "8", "8", "8", "8", "z4"], "d": ["s17", "s15", "s7", "s10", "s14", "s12"], "q": ["min"], "authentic": true, "w": 2, "hint": "「Honeysuckle Rose」：11th→♭3、5th→♭7→9th→R（Ⅱm7でⅡm7らしさを出す）"}
+    ];
+    // ジェフ・エルウッド「Bebop Lines」
+    const ELLWOOD_PHRASES = [
+      {"cat": "LickBook JE 31 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s16", "s17", "s19", "s21", "s22", "s14", "s17", "s21"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s19", "s17", "s16", "s14", "s12", "s11", "s10", "s14"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：3rd→ビバップの経過音→5th→13th、7thから組んだアルペジオ（F△7＝7-9-11-13）", "hint2": "ジェフ・エルウッド：5thから下行、R→M7→♭7のビバップ経過音で次の3度のアルペジオへ", "nextIv": [0]},
+      {"cat": "LickBook JE 31 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s21", "s22", "s24", "s26", "s27", "s19", "s22", "s26"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s24", "s22", "s21", "s19", "s17", "s16", "s15", "s19"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：3rd→ビバップの経過音→5th→13th、7thから組んだアルペジオ（F△7＝7-9-11-13）（m7は4度上のV7として：Dm7＝G7）", "hint2": "ジェフ・エルウッド：5thから下行、R→M7→♭7のビバップ経過音で次の3度のアルペジオへ（Ⅱm7→V7を通してV7のラインで）"},
+      {"cat": "LickBook JE 34 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s10", "s14", "s17", "s21", "s19", "s10", "s14", "s17"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s16", "s17", "s19", "s21", "s22", "s14", "s17", "s21"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：7th・5thから組んだアルペジオ（F△7→Dm7）を上下に", "hint2": "ジェフ・エルウッド：3rdから経過音を入れて5th→7thのアルペジオへ（7-5-3-経過音の順で回す）", "nextIv": [0]},
+      {"cat": "LickBook JE 34 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s19", "s22", "s26", "s24", "s15", "s19", "s22"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s21", "s22", "s24", "s26", "s27", "s19", "s22", "s26"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：7th・5thから組んだアルペジオ（F△7→Dm7）を上下に（m7は4度上のV7として：Dm7＝G7）", "hint2": "ジェフ・エルウッド：3rdから経過音を入れて5th→7thのアルペジオへ（7-5-3-経過音の順で回す）（Ⅱm7→V7を通してV7のラインで）"},
+      {"cat": "LickBook JE 36 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s19", "s10", "s14", "s17", "s16", "s14", "s12", "s11"], "p2": ["2", "z2"], "d2": ["s10"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：5thのアルペジオ（Dm7）→3rd→9th→R→M7（ビバップの経過音）", "hint2": "ジェフ・エルウッド：♭7に着地", "nextIv": [0]},
+      {"cat": "LickBook JE 36 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s24", "s15", "s19", "s22", "s21", "s19", "s17", "s16"], "p2": ["2", "z2"], "d2": ["s15"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：5thのアルペジオ（Dm7）→3rd→9th→R→M7（ビバップの経過音）（m7は4度上のV7として：Dm7＝G7）", "hint2": "ジェフ・エルウッド：♭7に着地（Ⅱm7→V7を通してV7のラインで）"},
+      {"cat": "LickBook JE 38 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s28", "s19", "s22", "s26", "s24", "s23", "s22", "s14"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s17", "s21", "s19", "s17", "s16", "s14", "s12", "s11"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：3rdのアルペジオ（Bø）→R→M7（経過音）→♭7", "hint2": "ジェフ・エルウッド：11th→13th→5th→11th、3rd→9th→R→M7と下行", "nextIv": [0]},
+      {"cat": "LickBook JE 38 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s33", "s24", "s27", "s31", "s29", "s28", "s27", "s19"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s22", "s26", "s24", "s22", "s21", "s19", "s17", "s16"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：3rdのアルペジオ（Bø）→R→M7（経過音）→♭7（m7は4度上のV7として：Dm7＝G7）", "hint2": "ジェフ・エルウッド：11th→13th→5th→11th、3rd→9th→R→M7と下行（Ⅱm7→V7を通してV7のラインで）"},
+      {"cat": "LickBook JE 40 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s10", "s14", "s17", "s21", "s19", "s21", "s22", "s23"], "p2": ["2", "z2"], "d2": ["s24"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：7thのアルペジオ（F△7）、5thからビバップ・スケールで上がってM7→R", "hint2": "ジェフ・エルウッド：Rに着地", "nextIv": [0]},
+      {"cat": "LickBook JE 40 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s19", "s22", "s26", "s24", "s26", "s27", "s28"], "p2": ["2", "z2"], "d2": ["s29"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：7thのアルペジオ（F△7）、5thからビバップ・スケールで上がってM7→R（m7は4度上のV7として：Dm7＝G7）", "hint2": "ジェフ・エルウッド：Rに着地（Ⅱm7→V7を通してV7のラインで）"},
+      {"cat": "LickBook JE 42 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s14", "s16", "s17", "s19", "s10", "s14", "s17"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s16", "s19", "s22", "s26", "s24", "s23", "s22", "s21"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：Rから音階で5thへ、5thのアルペジオ（Dm7）", "hint2": "ジェフ・エルウッド：3rdのアルペジオ（Bø）→R→M7→♭7→13th", "nextIv": [0]},
+      {"cat": "LickBook JE 42 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s17", "s19", "s21", "s22", "s24", "s15", "s19", "s22"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s21", "s24", "s27", "s31", "s29", "s28", "s27", "s26"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：Rから音階で5thへ、5thのアルペジオ（Dm7）（m7は4度上のV7として：Dm7＝G7）", "hint2": "ジェフ・エルウッド：3rdのアルペジオ（Bø）→R→M7→♭7→13th（Ⅱm7→V7を通してV7のラインで）"},
+      {"cat": "LickBook JE 44 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s7", "s10", "s14", "s17", "s16", "s14", "s12", "s11"], "p2": ["2", "z2"], "d2": ["s10"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：5thのアルペジオ（Dm7）を上へ、3rd→9th→R→M7（経過音）", "hint2": "ジェフ・エルウッド：♭7に着地", "nextIv": [0]},
+      {"cat": "LickBook JE 44 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s15", "s19", "s22", "s21", "s19", "s17", "s16"], "p2": ["2", "z2"], "d2": ["s15"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：5thのアルペジオ（Dm7）を上へ、3rd→9th→R→M7（経過音）（m7は4度上のV7として：Dm7＝G7）", "hint2": "ジェフ・エルウッド：♭7に着地（Ⅱm7→V7を通してV7のラインで）"},
+      {"cat": "LickBook JE 72 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s16", "s17", "s19", "s20", "s22", "s13", "s17", "s20"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s19", "s17", "s16", "s13", "s12", "s11", "s10", "s13"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：V7(♭9♭13)：9th・13thを♭にした同じ形（7thから組むとFm7）", "hint2": "ジェフ・エルウッド：5thから下行、♭9→R→M7→♭7（オルタードのビバップ）", "nextIv": [0], "ms": true},
+      {"cat": "LickBook JE 72 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s21", "s22", "s24", "s25", "s27", "s18", "s22", "s25"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s24", "s22", "s21", "s18", "s17", "s16", "s15", "s18"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：V7(♭9♭13)：9th・13thを♭にした同じ形（7thから組むとFm7）（m7は4度上のV7として：Dm7＝G7、m7(♭5)＝V7(♭9♭13)）", "hint2": "ジェフ・エルウッド：5thから下行、♭9→R→M7→♭7（オルタードのビバップ）（Ⅱm7→V7を通してV7のラインで）", "ms": true},
+      {"cat": "LickBook JE 75 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s10", "s13", "s17", "s20", "s19", "s10", "s13", "s17"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s16", "s17", "s19", "s20", "s22", "s13", "s17", "s20"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：7th・5thのアルペジオ（Fm7→Dø）", "hint2": "ジェフ・エルウッド：3rdから経過音を入れて7thのアルペジオへ（♭9♭13）", "nextIv": [0], "ms": true},
+      {"cat": "LickBook JE 75 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s18", "s22", "s25", "s24", "s15", "s18", "s22"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s21", "s22", "s24", "s25", "s27", "s18", "s22", "s25"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：7th・5thのアルペジオ（Fm7→Dø）（m7は4度上のV7として：Dm7＝G7、m7(♭5)＝V7(♭9♭13)）", "hint2": "ジェフ・エルウッド：3rdから経過音を入れて7thのアルペジオへ（♭9♭13）（Ⅱm7→V7を通してV7のラインで）", "ms": true},
+      {"cat": "LickBook JE 77 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s19", "s10", "s13", "s17", "s16", "s13", "s12", "s11"], "p2": ["2", "z2"], "d2": ["s10"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：5thのアルペジオ（Dø）→3rd→♭9→R→M7", "hint2": "ジェフ・エルウッド：♭7に着地", "nextIv": [0], "ms": true},
+      {"cat": "LickBook JE 77 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s24", "s15", "s18", "s22", "s21", "s18", "s17", "s16"], "p2": ["2", "z2"], "d2": ["s15"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：5thのアルペジオ（Dø）→3rd→♭9→R→M7（m7は4度上のV7として：Dm7＝G7、m7(♭5)＝V7(♭9♭13)）", "hint2": "ジェフ・エルウッド：♭7に着地（Ⅱm7→V7を通してV7のラインで）", "ms": true},
+      {"cat": "LickBook JE 79 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s28", "s19", "s22", "s25", "s24", "s23", "s22", "s13"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s17", "s20", "s19", "s17", "s16", "s13", "s12", "s11"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：3rdのアルペジオ（B°＝ディミニッシュ）→R→M7→♭7", "hint2": "ジェフ・エルウッド：11th→♭13→5th→11th、3rd→♭9→R→M7", "nextIv": [0], "ms": true},
+      {"cat": "LickBook JE 79 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s33", "s24", "s27", "s30", "s29", "s28", "s27", "s18"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s22", "s25", "s24", "s22", "s21", "s18", "s17", "s16"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：3rdのアルペジオ（B°＝ディミニッシュ）→R→M7→♭7（m7は4度上のV7として：Dm7＝G7、m7(♭5)＝V7(♭9♭13)）", "hint2": "ジェフ・エルウッド：11th→♭13→5th→11th、3rd→♭9→R→M7（Ⅱm7→V7を通してV7のラインで）", "ms": true},
+      {"cat": "LickBook JE 81 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s10", "s13", "s17", "s20", "s19", "s20", "s22", "s23"], "p2": ["2", "z2"], "d2": ["s24"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：7thのアルペジオ（Fm7）、5thから上がってM7→R", "hint2": "ジェフ・エルウッド：Rに着地", "nextIv": [0], "ms": true},
+      {"cat": "LickBook JE 81 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s18", "s22", "s25", "s24", "s25", "s27", "s28"], "p2": ["2", "z2"], "d2": ["s29"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：7thのアルペジオ（Fm7）、5thから上がってM7→R（m7は4度上のV7として：Dm7＝G7、m7(♭5)＝V7(♭9♭13)）", "hint2": "ジェフ・エルウッド：Rに着地（Ⅱm7→V7を通してV7のラインで）", "ms": true},
+      {"cat": "LickBook JE 83 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s13", "s16", "s17", "s19", "s10", "s13", "s17"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s16", "s19", "s22", "s25", "s24", "s23", "s22", "s20"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：Rから♭9を通って5thへ、5thのアルペジオ（Dø）", "hint2": "ジェフ・エルウッド：3rdのアルペジオ（B°）→R→M7→♭7→♭13", "nextIv": [0], "ms": true},
+      {"cat": "LickBook JE 83 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s17", "s18", "s21", "s22", "s24", "s15", "s18", "s22"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s21", "s24", "s27", "s30", "s29", "s28", "s27", "s25"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：Rから♭9を通って5thへ、5thのアルペジオ（Dø）（m7は4度上のV7として：Dm7＝G7、m7(♭5)＝V7(♭9♭13)）", "hint2": "ジェフ・エルウッド：3rdのアルペジオ（B°）→R→M7→♭7→♭13（Ⅱm7→V7を通してV7のラインで）", "ms": true},
+      {"cat": "LickBook JE 85 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s7", "s10", "s13", "s17", "s16", "s13", "s12", "s11"], "p2": ["2", "z2"], "d2": ["s10"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：5thのアルペジオ（Dø）を上へ、3rd→♭9→R→M7", "hint2": "ジェフ・エルウッド：♭7に着地", "nextIv": [0], "ms": true},
+      {"cat": "LickBook JE 85 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s15", "s18", "s22", "s21", "s18", "s17", "s16"], "p2": ["2", "z2"], "d2": ["s15"], "q": ["hdim"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：5thのアルペジオ（Dø）を上へ、3rd→♭9→R→M7（m7は4度上のV7として：Dm7＝G7、m7(♭5)＝V7(♭9♭13)）", "hint2": "ジェフ・エルウッド：♭7に着地（Ⅱm7→V7を通してV7のラインで）", "ms": true},
+      {"cat": "LickBook JE 135 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s24", "s23", "s22", "s21", "s20", "s18", "s19", "s17"], "p2": ["8", "8", "8", "8", "8", "8", "4"], "d2": ["s14", "s15", "s16", "s14", "s13", "s11", "s12"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：ビバップ・スケールに半音のアプローチ：5thを上下（♭13・♯11）から挟む", "hint2": "ジェフ・エルウッド：3rdを下から半音で、Rを上下（♭9・M7）から挟んで着地", "nextIv": [0]},
+      {"cat": "LickBook JE 135 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s29", "s28", "s27", "s26", "s25", "s23", "s24", "s22"], "p2": ["8", "8", "8", "8", "8", "8", "4"], "d2": ["s19", "s20", "s21", "s19", "s18", "s16", "s17"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：ビバップ・スケールに半音のアプローチ：5thを上下（♭13・♯11）から挟む（m7は4度上のV7として：Dm7＝G7）", "hint2": "ジェフ・エルウッド：3rdを下から半音で、Rを上下（♭9・M7）から挟んで着地（Ⅱm7→V7を通してV7のラインで）"},
+      {"cat": "LickBook JE 141 iiV", "p": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s21", "s20", "s18", "s19", "s17", "s16", "s14"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s12", "s11", "s10", "s14", "s17", "s21", "s19", "s17"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：裏拍から13th→♭13、5thを上下から挟んで下行", "hint2": "ジェフ・エルウッド：R→M7→♭7、アルペジオで上がって5th→11th", "nextIv": [0]},
+      {"cat": "LickBook JE 141 asII iiV", "p": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s26", "s25", "s23", "s24", "s22", "s21", "s19"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s17", "s16", "s15", "s19", "s22", "s26", "s24", "s22"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：裏拍から13th→♭13、5thを上下から挟んで下行（m7は4度上のV7として：Dm7＝G7）", "hint2": "ジェフ・エルウッド：R→M7→♭7、アルペジオで上がって5th→11th（Ⅱm7→V7を通してV7のラインで）"},
+      {"cat": "LickBook JE 143 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s4", "s7", "s10", "s14", "s13", "s11", "s12", "s11"], "p2": ["4", "z4", "z2"], "d2": ["s10"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：3rdのアルペジオ→Rを上下（♭9・M7）から挟んで、M7（経過音）", "hint2": "ジェフ・エルウッド：♭7に着地", "nextIv": [0]},
+      {"cat": "LickBook JE 143 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s9", "s12", "s15", "s19", "s18", "s16", "s17", "s16"], "p2": ["4", "z4", "z2"], "d2": ["s15"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：3rdのアルペジオ→Rを上下（♭9・M7）から挟んで、M7（経過音）（m7は4度上のV7として：Dm7＝G7）", "hint2": "ジェフ・エルウッド：♭7に着地（Ⅱm7→V7を通してV7のラインで）"},
+      {"cat": "LickBook JE 145 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s7", "s10", "s14", "s17", "s14", "s15", "s16", "s19"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s22", "s26", "s25", "s23", "s24", "s23", "s22", "s21"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：5thのアルペジオ、3rdを下から半音（♯9）で", "hint2": "ジェフ・エルウッド：Rを上下から挟んでビバップ・スケールで下行", "nextIv": [0]},
+      {"cat": "LickBook JE 145 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s12", "s15", "s19", "s22", "s19", "s20", "s21", "s24"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s27", "s31", "s30", "s28", "s29", "s28", "s27", "s26"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：5thのアルペジオ、3rdを下から半音（♯9）で（m7は4度上のV7として：Dm7＝G7）", "hint2": "ジェフ・エルウッド：Rを上下から挟んでビバップ・スケールで下行（Ⅱm7→V7を通してV7のラインで）"},
+      {"cat": "LickBook JE 147 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s19", "s17", "s16", "s7", "s10", "s14", "s12", "s11"], "p2": ["8", "8", "8", "8", "4", "z4"], "d2": ["s10", "s9", "s8", "s6", "s7"], "q": ["dom"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 2, "hint": "ジェフ・エルウッド：5th→11th→3rd、5thのアルペジオ→R→M7", "hint2": "ジェフ・エルウッド：♭7→13th、5thを上下（♭13・♯11）から挟んで着地", "nextIv": [0]},
+      {"cat": "LickBook JE 147 asII iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s24", "s22", "s21", "s12", "s15", "s19", "s17", "s16"], "p2": ["8", "8", "8", "8", "4", "z4"], "d2": ["s15", "s14", "s13", "s11", "s12"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.2, "hint": "ジェフ・エルウッド：5th→11th→3rd、5thのアルペジオ→R→M7（m7は4度上のV7として：Dm7＝G7）", "hint2": "ジェフ・エルウッド：♭7→13th、5thを上下（♭13・♯11）から挟んで着地（Ⅱm7→V7を通してV7のラインで）"}
+    ];
+    // 上の本のうち、トライアドでできているフレーズは Triad モードでも使う（元のリズムのまま）
+    const TRIAD_FROM_BOOKS = [
+      {"cat": "Triad Parker JL Anthro 1", "p": ["z4", "z8", "8", "trip8", "trip8", "trip8", "8", "8"], "d": ["s6", "s7", "s10", "s14", "s17", "s14"], "q": ["dom"], "authentic": true, "w": 1, "hint": "パーカー（Anthropology）：Ⅱm7（Gm7）のアルペジオを3連で（♯11から半音で5thに入る）", "keepRhythm": true},
+      {"cat": "Triad Parker JL Bloomdido 1 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s15", "s7", "s12", "s15", "s14", "s12", "s10", "s7"], "p2": ["4", "z4", "z2"], "d2": ["s9"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.5, "hint": "パーカー（Bloomdido）：マイナー・トライアドの転回形（♭3→5→R→♭3）からスケールで下行", "hint2": "パーカー（Bloomdido）：Ⅴ7の3rdに着地", "iiVUnit": true, "keepRhythm": true},
+      {"cat": "Triad Parker JL Dexterity 1", "p": ["z8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s7", "s12", "s16", "s5", "s3", "s2", "s3"], "q": ["maj"], "authentic": true, "w": 1, "hint": "パーカー（Dexterity）：Ⅰのトライアド（5→R→3）、Ⅵm7は9th→R→M7→Rとルートを挟む", "q2": ["min"], "keepRhythm": true},
+      {"cat": "Triad Parker JL Confirm JL1", "p": ["8", "8", "trip8", "trip8", "trip8", "8", "8", "8", "8"], "d": ["s7", "s5", "s4", "s7", "s11", "s14", "s12", "s11", "s12"], "q": ["maj"], "authentic": true, "w": 1, "hint": "パーカー（Confirmation）：3度上のトライアド（Dm＝3・5・7）を3連で、9thから下りてルートを挟む", "keepRhythm": true},
+      {"cat": "Triad LickBook Maj triads iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s0", "s4", "s7", "s2", "s6", "s9", "s4", "s7"], "p2": ["8", "8", "8", "8", "8", "8", "8", "8"], "d2": ["s11", "s6", "s9", "s12", "s7", "s11", "s14", "s9"], "q": ["maj"], "qNext": ["maj"], "span2": true, "authentic": true, "w": 1.5, "hint": "ジェリー・コーカー：音階の各音から3和音（G・A・B…）を8分3つずつ積み上げる（♯11のC♯を使うとリディアン）", "hint2": "ジェリー・コーカー：3和音の連続を続ける（3音ずつのまとまりが小節線をまたいで流れる）", "nextIv": [0], "keepRhythm": true},
+      {"cat": "Triad Coltrane Pattern 7 iiV", "p": ["8", "8", "8", "8", "8", "8", "8", "8"], "d": ["s17", "s14", "s15", "s17", "s19", "s15", "s14", "s9"], "p2": ["8", "8", "8", "8", "4", "z4"], "d2": ["s16", "s13", "s9", "s6", "s12"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.25, "hint": "コルトレーン：11th→9th→♭3→11th、5th→♭3→9th→6th（ドリアン）", "hint2": "コルトレーン：B△トライアド（M7・♯5・3rd）＋♭9でアウトしてから5thへ戻る", "iiVUnit": true, "ms": true, "keepRhythm": true},
+      {"cat": "Triad Coltrane Pattern 82 iiV", "p": ["8", "8", "8", "8", "2"], "d": ["s12", "s7", "s3", "s0", "s7"], "p2": ["z4", "8", "8", "8", "8", "8", "8"], "d2": ["s0", "s2", "s3", "s5", "s7", "s10"], "q": ["min"], "qNext": ["dom"], "span2": true, "authentic": true, "w": 1.25, "hint": "コルトレーン：m7のトライアドで下行して5thを伸ばす", "hint2": "コルトレーン：1拍休んで5th→13th→♭7→R→9th→11th（ミクソリディアンの上行）", "iiVUnit": true, "keepRhythm": true}
+    ];
+    PHRASE_DICTIONARY.push(...PARKER_JL_PHRASES, ...LICKBOOK_PHRASES, ...COLTRANE_IIV_PHRASES, ...JANSSEN_PHRASES, ...ELLWOOD_PHRASES, ...TRIAD_FROM_BOOKS);
 
     // 16分系（16分・3連16分）を含むフレーズか
     // ジャズの実フレーズ（Parker・Coltrane・Christian）から取ったリズム。音の数ごとにまとめる
@@ -3775,6 +3949,73 @@ const AUTUMN_LEAVES_MELODY = [
         const base = 36 + segs[0].chord.rootPc;
         results.push({ cat: "JGM PassWords", multi: true, authentic: true, w: 2, p, d: ms.map(mm => "s" + (mm - base)),
           hint: `1・3拍目にコードトーン（${used.join("→")}）` });
+      }
+      return results;
+    };
+
+    // Triad モードで「リズムをJazz Phraseから借りる」をオフにしたとき：トライアド（R・3・5）を8分で埋め、各コードの最後の8分は次のコードのトライアドの音へのアプローチ・ノート
+    const makeTriadEighthCells = (segs, nextRaw, prevMidi, count = 6) => {
+      if (!segs.length || segs.length > 2) return [];
+      const chordAtHalf = (h) => (segs.length === 2 ? segs[h] : segs[0]).chord;
+      const nextChord = nextRaw ? parseChord(String(nextRaw).split(/\s+/).filter(Boolean)[0]) : null;
+      const triad = (ch) => {
+        const q = chordQuality(ch.name);
+        const third = (ch.isMinor || ch.isDim || q === "hdim" || q === "dim") ? 3 : 4;
+        const fifth = (q === "dim" || q === "hdim") ? 6 : (/aug|\+|#5/.test(ch.name || "") ? 8 : 7);
+        return [[0, "R"], [third, third === 3 ? "♭3" : "3rd"], [fifth, fifth === 7 ? "5th" : (fifth === 6 ? "♭5" : "♯5")]].map(([iv, nm]) => ({ pc: (ch.rootPc + iv) % 12, nm }));
+      };
+      const toneOf = (ch, m) => triad(ch).find(t => t.pc === ((m % 12) + 12) % 12);
+      const LO = 36, HI = 57;   // ベースの音域（実音）
+      const results = [];
+      for (let tries = 0; tries < count * 8 && results.length < count; tries++) {
+        const ch0 = chordAtHalf(0);
+        // 始まりの音：前の小節の最後（アプローチ・ノート）から半音／全音で解決するトライアドの音
+        let T = null;
+        if (prevMidi != null) {
+          const opts = [1, -1, 2, -2].map(k => prevMidi + k).filter(m => m >= LO && m <= HI && toneOf(ch0, m));
+          if (opts.length) T = opts[0];   // 半音の解決を優先（アプローチした音にそのまま着地）
+        }
+        if (T == null) { const opts = []; for (let m = 40; m <= 51; m++) if (toneOf(ch0, m)) opts.push(m); T = opts[Math.floor(Math.random() * opts.length)]; }
+        const ms = [], words = [];
+        let ok = true;
+        for (let h = 0; h < segs.length && ok; h++) {
+          const ch = chordAtHalf(h);
+          const N = h === 0 && segs.length === 2 ? chordAtHalf(1) : (nextChord || ch);
+          const L = segs.length === 2 ? 4 : 8;
+          const seq = [T];
+          let dir = T > 49 ? -1 : (T < 41 ? 1 : (Math.random() < 0.5 ? 1 : -1));
+          while (seq.length < L - 1) {
+            if (seq.length >= 3 && Math.random() < 0.22) dir = -dir;   // ときどき向きを変える（転回形の形をいろいろに）
+            let x = seq[seq.length - 1];
+            do { x += dir; } while (!toneOf(ch, x) && Math.abs(x - seq[seq.length - 1]) < 6);
+            if (x < LO || x > HI) { dir = -dir; continue; }
+            seq.push(x);
+          }
+          const last = seq[seq.length - 1];
+          // 次のコードのトライアドの音（今の向きに近いもの）を狙い、その半音下／半音上（ときどき音階の隣）から入る
+          const tgts = [];
+          for (let m = last - 5; m <= last + 5; m++) {
+            if (m < LO || m > HI || !toneOf(N, m) || m === last) continue;
+            const w = (Math.sign(m - last) === dir ? 2 : 1) * (Math.abs(m - last) <= 3 ? 2 : 1);
+            tgts.push({ m, w });
+          }
+          if (!tgts.length) { ok = false; break; }
+          let r = Math.random() * tgts.reduce((a, x) => a + x.w, 0), Tn = tgts[0].m;
+          for (const x of tgts) { r -= x.w; if (r <= 0) { Tn = x.m; break; } }
+          const kinds = [[-1, "半音下から", 3], [1, "半音上から", 2], [-2, "全音下から", 1], [2, "全音上から", 1]];
+          const okKinds = kinds.filter(([k]) => { const a = Tn + k; return a !== last && a !== Tn && Math.abs(a - last) <= 5 && a >= LO - 1 && a <= HI + 1 && !toneOf(N, a); });
+          if (!okKinds.length) { ok = false; break; }
+          let rr = Math.random() * okKinds.reduce((a, x) => a + x[2], 0), kind = okKinds[0];
+          for (const x of okKinds) { rr -= x[2]; if (rr <= 0) { kind = x; break; } }
+          seq.push(Tn + kind[0]);
+          ms.push(...seq);
+          words.push(`${N.name}の${toneOf(N, Tn).nm}へ${kind[1]}`);
+          T = Tn;
+        }
+        if (!ok || ms.some((v, i) => i > 0 && v === ms[i - 1])) continue;
+        const base = 36 + segs[0].chord.rootPc;
+        results.push({ cat: "Triad 8th approach", multi: true, authentic: true, w: 2, p: ms.map(() => "8"), d: ms.map(mm => "s" + (mm - base)),
+          hint: `トライアドを8分で（R・3・5）。最後の音は${words.join("、")}のアプローチ・ノート` });
       }
       return results;
     };
@@ -4777,7 +5018,7 @@ const AUTUMN_LEAVES_MELODY = [
     const themeModeOk = (modeId, c) => {
       if (!modeId || modeId === "ALL") return true;
       if (modeId === "TRIAD") return c.cat.includes("Triad") || c.cat.includes("Drop");
-      if (modeId === "BEBOP") return ["Parker", "Coltrane", "Christian", "Lage", "Hall", "Bach", "V7", "GM251", "ChordTone", "JGM"].some(k => c.cat.includes(k));
+      if (modeId === "BEBOP") return ["Parker", "Coltrane", "Christian", "Lage", "Hall", "Bach", "V7", "GM251", "ChordTone", "JGM", "LickBook"].some(k => c.cat.includes(k));
       if (modeId === "PENTA") return c.cat.includes("Mechanical");
       if (modeId === "TP") return !!c.tp;
       if (modeId === "MS") return !!c.ms;
@@ -5294,6 +5535,7 @@ const AUTUMN_LEAVES_MELODY = [
       const [category, setCategory] = useState("ALL");
       const [allow16th, setAllow16th] = useState(false);
       const [useChords, setUseChords] = useState(false);   // 和音（ダブルストップ）をアクセントに使う
+      const [borrowRhythm, setBorrowRhythm] = useState(true);   // Triad：Jazz Phrase のリズムを借りる（オフ＝8分で埋めて次のコードへアプローチ）
       const [bpm, setBpm] = useState(120);
       const [backingVol, setBackingVol] = useState(70);
       const [isBackingOnly, setIsBackingOnly] = useState(false);
@@ -5322,6 +5564,29 @@ const AUTUMN_LEAVES_MELODY = [
           } catch (err) { setImportMsg("読み込めませんでした：" + err.message); }
         };
         rd.readAsText(file);
+      };
+      // まとめて読み込む：MusicXML は1つずつテーマに、.html（メロディ込みで保存したもの）・.json（書き出したもの）は中のメロディを全部足す
+      const importMelodyFiles = async (files) => {
+        const msgs = []; let last = null;
+        for (const file of files) {
+          try {
+            const text = await file.text();
+            if (/\.(html?|json)$/i.test(file.name) || /<script id="embeddedMelodies"/.test(text)) {
+              const r = mergeMelodies(parseMelodiesFile(text));
+              msgs.push(`${file.name}：新しく ${r.added} 曲${r.updated ? `・上書き ${r.updated} 曲` : ""}${r.same ? `・同じ ${r.same} 曲` : ""}`);
+            } else {
+              const r = parseMusicXML(text);
+              const song = attachMelody(r, currentSong, file.name, "読み込み");
+              last = song;
+              msgs.push((song.userSong ? `「${song.title}」を新しい曲に（${song.measures}小節）` : `「${song.title}」にメロディ（${song.measures}小節）`)
+                + (r.shortBars.length ? `／4拍でない小節：${r.shortBars.join("・")}` : ""));
+            }
+          } catch (err) { msgs.push(`${file.name}：読み込めませんでした（${err.message}）`); }
+        }
+        setMelTick(t => t + 1);
+        if (last) { setCurrentSong({ ...last }); setMeasureCount(last.measures); setChords([...last.chords]); setThemeOn(true); }
+        else { const sg = STANDARD_SONGS.find(x => x.title === currentSong.title); if (sg) { setCurrentSong({ ...sg }); setMeasureCount(sg.measures); setChords([...sg.chords]); } }
+        setImportMsg(msgs.join("　"));
       };
       // 読み込んだメロディを消す（title を省くと今の曲）。新しく作った曲は曲ごと消し、プリセットはコードを元に戻す
       const [melListOpen, setMelListOpen] = useState(false);
@@ -5578,11 +5843,12 @@ const AUTUMN_LEAVES_MELODY = [
             } else {
               // 2小節フレーズの後半を予約済みなら、その小節の候補探索は不要
               const spanNow = pendingSpan;
+              const borrowOn = (typeof borrowRhythm === "undefined") ? true : borrowRhythm;   // Triad：Jazz Phrase のリズムを借りるか
               // モードごとのフレーズの絞り込み（ii–V の派生フレーズにも使う）
               const modeOk = (cell) => {
                 if (category === "ALL") return true;
                 if (category === "TRIAD") return cell.cat.includes("Triad") || cell.cat.includes("Drop");
-                if (category === "BEBOP") return ["Parker", "Coltrane", "Christian", "Lage", "Hall", "Bach", "V7", "GM251", "ChordTone", "JGM"].some(k => cell.cat.includes(k));
+                if (category === "BEBOP") return ["Parker", "Coltrane", "Christian", "Lage", "Hall", "Bach", "V7", "GM251", "ChordTone", "JGM", "LickBook"].some(k => cell.cat.includes(k));
                 if (category === "PENTA") return cell.cat.includes("Mechanical");
                 return true;
               };
@@ -5707,6 +5973,11 @@ const AUTUMN_LEAVES_MELODY = [
                 if (msPool.length) pool = [...msPool, ...flaggedFor("ms")];
               }
               // 1小節に3〜4コード：拍ごとのコードに合わせたガイドトーンのラインだけを使う
+              // Triad（リズムを借りない）：トライアドの8分で埋めて、最後の音は次のコードへのアプローチ・ノート
+              if (category === "TRIAD" && !borrowOn && !spanNow && !isMultiBar) {
+                const tc = makeTriadEighthCells(barSegs, chords[(globalMeasureIdx + 1) % chords.length], prevLastMidi);
+                if (tc.length) pool = tc;
+              }
               if (isMultiBar && !spanNow) pool = [0, 1, 2].map(() => makeMultiChordCell(barSegs, chords[globalMeasureIdx + 1]));
               // テーマ演奏：次の小節がテーマなら、2小節フレーズは使わない
               if (currentSong.themeLen && currentSong.transcriptionBars[globalMeasureIdx + 1] && !spanNow) { const p1 = pool.filter(c => !c.span2); if (p1.length) pool = p1; }
@@ -5815,7 +6086,7 @@ const AUTUMN_LEAVES_MELODY = [
                 pendingSpan = { cell: { cat: cell.cat + " (2/2)", p: cell.p2, d: cell.d2, authentic: true, spanTail: true, hint: cell.hint2 || null, ms: cell.ms }, root: actualRoot1 };
               }
               // トライアドのフレーズ：音の並びはそのままに、ジャズの実フレーズのリズム（休符・3連・16分・付点）を当てる
-              if (!spanNow && !cell.span2 && !cell.isHarm && !cell.tp && !cell.ms && !cell.keepRhythm && (cell.cat.includes("Triad") || cell.cat.includes("Drop")) && Math.random() < TRIAD_RHYTHM_PROB) {
+              if (!spanNow && !cell.span2 && !cell.isHarm && !cell.tp && !cell.ms && !cell.keepRhythm && borrowOn && (cell.cat.includes("Triad") || cell.cat.includes("Drop")) && Math.random() < TRIAD_RHYTHM_PROB) {
                 const rl = (JAZZ_RHYTHMS[cell.d.length] || []).filter(r => allow16th || !hasSixteenth({ p: r.p }));
                 if (rl.length) {
                   const pickR = rl[Math.floor(Math.random() * rl.length)];
@@ -6207,7 +6478,7 @@ const AUTUMN_LEAVES_MELODY = [
 
       useEffect(() => {
         generateEtude();
-      }, [category, allow16th, currentSong, chords, playSong, msFocus, useChords, choruses]);
+      }, [category, allow16th, currentSong, chords, playSong, msFocus, useChords, choruses, borrowRhythm]);
 
       // スコア描画
       useEffect(() => {
@@ -6604,9 +6875,9 @@ const AUTUMN_LEAVES_MELODY = [
               </button>
 
               <label className="px-3 py-1.5 bg-white hover:bg-slate-50 text-amber-600 font-bold text-xs rounded-xl transition border border-slate-200 shadow-sm cursor-pointer"
-                title="MusicXML（.musicxml / .xml）のメロディを読み込みます。小節数が同じなら今の曲のテーマに、違えば読み込んだコードで新しい曲を作ります">
+                title="MusicXML（.musicxml / .xml）のメロディを読み込みます（複数まとめて選べます）。小節数が同じなら今の曲のテーマに、違えば読み込んだコードで新しい曲を作ります。「メロディ込みで保存」した .html や書き出した .json を選ぶと、中のメロディを全部取り込みます">
                 ♪ メロディを読み込む
-                <input type="file" accept=".musicxml,.xml,application/xml,text/xml" className="hidden" onChange={(e) => { const f = e.target.files && e.target.files[0]; if (f) importMelodyFile(f); e.target.value = ""; }} />
+                <input type="file" multiple accept=".musicxml,.xml,application/xml,text/xml,.html,.htm,text/html,.json,application/json" className="hidden" onChange={(e) => { const fs = e.target.files ? [...e.target.files] : []; if (fs.length) importMelodyFiles(fs); e.target.value = ""; }} />
               </label>
               {currentSong.userMelody && (
                 <button onClick={removeUserMelody} className="px-2 py-1.5 bg-white hover:bg-slate-50 text-slate-500 font-bold text-[11px] rounded-xl border border-slate-200 shadow-sm">
@@ -6679,6 +6950,14 @@ const AUTUMN_LEAVES_MELODY = [
                 />
                 <span>和音（ダブルストップ）</span>
               </label>
+
+              {category === "TRIAD" && (
+                <label title="オン：トライアドの音の並びに、ジャズの実フレーズのリズム（休符・3連・16分）を当てる。オフ：トライアド（R・3・5）を8分で埋め、各コードの最後の8分は次のコードのトライアドの音へのアプローチ・ノート"
+                  className={`flex items-center gap-2 cursor-pointer text-xs font-bold px-3 py-1.5 rounded-xl border shadow-sm transition ${borrowRhythm ? "bg-amber-50 border-amber-300 text-slate-800" : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"}`}>
+                  <input type="checkbox" checked={borrowRhythm} onChange={(e) => setBorrowRhythm(e.target.checked)} className="w-3.5 h-3.5 text-amber-500 rounded border-slate-300 focus:ring-0 cursor-pointer" />
+                  <span>リズムをJazz Phraseから借りる<span className="text-slate-400 font-normal">（オフ：8分で埋めて次のコードへアプローチ）</span></span>
+                </label>
+              )}
 
               {!currentSong.isTranscription && (
                 <div title="コード進行を2回続けて生成（2コーラス目は別のフレーズ）" className="flex items-center gap-1 text-xs font-bold text-slate-700 bg-white px-2 py-1 rounded-xl border border-slate-200 shadow-sm">
