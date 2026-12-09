@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="ja"><head>
+<html lang="ja">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bass Solo Trainer</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
-  <script crossorigin="" src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin="" src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/abcjs/6.2.2/abcjs-audio.min.css">
@@ -83,7 +84,7 @@
   <div id="root" class="max-w-6xl mx-auto w-full flex-1 flex flex-col"></div>
 
   <!-- 読み込んだメロディ（「メロディ込みで保存」で書き込まれる。手で編集しない） -->
-  <script id="embeddedMelodies" type="application/json">{"Misty":{"melodyBars":[[["2.",62],["8",58],["8",60]],[["8",62],["8",72],["8",72],["8",72],["8",72],["8",70],["8",67],["8",63]],[["2",60],["ztrip8"],["trip8",55],["trip8",56],["trip8",60],["trip8",63],["trip8",67]],[["8",70],["8",70],["8",70],["8",68],["4.",70],["8",68]],[["4",67,"-"],["trip8",67],["trip8",68],["trip8",70],["4",63,"-"],["trip8",63],["trip8",65],["trip8",67]],[["8",68],["4",60],["8",60],["trip4",62],["trip4",63],["trip4",65]],[["1",67,"-"]],[["2",67],["z4"],["8",70],["8",67]],[["2.",62],["8",58],["8",60]],[["8",62],["8",72],["8",72],["8",72],["8",72],["8",70],["8",67],["8",63]],[["2",60],["ztrip8"],["trip8",55],["trip8",56],["trip8",60],["trip8",63],["trip8",67]],[["8",70],["8",70],["8",70],["8",68],["4.",70],["8",68]],[["4",67,"-"],["trip8",67],["trip8",68],["trip8",70],["4",63,"-"],["trip8",63],["trip8",65],["trip8",67]],[["8",68],["4",60],["8",60],["trip4",62],["trip4",63],["trip4",65]],[["1",67]],[["ztrip4"],["trip4",63],["trip4",65],["trip4",67],["trip4",70],["trip4",72]],[["8",73],["8",73],["8",73],["2",73,"-"],["8",73,"-"]],[["4",73],["8",73],["8",75],["trip4",76],["trip4",75],["trip4",73]],[["8",72],["8",72],["8",72],["2",72,"-"],["8",72]],[["ztrip4"],["trip4",63],["trip4",65],["trip4",68],["trip4",70],["trip4",72]],[["8",74],["8",74],["8",74],["8",72],["2",74]],[["8",74],["8",74],["8",74],["8",72],["trip4",77],["trip4",74],["trip4",72]],[["1",70]],[["2.",70],["8",70],["8",67]],[["2.",62],["8",58],["8",60]],[["8",62],["8",72],["8",72],["8",72],["8",72],["8",70],["8",67],["8",63]],[["2",60],["ztrip8"],["trip8",55],["trip8",56],["trip8",60],["trip8",63],["trip8",67]],[["8",70],["8",70],["8",70],["8",68],["4.",70],["8",68]],[["4",67,"-"],["trip8",67],["trip8",68],["trip8",70],["4",63,"-"],["trip8",63],["trip8",65],["trip8",67]],[["8",68],["4",60],["8",60],["trip4",62],["trip4",63],["trip4",65]],[["1",63,"-"]],[["2",63],["z4"],["8",70],["8",67]]],"fileChords":["Ebmaj7","Bbm7 Eb7","Abmaj7","Abm7 Db7","Ebmaj7 Cm7","Fm7 Bb7","Ebmaj7 Cm7","Fm7 Bb7","Ebmaj7","Bbm7 Eb7","Abmaj7","Abm7 Db7","Ebmaj7 Cm7","Fm7 Bb7","Ebmaj7","Ebmaj7","Bbm7","Eb7","Abmaj7","Ab","Am7","D7","Gm7 C7","Fm7 Bb7","Ebmaj7","Bbm7 Eb7","Abmaj7","Abm7 Db7","Ebmaj7 Cm7","Fm7 Bb7","Ebmaj7 Cm7","Fm7 Bb7"]},"Billie's Bounce":{"melodyBars":[[["8",65],["8",62],["8",65],["8",68],["8",69],["8",65],["8",69],["8",65,"-"]],[["4",65],["8",68],["8",65],["z8"],["8",65],["z8"],["8",62]],[["4",65],["z8"],["8",67],["4",65],["8",67],["8",65]],[["8",68],["8",67],["trip8",65],["trip8",67],["trip8",65],["8",62],["8",65],["8",67],["8",69]],[["4",70],["z8"],["8",67],["8",70],["8",67],["z8"],["8",70]],[["8",71],["8",72],["4.",70],["4.",73]],[["z8"],["8",72],["4",69],["z4"],["z8"],["8",72,"-"]],[["4",72],["8",69],["8",67],["8",66],["8",75],["8",74],["8",73]],[["4",74],["z8"],["8",77],["trip8",74],["trip8",76],["trip8",74],["8",70],["8",67]],[["4",71],["z8"],["8",72],["8",74],["8",76],["8",77],["8",74]],[["4",72],["z8"],["4",69],["8",65],["8",69],["8",67]],[["4",70],["z8"],["8",67],["4",65],["z4"]]],"fileChords":["F7","Bb7","F7","Cm7 F7","Bb7","Bdim7","F7","Am7 D7","Gm7","C7","F7 D7","Gm7 C7"]},"Sunny":{"melodyBars":[[["8",76],["2.",74,"-"],["8",74]],[["z2"],["8",81],["8",79],["8",76],["8",74]],[["4",72],["4",69],["4",69],["8",72],["8",74,"-"]],[["4",74],["z2"],["z4"]],[["8",76],["2.",74,"-"],["8",74]],[["z4"],["z8"],["8",76],["8",81],["8",79],["8",76],["8",74]],[["4",72],["4",69],["4",69],["8",72],["8",74,"-"]],[["2",74],["z4"],["8",74],["8",72]],[["8",76],["4",72],["4.",69],["8",74],["8",76,"-"]],[["8",76],["8",72],["2",69],["8",72],["8",76,"-"]],[["8",79],["8",76],["4",72],["4",69],["4",72]],[["4",74],["8",72],["2",69,"-"],["8",69]],[["4",72],["4",72],["8",74],["8",72],["4",72,"-"]],[["4",72],["8",74],["4.",72],["z8"],["8",72,"-"]],[["8",72],["2.",69,"-"],["8",69]],[["z1"]]],"fileChords":["Am7","Gm7 C7","Fmaj7","Bm7 E7","Am7","Gm7 C7","Fmaj7","Bm7 E7","Am7","C7","Fmaj7","Bb9","Bm7","E7","Am7 C7","F7 E7#5"]}}</script>
+  <script id="embeddedMelodies" type="application/json">{}</script>
 
   <script type="text/babel">
     const { useState, useEffect, useRef } = React;
@@ -3795,7 +3796,7 @@ const AUTUMN_LEAVES_MELODY = [
     // ・ボックス = 連続5フレット（b 〜 b+4）。フレーズの塊は必ず1つのボックス内に収める
     // ・ボックス移動（ポジションチェンジ）は動的計画法で最小回数・最短距離にし、
     //   「長い音や休符のあと」「同じ弦での1〜2フレットのスライド」「音型の進行方向と同じ向き」で行うよう誘導する
-    const TAB_BOX_SPAN = 3;       // 基本ボックス = b..b+3 の4フレット（1フレット1指）。5フレット目以降は「寄り道」扱い
+    const TAB_BOX_SPAN = 4;       // 手の幅 = b..b+4 の5フレットまで（これを超える音は、手の位置を動かして弾く）
     const TAB_MAX_BOX = 16;
     const POSITION_ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
 
@@ -3896,6 +3897,8 @@ const AUTUMN_LEAVES_MELODY = [
           sc += Math.max(0, Math.abs(c.fretNum - p.fretNum) - 2) * 0.6; // 移動時も左手の実際の移動量は小さく
         }
         cost += Math.max(1.5, sc);
+      } else if (bothPos && p.box !== c.box) {
+        cost += 2.5 + (gap < 0.45 ? 2 : 0);                           // 同じポジションの中で手を1〜2フレットずらす
       } else if (!p.free && !c.free) {
         cost += Math.abs(c.fretNum - p.fretNum) * 0.15;
         if (p.out && c.out) cost += 3;                               // 寄り道が続くならボックスごと移動する
@@ -3939,29 +3942,25 @@ const AUTUMN_LEAVES_MELODY = [
         if (cands.length === 0) cands.push({ stringIdx: 0, fret: "0", fretNum: 0, free: true, base: 50 });
         const states = [];
         // 7ポジション：親スケールが分かる音は、そのスケールの7つのポジションの中で置く
+        // 手の幅は5フレットまで：ポジションの形が6フレットにわたるときは、手の置き方を2通り（低い側・高い側）用意する
         if (n.parent && !n.isHarm && force === -1) {
-          sevenPositions(n.parent).forEach(pos => cands.forEach(c => {
-            if (c.free) return;
-            let node = c.base, out = false;
-            if (pos.set.has(c.stringIdx + ":" + c.fretNum)) { /* ポジションの形の中 */ }
-            else if (c.fretNum >= pos.min && c.fretNum <= pos.max) node += 3;           // 形の外だが同じ手の範囲（半音のアプローチなど）
-            else {
-              const dist = c.fretNum < pos.min ? pos.min - c.fretNum : c.fretNum - pos.max;
-              if (dist > 4) return;
-              node += 8 + dist * 1.5; out = true;                                       // 一時的な寄り道
-            }
-            states.push({ ...c, box: pos.min, posKey: pos.key, posName: pos.name, posFull: pos.full, par: pos.par, out, midi: n.midi, node, absBeat: absBeatBase + n.beatPos });
-          }));
+          sevenPositions(n.parent).forEach(pos => {
+            const hands = pos.max - pos.min > TAB_BOX_SPAN ? [pos.min, pos.max - TAB_BOX_SPAN] : [pos.min];
+            hands.forEach(hb => cands.forEach(c => {
+              if (c.free) return;
+              if (c.fretNum < hb || c.fretNum > hb + TAB_BOX_SPAN) return;              // 手の届かない音は、このポジションでは弾かない
+              let node = c.base;
+              if (!pos.set.has(c.stringIdx + ":" + c.fretNum)) node += 3;               // 形の外だが同じ手の範囲（半音のアプローチなど）
+              states.push({ ...c, box: hb, posKey: pos.key, posName: pos.name, posFull: pos.full, par: pos.par, out: false, midi: n.midi, node, absBeat: absBeatBase + n.beatPos });
+            }));
+          });
         }
         if (states.length === 0) cands.forEach(c => {
           for (let b = 1; b <= TAB_MAX_BOX; b++) {
             let node = c.base;
             let out = false;
-            if (!c.free) {
-              const dist = c.fretNum < b ? b - c.fretNum : (c.fretNum > b + TAB_BOX_SPAN ? c.fretNum - (b + TAB_BOX_SPAN) : 0);
-              if (dist > 7) continue;
-              if (dist > 0) { node += 10 + dist * 1.0; out = true; }   // ボックス外への一時的な「寄り道」（手の位置は戻す前提）
-            }
+            if (!c.free && (c.fretNum < b || c.fretNum > b + TAB_BOX_SPAN)) continue;   // 手の幅（5フレット）の外の音は弾かない
+
             states.push({ ...c, box: b, out, midi: n.midi, node, absBeat: absBeatBase + n.beatPos });
           }
         });
@@ -4106,8 +4105,8 @@ const AUTUMN_LEAVES_MELODY = [
         if (i === notes.length) {
           const fr = acc.map(x => x[1]).filter(f => f > 0);
           const lo = fr.length ? Math.min(...fr) : 0, hi = fr.length ? Math.max(...fr) : 0;
-          if (hi - lo > 5) return;
-          let cost = (hi - lo) * 0.6 + (hi - lo === 5 ? 2 : 0) + Math.max(0, hi - 12) * 0.25 + Math.max(0, hi - 17) * 1.2;
+          if (hi - lo > 4) return;                                                              // 和音の形も手の幅（5フレット）まで
+          let cost = (hi - lo) * 0.6 + (hi - lo === 4 ? 1 : 0) + Math.max(0, hi - 12) * 0.25 + Math.max(0, hi - 17) * 1.2;
           for (let k = 1; k < acc.length; k++) cost += (acc[k - 1][0] - acc[k][0] - 1) * 0.7;   // 間の弦をミュートする手間
           if (notes.length > 1 && acc[0][0] < 2) cost += 2.5;                                   // 和音のときメロディはD弦かG弦で
           res.push({ tab: acc.slice(), cost, center: fr.length ? (lo + hi) / 2 : null, opens: acc.filter(x => x[1] === 0).length });
@@ -6966,4 +6965,6 @@ const AUTUMN_LEAVES_MELODY = [
   <script>
     // 「メロディ込みで保存」用に、画面を作る前のこのファイルの中身を控えておく
     window.__SRC_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-  </script></body></html>
+  </script>
+</body>
+</html>
