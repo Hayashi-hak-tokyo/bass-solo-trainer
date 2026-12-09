@@ -3953,44 +3953,52 @@ const AUTUMN_LEAVES_MELODY = [
       return results;
     };
 
-    // Triad 段階1：トライアド（R・3・5）を8分で単純に上下。上がった次の小節は下がる（交互）
-    //  始まりの音は R・3・5 のどれかをランダムに（3通り）。高さは、その向きで1小節が音域に収まる所のうち前の音に近い所
-    const makeTriadUpDownCells = (segs, prevMidi) => {
+    // Triad 段階1：トライアド（R・3・5）を8分で上下
+    //  最初は R・3・5 × 上・下 の6通りからランダムに。音域の端まで来たらそこで向きを変え、
+    //  小節をまたぐときは今の向きのまま続ける（下降の途中なら次の小節も下降、次のトライアドの隣の音から）
+    const makeTriadUpDownCells = (segs, prevMidi, prevDir) => {
       if (!segs.length || segs.length > 2) return [];
-      const LO = 29, HI = 62;   // ベースの音域（実音）：8分で1小節上がり続けると2オクターブ以上になるので、F1〜D4（G弦19F）まで使う
+      const LO = 29, HI = 60;   // ベースの音域（実音）F1〜C4。ここまで来たら折り返す
       const tri = (ch) => {
         const q = chordQuality(ch.name);
         const third = (ch.isMinor || ch.isDim || q === "hdim" || q === "dim") ? 3 : 4;
         const fifth = (q === "dim" || q === "hdim") ? 6 : (/aug|\+|#5/.test(ch.name || "") ? 8 : 7);
-        return [[0, "R"], [third, "3"], [fifth, "5"]].map(([iv, nm]) => ({ pc: (ch.rootPc + iv) % 12, nm }));
+        return [[0, "R"], [third, "3rd"], [fifth, "5th"]].map(([iv, nm]) => ({ pc: (ch.rootPc + iv) % 12, nm }));
       };
-      const isT = (ch, m) => tri(ch).some(t => t.pc === ((m % 12) + 12) % 12);
-      const stepFrom = (ch, m, dir) => { let x = m; do { x += dir; } while (!isT(ch, x)); return x; };
-      const up = prevMidi == null ? Math.random() < 0.5 : prevMidi < 46;   // 前の小節を高い所で終えたら下がる、低い所なら上がる
-      const dir = up ? 1 : -1, ch0 = segs[0].chord;
-      const run = (st) => {
-        const ms = [st];
-        segs.forEach((sg, h) => { const n = segs.length === 2 ? 4 : 8; while (ms.length < (h + 1) * n) ms.push(stepFrom(sg.chord, ms[ms.length - 1], dir)); });
-        return ms;
-      };
-      // R・3・5 を混ぜて順に試す（その音から収まらなければ次の音）
-      const order = tri(ch0).sort(() => Math.random() - 0.5);
-      // 1回目は前の小節の最後と同じ音から始めない。それで収まる形がなければ同じ音も許す
-      for (const allowSame of [false, true]) for (const t of order) {
-        const fits = [];
-        for (let st = LO; st <= HI; st++) {
-          if (((st % 12) + 12) % 12 !== t.pc) continue;
-          const ms = run(st);
-          if (ms.every(m => m >= LO && m <= HI) && (allowSame || st !== prevMidi)) fits.push(ms);
-        }
-        if (!fits.length) continue;
-        const ref = prevMidi == null ? (up ? LO + 6 : HI - 6) : prevMidi;
-        fits.sort((x, y) => Math.abs(x[0] - ref) - Math.abs(y[0] - ref));
-        const ms = fits[0], base = 36 + ch0.rootPc;
-        return [{ cat: "Triad updown", multi: true, authentic: true, w: 2, p: ms.map(() => "8"), d: ms.map(mm => "s" + (mm - base)),
-          hint: `トライアド（R・3・5）を8分で${up ? "上行" : "下行"}：${t.nm === "R" ? "R" : t.nm === "3" ? "3rd" : "5th"}から${segs.length === 2 ? "（コードが変わっても同じ向き）" : ""}` }];
+      const toneOf = (ch, m) => tri(ch).find(t => t.pc === ((m % 12) + 12) % 12);
+      const stepFrom = (ch, m, dir) => { let x = m; do { x += dir; } while (!toneOf(ch, x)); return x; };
+      const ch0 = segs[0].chord;
+      let dir, start, how;
+      if (prevMidi != null && prevDir) {
+        dir = prevDir;
+        start = stepFrom(ch0, prevMidi, dir);
+        if (start < LO || start > HI) { dir = -dir; start = stepFrom(ch0, prevMidi, dir); }
+        how = "続き";
+      } else {
+        // 6通り：R・3・5 のどれから、上か下か
+        dir = Math.random() < 0.5 ? 1 : -1;
+        const t = tri(ch0)[Math.floor(Math.random() * 3)];
+        const opts = []; for (let m = LO; m <= HI; m++) if (((m % 12) + 12) % 12 === t.pc) opts.push(m);
+        // 前の音があれば、それに近い高さ（同じ音は避ける）。なければ音域のどこからでも
+        const near = prevMidi != null ? opts.filter(m => m !== prevMidi).sort((a, b) => Math.abs(a - prevMidi) - Math.abs(b - prevMidi)).slice(0, 2) : opts;
+        start = near[Math.floor(Math.random() * near.length)];
+        how = "6通り";
       }
-      return [];
+      const ms = [start], turns = [];
+      let d = dir;
+      segs.forEach((sg, h) => {
+        const n = segs.length === 2 ? 4 : 8;
+        while (ms.length < (h + 1) * n) {
+          const cur = ms[ms.length - 1];
+          let x = stepFrom(sg.chord, cur, d);
+          if (x < LO || x > HI) { d = -d; turns.push(d > 0 ? "下の端" : "上の端"); x = stepFrom(sg.chord, cur, d); }
+          ms.push(x);
+        }
+      });
+      const t0 = toneOf(ch0, start), base = 36 + ch0.rootPc;
+      const dirName = (k) => k > 0 ? "上行" : "下行";
+      return [{ cat: "Triad updown", multi: true, authentic: true, w: 2, p: ms.map(() => "8"), d: ms.map(mm => "s" + (mm - base)), udEndDir: d,
+        hint: `トライアドを8分で${dirName(dir)}：${t0 ? t0.nm : ""}から${turns.length ? `（${turns[0]}で折り返して${dirName(-dir)}）` : ""}${how === "続き" ? "・前の小節の続き" : ""}` }];
     };
 
     // Triad 段階2（8分＋アプローチ）：トライアド（R・3・5）を8分で埋め、各コードの最後の8分は次のコードのトライアドの音へのアプローチ・ノート
@@ -5735,6 +5743,7 @@ const AUTUMN_LEAVES_MELODY = [
         
         let currentFretCenter = 4; // ボックスポジションの初期開始フレット (4F〜8Fの5フレット圏内)
         let prevLastMidi = null;   // 直前の音程（コードチェンジ時の跳躍を最小化するために追跡）
+        let triadDir = 0;          // Triad 段階1：前の小節の終わりの向き（1 上行、-1 下行、0 なし）
         let prevLastFret = null;   // 直前のフレット番号（コード境目のポジション移動を最小化）
         let prevTabState = null;   // 直前の音の運指状態（弦・フレット・ボックス）。小節をまたいだボックス連結に使う
         // 7ポジション・システム：小節（前半・後半）ごとの親スケール
@@ -6017,7 +6026,7 @@ const AUTUMN_LEAVES_MELODY = [
               // 1小節に3〜4コード：拍ごとのコードに合わせたガイドトーンのラインだけを使う
               // Triad（リズムを借りない）：トライアドの8分で埋めて、最後の音は次のコードへのアプローチ・ノート
               if (category === "TRIAD" && triLv === 1 && !spanNow && !isMultiBar) {
-                const tc = makeTriadUpDownCells(barSegs, prevLastMidi);
+                const tc = makeTriadUpDownCells(barSegs, prevLastMidi, triadDir);
                 if (tc.length) pool = tc;
               }
               if (category === "TRIAD" && triLv === 2 && !spanNow && !isMultiBar) {
@@ -6131,6 +6140,7 @@ const AUTUMN_LEAVES_MELODY = [
               } else if (cell.span2) {
                 pendingSpan = { cell: { cat: cell.cat + " (2/2)", p: cell.p2, d: cell.d2, authentic: true, spanTail: true, hint: cell.hint2 || null, ms: cell.ms }, root: actualRoot1 };
               }
+              triadDir = cell && cell.cat === "Triad updown" ? cell.udEndDir : 0;
               // トライアドのフレーズ：音の並びはそのままに、ジャズの実フレーズのリズム（休符・3連・16分・付点）を当てる
               if (!spanNow && !cell.span2 && !cell.isHarm && !cell.tp && !cell.ms && !cell.keepRhythm && borrowOn && (cell.cat.includes("Triad") || cell.cat.includes("Drop")) && Math.random() < TRIAD_RHYTHM_PROB) {
                 const rl = (JAZZ_RHYTHMS[cell.d.length] || []).filter(r => allow16th || !hasSixteenth({ p: r.p }));
