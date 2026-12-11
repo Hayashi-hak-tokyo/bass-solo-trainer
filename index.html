@@ -4001,7 +4001,7 @@ const AUTUMN_LEAVES_MELODY = [
     // Triad 段階1：トライアド（R・3・5）を8分で上下
     //  最初は R・3・5 × 上・下 の6通りからランダムに。音域の端まで来たらそこで向きを変え、
     //  小節をまたぐときは今の向きのまま続ける（下降の途中なら次の小節も下降、次のトライアドの隣の音から）
-    const makeTriadUpDownCells = (segs, prevMidi, prevDir, sub = false, open = false) => {
+    const makeTriadUpDownCells = (segs, prevMidi, prevDir, sub = false, open = false, prevLim = null) => {
       if (!segs.length || segs.length > 2) return [];
       const LO = 29, HI = 60;   // ベースの音域（実音）F1〜C4。ここまで来たら折り返す
       const tri = (ch) => {
@@ -4016,22 +4016,38 @@ const AUTUMN_LEAVES_MELODY = [
       // オープン：トライアドの音を1つ飛ばしに進む（R→5→3→R…＝5度と6度の間隔）
       const stepFrom = (ch, m, dir) => open ? step1(ch, step1(ch, m, dir), dir) : step1(ch, m, dir);
       const ch0 = segs[0].chord;
-      let dir, start, how;
+      const OPEN_STR = [28, 33, 38, 43];   // E・A・D・G弦の開放（実音）
+      //  折り返しは音域の端（従来どおり）。ランダムなのは最初に始める弦だけ
+      const pickLim = (from, d) => (d > 0 ? HI : LO);
+      let dir, start, how, lim = prevLim, startString = null;   // startString：最初の音を弾く弦（TAB でその弦から始める）
       if (prevMidi != null && prevDir) {
         dir = prevDir;
         start = step1(ch0, prevMidi, dir);   // 小節の変わり目は隣の音へ（オープンでも）
         if (start < LO || start > HI) { dir = -dir; start = step1(ch0, prevMidi, dir); }
         how = "続き";
       } else {
-        // 6通り：R・3・5 のどれから、上か下か
+        // 6通り：R・3・5 のどれから、上か下か。始める弦（E〜G弦）もランダムに
         dir = Math.random() < 0.5 ? 1 : -1;
         const tt = tri(ch0), t = tt[Math.floor(Math.random() * tt.length)];
         const opts = []; for (let m = LO; m <= HI; m++) if (((m % 12) + 12) % 12 === t.pc) opts.push(m);
-        // 前の音があれば、それに近い高さ（同じ音は避ける）。なければ音域のどこからでも
-        const near = prevMidi != null ? opts.filter(m => m !== prevMidi).sort((a, b) => Math.abs(a - prevMidi) - Math.abs(b - prevMidi)).slice(0, 2) : opts;
+        let near;
+        if (prevMidi != null) near = opts.filter(m => m !== prevMidi).sort((a, b) => Math.abs(a - prevMidi) - Math.abs(b - prevMidi)).slice(0, 2);
+        else {
+          // 弦（E〜G）をまずランダムに1本選び、その弦の1〜5フレットにあるトライアドの音から始める
+          //  （5半音あればトライアドの音は必ず入る。開放弦は使わない）
+          const si = Math.floor(Math.random() * OPEN_STR.length), s0 = OPEN_STR[si];
+          near = []; for (let m = Math.max(LO, s0 + 1); m <= Math.min(HI, s0 + 5); m++) if (toneOf(ch0, m)) near.push(m);
+          if (near.length) startString = si; else near = opts;
+        }
         start = near[Math.floor(Math.random() * near.length)];
+        // 上りで高すぎる・下りで低すぎる所から始まったら向きを変える
+        //  （低い弦から下行しても、端で折り返せばよいので、すぐ端に当たるときだけ変える）
+        if (dir > 0 && start > HI - 3) dir = -1;
+        if (dir < 0 && start < LO + 3) dir = 1;
+        lim = null;
         how = "6通り";
       }
+      if (lim == null || (dir > 0 ? lim <= start : lim >= start)) lim = pickLim(start, dir);
       const ms = [start], turns = [];
       let d = dir;
       segs.forEach((sg, h) => {
@@ -4039,7 +4055,13 @@ const AUTUMN_LEAVES_MELODY = [
         while (ms.length < (h + 1) * n) {
           const cur = ms[ms.length - 1];
           let x = stepFrom(sg.chord, cur, d);
-          if (x < LO || x > HI) { d = -d; turns.push(d > 0 ? "下の端" : "上の端"); x = stepFrom(sg.chord, cur, d); }
+          const over = x < LO || x > HI || (d > 0 ? x > lim : x < lim);
+          if (over) {
+            const edge = x < LO || x > HI;
+            d = -d; turns.push(edge ? (d > 0 ? "下の端" : "上の端") : (d > 0 ? "下" : "上"));
+            lim = pickLim(cur, d);   // 次に折り返す所も新しく決める
+            x = stepFrom(sg.chord, cur, d);
+          }
           ms.push(x);
         }
       });
@@ -4047,7 +4069,7 @@ const AUTUMN_LEAVES_MELODY = [
       const dirName = (k) => k > 0 ? "上行" : "下行";
       // 1音目のすぐ後で折り返したときは、実際に進んだ向きで書く
       if (ms.length > 1 && Math.sign(ms[1] - ms[0]) !== dir) { dir = Math.sign(ms[1] - ms[0]); turns.shift(); }
-      return [{ cat: "Triad updown", multi: true, authentic: true, w: 2, p: ms.map(() => "8"), d: ms.map(mm => "s" + (mm - base)), udEndDir: d, absStart: start,
+      return [{ cat: "Triad updown", multi: true, authentic: true, w: 2, p: ms.map(() => "8"), d: ms.map(mm => "s" + (mm - base)), udEndDir: d, udLim: lim, absStart: start, startString,
         hint: `${open ? "オープン（1つ飛ばし＝5度・6度）の" : ""}${sub && subOf3rd(ch0) ? `代理：${segs.map(sg => `${sg.chord.name}→${subOf3rd(sg.chord) ? subOf3rd(sg.chord).name : sg.chord.name}`).join("・")}（${open ? "3・5・7" : "3・5・7・9"}）` : "トライアド"}を8分で${dirName(dir)}：${t0 ? t0.nm : ""}から${turns.length ? `（${turns[0]}で折り返して${dirName(-dir)}）` : ""}${how === "続き" ? "・前の小節の続き" : ""}` }];
     };
 
@@ -4363,7 +4385,9 @@ const AUTUMN_LEAVES_MELODY = [
       if (ownNotes.length === 0) return { tabs: [], cost: 0, last: carry };
       const notes = ownNotes.concat(lookahead); // 次の小節も見越して最適化し、確定するのは自分の小節だけ
       const layers = notes.map((n, idx) => {
-        const force = getForce ? getForce(n, idx) : -1;
+        const forceRaw = getForce ? getForce(n, idx) : -1;
+        const forceHard = forceRaw >= 10;                      // 10＋弦番号：その弦で必ず弾く（上下のトライアドの開始弦）
+        const force = forceHard ? forceRaw - 10 : forceRaw;
         const cands = [];
         if (n.isHarm) {
           let matches = NATURAL_HARMONICS.filter(h => h.midi === n.midi);
@@ -4380,7 +4404,7 @@ const AUTUMN_LEAVES_MELODY = [
             // 弾きやすい音域（およそ9F〜14F）を中心に。低すぎるポジションはフレット間隔が広く、高すぎると音がつまる
             base += Math.max(0, 9 - fret) * 0.4;
             base += Math.max(0, fret - 14) * 0.4;
-            if (force !== -1 && s !== force) base += 12;
+            if (force !== -1 && s !== force) base += forceHard ? 80 : 12;
             if (n.chordExtra && n.chordExtra.length && !n.fixedTab) {
               const low = Math.min(...n.chordExtra), lowOk = [0, 1, 2].filter(t => t < s).some(t => { const lf = low - BASS_STRINGS[t]; return lf >= 0 && lf <= 20 && Math.abs(lf - fret) <= 2; });
               if (!lowOk) base += 20;                 // 下の声を押さえられない弦には置かない
@@ -5909,6 +5933,7 @@ const AUTUMN_LEAVES_MELODY = [
         let currentFretCenter = 4; // ボックスポジションの初期開始フレット (4F〜8Fの5フレット圏内)
         let prevLastMidi = null;   // 直前の音程（コードチェンジ時の跳躍を最小化するために追跡）
         let triadDir = 0;          // Triad 段階1：前の小節の終わりの向き（1 上行、-1 下行、0 なし）
+        let triadLim = null;       // Triad 段階1：次に折り返す高さ
         let prevLastFret = null;   // 直前のフレット番号（コード境目のポジション移動を最小化）
         let prevTabState = null;   // 直前の音の運指状態（弦・フレット・ボックス）。小節をまたいだボックス連結に使う
         // 7ポジション・システム：小節（前半・後半）ごとの親スケール
@@ -6193,7 +6218,7 @@ const AUTUMN_LEAVES_MELODY = [
               // 1小節に3〜4コード：拍ごとのコードに合わせたガイドトーンのラインだけを使う
               // Triad（リズムを借りない）：トライアドの8分で埋めて、最後の音は次のコードへのアプローチ・ノート
               if (category === "TRIAD" && triLv === 1 && !spanNow && !isMultiBar) {
-                const tc = makeTriadUpDownCells(barSegs, prevLastMidi, triadDir, triSub, triOpen);
+                const tc = makeTriadUpDownCells(barSegs, prevLastMidi, triadDir, triSub, triOpen, triadLim);
                 if (tc.length) pool = tc;
               }
               // 段階2、または段階3＋代理／オープンで1小節に2コード（リズムを借りられない小節）：8分＋アプローチの形で
@@ -6323,6 +6348,7 @@ const AUTUMN_LEAVES_MELODY = [
                 pendingSpan = { cell: { cat: cell.cat + " (2/2)", p: cell.p2, d: cell.d2, authentic: true, spanTail: true, hint: cell.hint2 || null, ms: cell.ms }, root: actualRoot1 };
               }
               triadDir = cell && cell.cat === "Triad updown" ? cell.udEndDir : 0;
+              triadLim = cell && cell.cat === "Triad updown" ? cell.udLim : null;
               // トライアドのフレーズ：音の並びはそのままに、ジャズの実フレーズのリズム（休符・3連・16分・付点）を当てる
               if (!spanNow && !cell.span2 && !cell.isHarm && !cell.tp && !cell.ms && !cell.keepRhythm && !cell.borrowed && borrowOn && (cell.cat.includes("Triad") || cell.cat.includes("Drop")) && Math.random() < TRIAD_RHYTHM_PROB) {
                 const rl = (JAZZ_RHYTHMS[cell.d.length] || []).filter(r => allow16th || !hasSixteenth({ p: r.p }));
@@ -6566,7 +6592,8 @@ const AUTUMN_LEAVES_MELODY = [
             if (!bestPlan) dimBaseOptions.forEach(dimBase => {
               const plan = planMeasureTab(
                 measureNotesData, prevTabState, globalMeasureIdx * 4,
-                isDimMechanical ? ((n, idx) => getForceStringForNote(n, idx, dimBase)) : null,
+                isDimMechanical ? ((n, idx) => getForceStringForNote(n, idx, dimBase))
+                  : (cell && cell.startString != null ? ((n, idx) => idx === 0 ? 10 + cell.startString : -1) : null),   // 上下のトライアド：選んだ弦から始める
                 lookaheadNotes
               );
               if (!bestPlan || plan.cost < bestPlan.cost) bestPlan = plan;
