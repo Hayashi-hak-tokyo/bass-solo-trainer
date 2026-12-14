@@ -4001,7 +4001,7 @@ const AUTUMN_LEAVES_MELODY = [
     // ══ Chord Tone モード（藤井進一さんの練習をもとに）══
     //  Lv1 ナンバー・エクササイズ：1・3・5・7 のどこから始めても4音（8分）で上行／下行（＋2分で伸ばす）
     //  Lv2 7th→3rd：各コードで 3rd と 7th だけ（2分音符）。7th は次のコードの 3rd へ半音・全音で
-    //  Lv3 3157：4分で 3→1→5→7。7th を次のコードの 3rd の近くに置いて小節をなめらかに連結（特に4度進行）
+    //  Lv3 3157：3→1→5→7（1小節1コード＝4分、2コード＝8分、4コード＝16分）。7th を次のコードの 3rd の近くに置いて小節をなめらかに連結（特に4度進行）
     //  Lv4 Lv3 をもっと音楽的に：小節の頭は 3rd、終わりは 7th（→次の 3rd）を守り、間はコードトーンで自由に（リズムもいろいろ）
     const ctTones = (ch) => {
       const q = chordQuality(ch.name), nm = String(ch.name || "");
@@ -4017,11 +4017,11 @@ const AUTUMN_LEAVES_MELODY = [
     const CT_CENTER = 45;   // ベース：A2 あたりを真ん中に（ギターは E4）
     const ctNearest = (pc, ref, lo, hi) => { let best = null; for (let m = lo; m <= hi; m++) if (((m % 12) + 12) % 12 === pc && (best == null || Math.abs(m - ref) < Math.abs(best - ref))) best = m; return best; };
     const makeChordToneCells = (lv, segs, nextRaw, prevMidi, opt = {}) => {
-      if (!segs.length || segs.length > 2) return [];
+      if (!segs.length || (segs.length > 2 && lv !== 3)) return [];   // 3〜4コードの小節は Lv3（3157 を16分）だけ
       const LO = SOLO_MIN_MIDI + 2, HI = 60;   // ベース：G1〜C4
       const nextChord = nextRaw ? parseChord(String(nextRaw).split(/\s+/).filter(Boolean)[0]) : null;
       const chs = segs.map(sg => sg.chord);
-      const nextOf = (h) => (h === 0 && chs.length === 2 ? chs[1] : (nextChord || chs[h]));
+      const nextOf = (h) => (h < chs.length - 1 ? chs[h + 1] : (nextChord || chs[h]));
       const out = [];
       const tries = lv >= 4 ? 12 : 1;
       for (let t = 0; t < tries && out.length < (lv >= 4 ? 4 : 1); t++) {
@@ -4089,7 +4089,7 @@ const AUTUMN_LEAVES_MELODY = [
             return;
           }
           if (third == null) { ok = false; return; }
-          if (lv === 2 || (lv === 3 && half)) {
+          if (lv === 2) {
             const sv = sevenFor(third);
             if (!sv) { ok = false; return; }
             ms.push(third, sv.m);
@@ -4107,7 +4107,10 @@ const AUTUMN_LEAVES_MELODY = [
             let five = null;
             for (let m = LO; m <= HI; m++) if (((m % 12) + 12) % 12 === T[2]) { const c = Math.abs(m - root) + Math.abs(sv.m - m); if (five == null || c < five.c) five = { m, c }; }
             ms.push(third, root, five.m, sv.m);
-            p.push("4", "4", "4", "4");
+            // コードの長さで音価を変える：4拍＝4分、2拍（1小節に2コード）＝8分、1拍（1小節に4コード）＝16分
+            const segBeats = segs[h].b1 - segs[h].b0;
+            const nv = segBeats >= 4 ? "4" : segBeats >= 2 ? "8" : "16";
+            p.push(nv, nv, nv, nv);
             const gap = Math.abs(sv.n3 - sv.m);
             words.push(`${ch.name} 3-1-5-7 → ${N.name}の3rdへ${gap === 1 ? "半音" : gap === 2 ? "全音" : gap === 0 ? "共通音" : gap + "半音"}`);
             ref = sv.m;
@@ -5150,7 +5153,279 @@ const AUTUMN_LEAVES_MELODY = [
     };
 
     const CIRCLED = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
-    const BassTab = ({ measures, perLine = 4, startMeasure = 0, curBeat = -1, hideFrets = false, showDegrees = true, showChordInfo = false, selBar = null, onBarClick = null }) => {
+    // TAB と五線譜で共通の横位置（音が詰まった小節は広く）。同じ式で置くので、五線譜とTABの縦の位置が揃う
+    const tabLayout = (measures, perLine, L, R) => {
+        // 文字の大きさは固定。音が詰まった小節は横幅を広げ、小節の中でも短い音の間隔を確保する
+        const MIN_GAP = 25;                        // 隣り合う音の最小間隔（2桁のフレット＋すき間）
+        const layouts = measures.map(m => {
+          const bs = new Set([0, 4]);
+          (m.notes || []).forEach(n => bs.add(+n.beatPos.toFixed(4)));
+          (m.rests || []).forEach(n => bs.add(+n.beatPos.toFixed(4)));
+          (m.tieTails || []).forEach(n => bs.add(+n.beatPos.toFixed(4)));
+          const pts = [...bs].sort((a, b) => a - b);
+          const gaps = [];
+          for (let k = 1; k < pts.length; k++) gaps.push(pts[k] - pts[k - 1]);
+          return { pts, gaps };
+        });
+        const baseInner = (R - L) / perLine - 34;
+        const needOf = (lay, inner) => lay.gaps.reduce((a, g) => a + Math.max(g / 4 * inner, MIN_GAP), 0);
+        let widths = layouts.map(lay => Math.max(baseInner, needOf(lay, baseInner)) + 34);
+        const totalW = widths.reduce((a, b) => a + b, 0), avail = (R - L) * Math.min(1, measures.length / perLine);
+        widths = widths.map(w => w * avail / totalW);
+        const starts = widths.map((w, i) => L + widths.slice(0, i).reduce((a, b) => a + b, 0));
+        const posMaps = layouts.map((lay, i) => {
+          const inner = widths[i] - 34;
+          const raw = lay.gaps.map(g => Math.max(g / 4 * inner, MIN_GAP));
+          const sc = inner / raw.reduce((a, b) => a + b, 0);
+          const xs = [0]; raw.forEach(r => xs.push(xs[xs.length - 1] + r * sc));
+          return { pts: lay.pts, xs };
+        });
+        const xIn = (i, beat) => {
+          const pm = posMaps[i]; if (!pm) return 0;
+          let k = 0; while (k < pm.pts.length - 2 && pm.pts[k + 1] <= beat + 1e-6) k++;
+          const a = pm.pts[k], b = pm.pts[k + 1];
+          return pm.xs[k] + (b > a ? (beat - a) / (b - a) : 0) * (pm.xs[k + 1] - pm.xs[k]);
+        };
+        return { starts, widths, xIn };
+    };
+
+    // ══ 五線譜（自前で描く）══
+    //  TAB と同じ横幅・同じ式（xOf）で音符を置くので、五線譜とTABの縦の位置がぴったり揃う。
+    //  音の綴り（♯/♭/♮）は生成した ABC の文字列をそのまま読む（臨時記号の付け方は今までと同じ）
+    //  ベースはヘ音記号（五線の一番下の線＝G2）。調号の位置もヘ音記号の位置
+    const STAFF_KEY_POS = { flat: { B: 20, E: 23, A: 19, D: 22, G: 18, C: 21, F: 17 }, sharp: { F: 24, C: 21, G: 25, D: 22, A: 19, E: 23, B: 20 } };
+    const staffLeftFor = (keyName) => {
+      const n = (KEY_FLATS[keyName] || KEY_SHARPS[keyName] || []).length;
+      return Math.max(42, 48 + n * 8);
+    };
+    const parseAbcMeasure = (s) => {
+      // 1小節ぶんの ABC（L:1/8）を、拍の位置つきのできごとの並びにする
+      const ev = [];
+      let i = 0, beat = 0, tupLeft = 0, tupMul = 1, tupP = 0, tupId = 0;
+      const LET = "CDEFGAB";
+      const readDur = () => {
+        const m = /^(\d*)(\/(\d*))?/.exec(s.slice(i));
+        i += m[0].length;
+        const num = m[1] ? parseInt(m[1], 10) : 1;
+        const den = m[2] ? (m[3] ? parseInt(m[3], 10) : 2) : 1;
+        return num / den * 0.5;   // 拍（4分音符＝1）
+      };
+      const readPitch = () => {
+        const m = /^([\^_=]*)([A-Ga-g])([',]*)/.exec(s.slice(i));
+        if (!m) return null;
+        i += m[0].length;
+        const up = m[2] === m[2].toUpperCase();
+        const oct = (up ? 4 : 5) + (m[3].match(/'/g) || []).length - (m[3].match(/,/g) || []).length;
+        return { acc: m[1], dn: oct * 7 + LET.indexOf(m[2].toUpperCase()) };
+      };
+      const push = (e) => {
+        let d = e.dur;
+        if (tupLeft > 0) { d *= tupMul; e.tup = tupP; e.tupId = tupId; tupLeft--; }
+        e.dur = d; e.beat = beat; beat += d; ev.push(e);
+      };
+      while (i < s.length) {
+        const c = s[i];
+        if (c === '"') { const j = s.indexOf('"', i + 1); i = j < 0 ? s.length : j + 1; continue; }
+        if (c === "(" && /\d/.test(s[i + 1] || "")) {
+          const m = /^\((\d+)(?::(\d*))?(?::(\d*))?/.exec(s.slice(i));
+          i += m[0].length;
+          const p = parseInt(m[1], 10);
+          const q = m[2] ? parseInt(m[2], 10) : (p === 3 ? 2 : p === 2 ? 3 : (p === 4 ? 3 : 2));
+          tupP = p; tupMul = q / p; tupLeft = m[3] ? parseInt(m[3], 10) : p; tupId++;
+          continue;
+        }
+        if (c === "-") { if (ev.length) ev[ev.length - 1].tie = true; i++; continue; }
+        if (c === "z" || c === "x") { i++; push({ rest: true, dur: readDur() }); continue; }
+        if (c === "[") {
+          i++;
+          const ps = [];
+          while (i < s.length && s[i] !== "]") { const p = readPitch(); if (p) ps.push(p); else i++; }
+          i++;
+          push({ pitches: ps, dur: readDur() });
+          continue;
+        }
+        if (/[\^_=A-Ga-g]/.test(c)) { const p = readPitch(); if (p) { push({ pitches: [p], dur: readDur() }); continue; } }
+        i++;
+      }
+      return ev;
+    };
+    const StaffLine = ({ abcStr, measures, perLine = 4, startMeasure = 0, curBeat = -1, selBar = null, onBarClick = null, keyName = "C", left = 42 }) => {
+      const lines = String(abcStr || "").split("\n");
+      const kIdx = lines.findIndex(l => /^K:/.test(l));
+      const music = kIdx >= 0 ? (lines[kIdx + 1] || "") : "";
+      const bars = music.split("|").map(x => x.trim()).filter(Boolean).slice(0, measures.length);
+      const parsed = bars.map(parseAbcMeasure);
+      const L = left, R = 1142, SP = 9;
+      const { starts, widths, xIn } = tabLayout(measures, perLine, L, R);   // TAB と同じ横位置
+      const mIdxOf = (mStart) => Math.max(0, starts.findIndex(x => Math.abs(x - mStart) < 0.01));
+      const xOf = (mStart, beat) => mStart + 22 + xIn(mIdxOf(mStart), beat);
+      const near = (a, b) => Math.abs(a - b) < 0.02;
+      // まず五線の一番下の線（ヘ音記号の G2）を y=0 として組み立て、はみ出す上下の分だけ後でずらす
+      const yOfDn = (dn) => -(dn - 18) * SP / 2;
+      const STEM = SP * 3.5;
+      let minY = -4 * SP, maxY = 0;
+      const isQTrip = (d) => Math.abs(d - 2/3) < 0.02;
+      const isShort = (d) => d < 0.99 && !isQTrip(d);
+      const is16 = (d) => d < 0.3;
+      const layouts = parsed.map((evs, mIdx) => {
+        const mStart = starts[mIdx], measureWidth = widths[mIdx];
+        const notes = evs.filter(e => !e.rest && e.pitches.length);
+        // 連桁のまとまり：1拍ごと（TAB と同じ）
+        const groups = {};
+        notes.forEach(e => { if (isShort(e.dur)) { const g = Math.floor(e.beat + 1e-6); (groups[g] = groups[g] || []).push(e); } });
+        Object.values(groups).forEach(g => {
+          if (g.length < 2) return;
+          const all = g.flatMap(e => e.pitches.map(p => p.dn));
+          const up = (Math.max(...all) + Math.min(...all)) / 2 < 22;
+          let by = up ? Infinity : -Infinity;
+          g.forEach(e => {
+            const ds = e.pitches.map(p => p.dn);
+            if (up) by = Math.min(by, yOfDn(Math.max(...ds)) - STEM); else by = Math.max(by, yOfDn(Math.min(...ds)) + STEM);
+          });
+          // 五線の真ん中の線まで符尾を伸ばす（低い・高い所の音でも符尾が短すぎないように）
+          if (up) by = Math.min(by, yOfDn(22) + 1); else by = Math.max(by, yOfDn(22) - 1);
+          g.forEach(e => { e.up = up; e.beamY = by; e.inGroup = g; });
+        });
+        notes.forEach(e => {
+          const ds = e.pitches.map(p => p.dn);
+          const hi = Math.max(...ds), lo = Math.min(...ds);
+          e.x = xOf(mStart, e.beat);
+          if (e.up === undefined) {
+            e.up = (hi + lo) / 2 < 22;
+            e.stemEnd = e.up ? Math.min(yOfDn(hi) - STEM, yOfDn(22)) : Math.max(yOfDn(lo) + STEM, yOfDn(22));
+          } else e.stemEnd = e.beamY;
+          e.hiY = yOfDn(hi); e.loY = yOfDn(lo);
+          minY = Math.min(minY, e.hiY - 6, e.dur < 3.9 ? e.stemEnd - (e.tup ? 14 : 2) : 0);
+          maxY = Math.max(maxY, e.loY + 6, e.dur < 3.9 ? e.stemEnd + (e.tup ? 14 : 2) : 0);
+        });
+        evs.filter(e => e.rest).forEach(e => { e.x = xOf(mStart, e.beat) + (e.dur >= 3.9 ? (measureWidth - 34) * 0.4 : 0); });
+        return { mStart, evs, notes, groups };
+      });
+      const CHORD_Y = 16;
+      const OFF = Math.max(CHORD_Y + 14 - minY, 4 * SP + 30);   // 五線の一番下の線の y
+      const H = OFF + maxY + 10;
+      const Y = (y) => y + OFF;
+      const flats = KEY_FLATS[keyName] || [], sharps = KEY_SHARPS[keyName] || [];
+      const ACC = { "^": "♯", "_": "♭", "=": "♮", "^^": "𝄪", "__": "𝄫" };
+      // タイ：小節をまたぐものは、前の小節の最後と次の小節の頭に分けて描く
+      const tieIn = parsed.map((evs, mIdx) => { const pv = mIdx > 0 ? parsed[mIdx - 1].filter(e => !e.rest) : []; const last = pv[pv.length - 1]; return !!(last && last.tie); });
+      return (
+        <svg viewBox={`0 0 1150 ${H}`} className="w-full h-auto select-none" style={{ display: "block" }}>
+          {measures.map((m, mIdx) => {
+            const mStart = starts[mIdx], measureWidth = widths[mIdx], gIdx = startMeasure + mIdx;
+            const local = curBeat - gIdx * 4, isCur = curBeat >= 0 && local >= 0 && local < 4;
+            return (
+              <g key={"bg" + mIdx} onClick={onBarClick ? () => onBarClick(gIdx) : undefined} style={onBarClick ? { cursor: "pointer" } : undefined}>
+                <rect x={mStart} y={0} width={measureWidth} height={H} fill="transparent" />
+                {gIdx === selBar && !isCur && <rect x={mStart + 1} y={2} width={measureWidth - 2} height={H - 4} fill="#bfdbfe" opacity="0.55" rx="6" />}
+                {isCur && <rect x={mStart + 1} y={2} width={measureWidth - 2} height={H - 4} fill="#fcd34d" opacity="0.5" rx="6" />}
+              </g>
+            );
+          })}
+          {[0, 1, 2, 3, 4].map(k => <line key={k} x1={4} y1={Y(-k * SP)} x2={R} y2={Y(-k * SP)} stroke="#475569" strokeWidth="1" />)}
+          <line x1={4} y1={Y(-4 * SP)} x2={4} y2={Y(0)} stroke="#0f172a" strokeWidth="1.4" />
+          <text x={7} y={Y(-3 * SP) + 0.5} fontSize={SP * 4.2} fill="#0f172a" fontFamily="'Bravura','Noto Music','Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2',serif">𝄢</text>
+          {flats.map((l, k) => <text key={"kf" + k} x={40 + k * 8} y={Y(yOfDn(STAFF_KEY_POS.flat[l])) + 4} fontSize="16" fill="#0f172a" textAnchor="middle">♭</text>)}
+          {sharps.map((l, k) => <text key={"ks" + k} x={40 + k * 8} y={Y(yOfDn(STAFF_KEY_POS.sharp[l])) + 5} fontSize="15" fill="#0f172a" textAnchor="middle">♯</text>)}
+          {layouts.map(({ mStart, evs, notes, groups }, mIdx) => {
+            const measureWidth = widths[mIdx];
+            const m = measures[mIdx] || {};
+            const gIdx = startMeasure + mIdx;
+            const local = curBeat - gIdx * 4, isCur = curBeat >= 0 && local >= 0 && local < 4;
+            let activeBeat = null;
+            if (isCur) notes.forEach(e => { if (e.beat <= local + 0.02) activeBeat = e.beat; });
+            const names = (m.chord || "").split(/\s+/).filter(Boolean);
+            const out = [];
+            // コード名（TAB と同じ位置）
+            if (names.length >= 2) barChordSegs(m.chord).forEach((sg, ci, all) => out.push(
+              <text key={"c" + ci} x={xOf(mStart, sg.b0) - (all.length >= 3 ? 6 : 10)} y={CHORD_Y} fill="#0f172a" fontSize={all.length >= 3 ? 12 : 14} fontWeight="800" fontFamily="sans-serif">{sg.name}</text>));
+            else if (names.length) out.push(<text key="c" x={mStart + 8} y={CHORD_Y} fill="#0f172a" fontSize="14" fontWeight="800" fontFamily="sans-serif">{m.chord}</text>);
+            notes.forEach((e, ni) => {
+              const col = activeBeat !== null && near(e.beat, activeBeat) ? "#d97706" : "#0f172a";
+              const open = e.dur >= 1.99 && !isQTrip(e.dur) || (e.dur > 1.3 && e.tup);
+              const ps = [...e.pitches].sort((a, b) => a.dn - b.dn);
+              // 2度でぶつかる音は符頭をずらす
+              let prevShift = false;
+              ps.forEach((p, k) => {
+                const shift = k > 0 && p.dn - ps[k - 1].dn === 1 && !prevShift;
+                prevShift = shift;
+                const hx = e.x + (shift ? (e.up ? 9 : -9) : 0), hy = Y(yOfDn(p.dn));
+                // 加線
+                for (let d = 28; d <= p.dn; d += 2) out.push(<line key={`la${ni}_${k}_${d}`} x1={hx - 8} x2={hx + 8} y1={Y(yOfDn(d))} y2={Y(yOfDn(d))} stroke="#475569" strokeWidth="1" />);
+                for (let d = 16; d >= p.dn; d -= 2) out.push(<line key={`lb${ni}_${k}_${d}`} x1={hx - 8} x2={hx + 8} y1={Y(yOfDn(d))} y2={Y(yOfDn(d))} stroke="#475569" strokeWidth="1" />);
+                out.push(<ellipse key={`h${ni}_${k}`} cx={hx} cy={hy} rx="5" ry="3.6" transform={`rotate(-20 ${hx} ${hy})`} fill={open ? "#ffffff" : col} stroke={col} strokeWidth={open ? 1.6 : 0.6} />);
+                if (p.acc) out.push(<text key={`a${ni}_${k}`} x={e.x - 11 - (k % 2) * 7} y={hy + (p.acc === "_" ? 3.5 : 4.5)} fontSize="14" fill={col} textAnchor="middle">{ACC[p.acc] || ""}</text>);
+                const dotted = [1.5, 3, 0.75, 2.5, 3.5, 0.375].some(d => near(e.dur, d));
+                if (dotted) out.push(<circle key={`dt${ni}_${k}`} cx={e.x + 10} cy={hy - ((p.dn - 18) % 2 === 0 ? SP / 2 : 0)} r="1.7" fill={col} />);
+                if (near(e.dur, 3.5)) out.push(<circle key={`dt2${ni}_${k}`} cx={e.x + 15} cy={hy - ((p.dn - 18) % 2 === 0 ? SP / 2 : 0)} r="1.7" fill={col} />);
+                // タイ（符尾と反対側に弧）
+                if (e.tie) {
+                  const nx = notes[ni + 1];
+                  const x2 = nx ? nx.x - 6 : mStart + measureWidth - 2;
+                  // 単音は符尾と反対側、和音は上半分の音を上へ・下半分の音を下へ
+                  const s = ps.length > 1 ? (k >= ps.length / 2 ? -1 : 1) : (e.up ? 1 : -1), ty = hy + s * 6;
+                  out.push(<path key={`t${ni}_${k}`} d={`M${e.x + 6},${ty} Q${(e.x + 6 + x2) / 2},${ty + s * 7} ${x2},${ty}`} fill="none" stroke="#334155" strokeWidth="1.3" />);
+                }
+              });
+              if (e.dur < 3.9) {
+                const sx = e.up ? e.x + 4.6 : e.x - 4.6;
+                const y0 = Y(e.up ? yOfDn(ps[0].dn) : yOfDn(ps[ps.length - 1].dn));
+                out.push(<line key={`s${ni}`} x1={sx} y1={y0} x2={sx} y2={Y(e.stemEnd)} stroke={col} strokeWidth="1.3" />);
+                const single = isShort(e.dur) && !(e.inGroup && e.inGroup.length >= 2);
+                if (single) {
+                  const fy = Y(e.stemEnd), s = e.up ? 1 : -1;
+                  out.push(<path key={`f${ni}`} d={`M${sx},${fy} q7,${s * 5} 6,${s * 14}`} fill="none" stroke={col} strokeWidth="1.6" />);
+                  if (is16(e.dur)) out.push(<path key={`f2${ni}`} d={`M${sx},${fy + s * 6} q7,${s * 5} 6,${s * 14}`} fill="none" stroke={col} strokeWidth="1.6" />);
+                }
+              }
+            });
+            // 連桁
+            Object.values(groups).filter(g => g.length >= 2).forEach((g, gi) => {
+              const sx = (e) => e.up ? e.x + 4.6 : e.x - 4.6;
+              const by = Y(g[0].beamY), s = g[0].up ? 1 : -1;
+              out.push(<line key={`b${gi}`} x1={sx(g[0]) - 0.6} x2={sx(g[g.length - 1]) + 0.6} y1={by} y2={by} stroke="#0f172a" strokeWidth="3.6" />);
+              g.forEach((e, k) => {
+                if (!is16(e.dur)) return;
+                const y2 = by + s * 6;
+                if (k + 1 < g.length && is16(g[k + 1].dur)) out.push(<line key={`b2${gi}_${k}`} x1={sx(e)} x2={sx(g[k + 1])} y1={y2} y2={y2} stroke="#0f172a" strokeWidth="3.6" />);
+                else if (!(k > 0 && is16(g[k - 1].dur))) {
+                  const toLeft = k === g.length - 1;
+                  out.push(<line key={`b3${gi}_${k}`} x1={sx(e)} x2={sx(e) + (toLeft ? -8 : 8)} y1={y2} y2={y2} stroke="#0f172a" strokeWidth="3.6" />);
+                }
+              });
+              const tp = g.find(e => e.tup);
+              if (tp) out.push(<text key={`tp${gi}`} x={(sx(g[0]) + sx(g[g.length - 1])) / 2} y={g[0].up ? by - 5 : by + 13} textAnchor="middle" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">{tp.tup}</text>);
+            });
+            // 連桁のない連符（4分3連など）：かぎ括弧と数字
+            const tupGroups = {};
+            notes.concat(evs.filter(e => e.rest)).filter(e => e.tup && !(e.inGroup && e.inGroup.length >= 2)).forEach(e => { (tupGroups[e.tupId] = tupGroups[e.tupId] || []).push(e); });
+            Object.values(tupGroups).forEach((g, gi) => {
+              g.sort((a, b) => a.beat - b.beat);
+              const x1 = g[0].x - 5, x2 = g[g.length - 1].x + 6, xm = (x1 + x2) / 2;
+              const top = Math.min(...g.map(e => e.rest ? -4 * SP : Math.min(e.hiY, e.up ? e.stemEnd : e.hiY))) - 8;
+              const y = Y(Math.min(top, -4 * SP - 6));
+              out.push(<path key={`qb${gi}`} d={`M${x1},${y + 4} V${y} H${xm - 6} M${xm + 6},${y} H${x2} V${y + 4}`} fill="none" stroke="#334155" strokeWidth="1.1" />);
+              out.push(<text key={`qn${gi}`} x={xm} y={y + 4} textAnchor="middle" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">{g[0].tup}</text>);
+            });
+            // 休符
+            evs.filter(e => e.rest).forEach((e, ri) => {
+              const kind = e.dur >= 3.9 ? "whole" : e.dur >= 1.99 ? "half" : e.dur >= 0.6 ? "quarter" : e.dur >= 0.3 ? "eighth" : "sixteenth";
+              const y = kind === "whole" ? Y(-3 * SP) + 1 : kind === "half" ? Y(-2 * SP) - 1 : Y(-2 * SP);
+              out.push(<g key={`z${ri}`}>{REST_SHAPES[kind](e.x, y)}</g>);
+            });
+            // 前の小節からのタイの続き
+            if (tieIn[mIdx] && notes[0]) {
+              const e0 = notes[0], hy = Y(yOfDn(e0.pitches[e0.pitches.length - 1].dn)), s = e0.up ? 1 : -1;
+              out.push(<path key="ti" d={`M${mStart + 2},${hy + s * 6} Q${(mStart + e0.x) / 2},${hy + s * 13} ${e0.x - 6},${hy + s * 6}`} fill="none" stroke="#334155" strokeWidth="1.3" />);
+            }
+            out.push(<line key="bar" x1={mStart + measureWidth} x2={mStart + measureWidth} y1={Y(-4 * SP)} y2={Y(0)} stroke="#0f172a" strokeWidth={mIdx === perLine - 1 ? 1.6 : 1.1} />);
+            return <g key={"m" + mIdx} style={{ pointerEvents: "none" }}>{out}</g>;
+          })}
+        </svg>
+      );
+    };
+
+    const BassTab = ({ measures, perLine = 4, startMeasure = 0, curBeat = -1, hideFrets = false, showDegrees = true, showChordInfo = false, selBar = null, onBarClick = null, left = 42 }) => {
       // 和音の説明：小節ごとに、同じグループ（続けて動かす和音など）をまとめて番号を振る
       const marks = {};
       const legends = measures.map((m, mIdx) => {
@@ -5163,43 +5438,13 @@ const AUTUMN_LEAVES_MELODY = [
         return groups;
       });
       const stringLabels = ["G", "D", "A", "E"];
-      const L = 42, R = 1142, TOP = 40, GAP = 19;
+      const L = left, R = 1142, TOP = 40, GAP = 19;
       const BOTTOM = TOP + GAP * 3;           // 4弦の線
       const STEM_TOP = BOTTOM + 7, BEAM_Y = BOTTOM + 27, BEAM2_Y = BEAM_Y - 5, BEAM3_Y = BEAM_Y - 10;
       const REST_Y = BOTTOM + 18;
       const DEG_Y = BEAM_Y + 22;
       const H = DEG_Y + 8;
-      // 文字の大きさは固定。音が詰まった小節は横幅を広げ、小節の中でも短い音の間隔を確保する
-      const MIN_GAP = 25;                        // 隣り合う音の最小間隔（2桁のフレット＋すき間）
-      const layouts = measures.map(m => {
-        const bs = new Set([0, 4]);
-        (m.notes || []).forEach(n => bs.add(+n.beatPos.toFixed(4)));
-        (m.rests || []).forEach(n => bs.add(+n.beatPos.toFixed(4)));
-        (m.tieTails || []).forEach(n => bs.add(+n.beatPos.toFixed(4)));
-        const pts = [...bs].sort((a, b) => a - b);
-        const gaps = [];
-        for (let k = 1; k < pts.length; k++) gaps.push(pts[k] - pts[k - 1]);
-        return { pts, gaps };
-      });
-      const baseInner = (R - L) / perLine - 34;
-      const needOf = (lay, inner) => lay.gaps.reduce((a, g) => a + Math.max(g / 4 * inner, MIN_GAP), 0);
-      let widths = layouts.map(lay => Math.max(baseInner, needOf(lay, baseInner)) + 34);
-      const totalW = widths.reduce((a, b) => a + b, 0), avail = (R - L) * Math.min(1, measures.length / perLine);
-      widths = widths.map(w => w * avail / totalW);
-      const starts = widths.map((w, i) => L + widths.slice(0, i).reduce((a, b) => a + b, 0));
-      const posMaps = layouts.map((lay, i) => {
-        const inner = widths[i] - 34;
-        const raw = lay.gaps.map(g => Math.max(g / 4 * inner, MIN_GAP));
-        const sc = inner / raw.reduce((a, b) => a + b, 0);
-        const xs = [0]; raw.forEach(r => xs.push(xs[xs.length - 1] + r * sc));
-        return { pts: lay.pts, xs };
-      });
-      const xIn = (i, beat) => {
-        const pm = posMaps[i]; if (!pm) return 0;
-        let k = 0; while (k < pm.pts.length - 2 && pm.pts[k + 1] <= beat + 1e-6) k++;
-        const a = pm.pts[k], b = pm.pts[k + 1];
-        return pm.xs[k] + (b > a ? (beat - a) / (b - a) : 0) * (pm.xs[k + 1] - pm.xs[k]);
-      };
+      const { starts, widths, xIn } = tabLayout(measures, perLine, L, R);
       const near = (a, b) => Math.abs(a - b) < 0.02;
 
       return (
@@ -5377,7 +5622,7 @@ const AUTUMN_LEAVES_MELODY = [
           </svg>
           {showChordInfo && legends.some(l => l.length > 0) && (
             <div className="grid gap-x-3 text-[11px] leading-snug text-violet-700 pb-1"
-              style={{ gridTemplateColumns: `repeat(${perLine}, minmax(0, 1fr))`, paddingLeft: "3.6%", paddingRight: "0.7%" }}>
+              style={{ gridTemplateColumns: `repeat(${perLine}, minmax(0, 1fr))`, paddingLeft: `${(L / 1150 * 100).toFixed(2)}%`, paddingRight: "0.7%" }}>
               {legends.map((gs, mIdx) => (
                 <div key={mIdx} className="min-w-0">
                   {gs.map((g, k) => (
@@ -6377,10 +6622,11 @@ const AUTUMN_LEAVES_MELODY = [
               // 1小節に3〜4コード：拍ごとのコードに合わせたガイドトーンのラインだけを使う
               // Triad（リズムを借りない）：トライアドの8分で埋めて、最後の音は次のコードへのアプローチ・ノート
               // Chord Tone（藤井進一さんの練習）：段階ごとにコードトーンだけで作る
-              if (category === "CT" && !spanNow && !isMultiBar) {
+              let ctMultiDone = false;
+              if (category === "CT" && !spanNow && (!isMultiBar || ctLevel === 3)) {
                 const tc = makeChordToneCells((typeof ctLevel === "undefined") ? 1 : ctLevel, barSegs, chords[(globalMeasureIdx + 1) % chords.length], prevLastMidi,
                   { start: (typeof ctStart === "undefined") ? 1 : ctStart, dir: (typeof ctDir === "undefined") ? "up" : ctDir, barIdx: globalMeasureIdx });
-                if (tc.length) pool = tc;
+                if (tc.length) { pool = tc; ctMultiDone = isMultiBar; }
               }
               if (category === "TRIAD" && triLv === 1 && !spanNow && !isMultiBar) {
                 const tc = makeTriadUpDownCells(barSegs, prevLastMidi, triadDir, triSub, triOpen, triadLim);
@@ -6403,7 +6649,7 @@ const AUTUMN_LEAVES_MELODY = [
                 }
                 if (picks.length) pool = picks;
               }
-              if (isMultiBar && !spanNow) pool = [0, 1, 2].map(() => makeMultiChordCell(barSegs, chords[globalMeasureIdx + 1]));
+              if (isMultiBar && !spanNow && !ctMultiDone) pool = [0, 1, 2].map(() => makeMultiChordCell(barSegs, chords[globalMeasureIdx + 1]));
               // テーマ演奏：次の小節がテーマなら、2小節フレーズは使わない
               if (currentSong.themeLen && currentSong.transcriptionBars[globalMeasureIdx + 1] && !spanNow) { const p1 = pool.filter(c => !c.span2); if (p1.length) pool = p1; }
               if (pool.length === 0) {
@@ -6915,7 +7161,7 @@ const AUTUMN_LEAVES_MELODY = [
         systemsData.forEach((sys, idx) => {
           const elId = `abc-system-${idx}`;
           const el = document.getElementById(elId);
-          if (el && sys.abcStr && window.ABCJS) {
+          if (false && el && sys.abcStr && window.ABCJS) {   // 五線譜は StaffLine で自前に描く
             window.ABCJS.renderAbc(el, sys.abcStr, {
               add_classes: true,
               responsive: "resize",
@@ -7386,7 +7632,7 @@ const AUTUMN_LEAVES_MELODY = [
                   <span className="px-1">Chord Tone</span>
                   {[[1, "Lv1 ナンバー", "1・3・5・7 のどこから始めても4音（8分）で上行／下行して2分で伸ばす"],
                     [2, "Lv2 7th→3rd", "各コードで 3rd と 7th だけ（2分音符）。7th は次のコードの 3rd へ半音・全音でつながる"],
-                    [3, "Lv3 3157", "4分で 3→1→5→7。7th を次のコードの 3rd の近くに置いて、特に4度進行をなめらかに連結"],
+                    [3, "Lv3 3157", "3→1→5→7（1小節に1コード＝4分、2コード＝8分、4コード＝16分）。7th を次のコードの 3rd の近くに置いて、特に4度進行をなめらかに連結"],
                     [4, "Lv4 自由に", "小節の頭は 3rd、終わりは 7th（→次の 3rd）を守り、間はコードトーンで自由に（リズムもいろいろ）"],
                     [5, "Lv5 3579", "コードの 3・5・7・9（3度から積んだ代理：Fm7→A♭△7、B♭7→Dm7(♭5)、E♭△7→Gm7…）だけで8分のソロ"]].map(([v, lb, tt]) => (
                     <button key={v} onClick={() => setCtLevel(v)} title={tt}
@@ -7661,8 +7907,9 @@ const AUTUMN_LEAVES_MELODY = [
           <div id="score-wrapper" className="flex-1 w-full bg-white text-slate-900 rounded-xl p-2 md:p-4 overflow-y-auto">
             {systemsData.map((sys, idx) => (
               <div key={idx} id={`system-${idx}`} className="mb-2 last:mb-0">
-                <div id={`abc-system-${idx}`} className="w-full" style={{ display: showStaff ? "block" : "none" }}></div>
-                <BassTab measures={sys.tabMeasures} perLine={sys.perLine || 4} startMeasure={idx * (sys.perLine || 4)}
+                {showStaff && <StaffLine abcStr={sys.abcStr} measures={sys.tabMeasures} perLine={sys.perLine || 4} startMeasure={idx * (sys.perLine || 4)}
+                  curBeat={isPlaying ? curBeat : -1} selBar={selBar} onBarClick={onBarClick} keyName={currentSong.key} left={staffLeftFor(currentSong.key)} />}
+                <BassTab left={showStaff ? staffLeftFor(currentSong.key) : 42} measures={sys.tabMeasures} perLine={sys.perLine || 4} startMeasure={idx * (sys.perLine || 4)}
                   curBeat={isPlaying ? curBeat : -1} hideFrets={hideFrets} showDegrees={showDegrees} showChordInfo={isCmMode && showChordInfo}
                   selBar={selBar} onBarClick={onBarClick} />
               </div>
