@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="ja"><head>
+<html lang="ja">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bass Solo Trainer</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
-  <script crossorigin="" src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin="" src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/abcjs/6.2.2/abcjs-audio.min.css">
@@ -83,7 +84,7 @@
   <div id="root" class="max-w-6xl mx-auto w-full flex-1 flex flex-col"></div>
 
   <!-- 読み込んだメロディ（「メロディ込みで保存」で書き込まれる。手で編集しない） -->
-  <script id="embeddedMelodies" type="application/json">{"Sunny":{"melodyBars":[[["8",76],["2.",74,"-"],["8",74]],[["z2"],["8",81],["8",79],["8",76],["8",74]],[["4",72],["4",69],["4",69],["8",72],["8",74,"-"]],[["4",74],["z2"],["z4"]],[["8",76],["2.",74,"-"],["8",74]],[["z4"],["z8"],["8",76],["8",81],["8",79],["8",76],["8",74]],[["4",72],["4",69],["4",69],["8",72],["8",74,"-"]],[["2",74],["z4"],["8",74],["8",72]],[["8",76],["4",72],["4.",69],["8",74],["8",76,"-"]],[["8",76],["8",72],["2",69],["8",72],["8",76,"-"]],[["8",79],["8",76],["4",72],["4",69],["4",72]],[["4",74],["8",72],["2",69,"-"],["8",69]],[["4",72],["4",72],["8",74],["8",72],["4",72,"-"]],[["4",72],["8",74],["4.",72],["z8"],["8",72,"-"]],[["8",72],["2.",69,"-"],["8",69]],[["z1"]]],"fileChords":["Am7","Gm7 C7","Fmaj7","Bm7 E7","Am7","Gm7 C7","Fmaj7","Bm7 E7","Am7","C7","Fmaj7","Bb9","Bm7","E7","Am7 C7","F7 E7#5"]},"Misty":{"melodyBars":[[["2.",62],["8",58],["8",60]],[["8",62],["8",72],["8",72],["8",72],["8",72],["8",70],["8",67],["8",63]],[["2",60],["ztrip8"],["trip8",55],["trip8",56],["trip8",60],["trip8",63],["trip8",67]],[["8",70],["8",70],["8",70],["8",68],["4.",70],["8",68]],[["4",67,"-"],["trip8",67],["trip8",68],["trip8",70],["4",63,"-"],["trip8",63],["trip8",65],["trip8",67]],[["8",68],["4",60],["8",60],["trip4",62],["trip4",63],["trip4",65]],[["1",67,"-"]],[["2",67],["z4"],["8",70],["8",67]],[["2.",62],["8",58],["8",60]],[["8",62],["8",72],["8",72],["8",72],["8",72],["8",70],["8",67],["8",63]],[["2",60],["ztrip8"],["trip8",55],["trip8",56],["trip8",60],["trip8",63],["trip8",67]],[["8",70],["8",70],["8",70],["8",68],["4.",70],["8",68]],[["4",67,"-"],["trip8",67],["trip8",68],["trip8",70],["4",63,"-"],["trip8",63],["trip8",65],["trip8",67]],[["8",68],["4",60],["8",60],["trip4",62],["trip4",63],["trip4",65]],[["1",67]],[["ztrip4"],["trip4",63],["trip4",65],["trip4",67],["trip4",70],["trip4",72]],[["8",73],["8",73],["8",73],["2",73,"-"],["8",73,"-"]],[["4",73],["8",73],["8",75],["trip4",76],["trip4",75],["trip4",73]],[["8",72],["8",72],["8",72],["2",72,"-"],["8",72]],[["ztrip4"],["trip4",63],["trip4",65],["trip4",68],["trip4",70],["trip4",72]],[["8",74],["8",74],["8",74],["8",72],["2",74]],[["8",74],["8",74],["8",74],["8",72],["trip4",77],["trip4",74],["trip4",72]],[["1",70]],[["2.",70],["8",70],["8",67]],[["2.",62],["8",58],["8",60]],[["8",62],["8",72],["8",72],["8",72],["8",72],["8",70],["8",67],["8",63]],[["2",60],["ztrip8"],["trip8",55],["trip8",56],["trip8",60],["trip8",63],["trip8",67]],[["8",70],["8",70],["8",70],["8",68],["4.",70],["8",68]],[["4",67,"-"],["trip8",67],["trip8",68],["trip8",70],["4",63,"-"],["trip8",63],["trip8",65],["trip8",67]],[["8",68],["4",60],["8",60],["trip4",62],["trip4",63],["trip4",65]],[["1",63,"-"]],[["2",63],["z4"],["8",70],["8",67]]],"fileChords":["Ebmaj7","Bbm7 Eb7","Abmaj7","Abm7 Db7","Ebmaj7 Cm7","Fm7 Bb7","Ebmaj7 Cm7","Fm7 Bb7","Ebmaj7","Bbm7 Eb7","Abmaj7","Abm7 Db7","Ebmaj7 Cm7","Fm7 Bb7","Ebmaj7","Ebmaj7","Bbm7","Eb7","Abmaj7","Ab","Am7","D7","Gm7 C7","Fm7 Bb7","Ebmaj7","Bbm7 Eb7","Abmaj7","Abm7 Db7","Ebmaj7 Cm7","Fm7 Bb7","Ebmaj7 Cm7","Fm7 Bb7"]},"Billie's Bounce":{"melodyBars":[[["8",59],["8",60],["8",62],["8",65],["8",68],["8",65],["8",62],["8",65,"-"]],[["4",65],["8",68],["8",65],["z8"],["8",65],["z8"],["8",62]],[["4",65],["z8"],["8",67],["4",65],["8",67],["8",65]],[["8",68],["8",67],["trip8",65],["trip8",67],["trip8",65],["8",62],["8",65],["8",67],["8",69]],[["4",70],["z8"],["8",67],["8",70],["8",67],["z8"],["8",70]],[["8",71],["8",72],["4.",70],["4.",73]],[["z8"],["8",72],["4",69],["z4"],["z8"],["8",72,"-"]],[["4",72],["8",69],["8",67],["8",66],["8",75],["8",74],["8",73]],[["4",74],["z8"],["8",77],["trip8",74],["trip8",76],["trip8",74],["8",70],["8",67]],[["4",71],["z8"],["8",72],["8",74],["8",76],["8",77],["8",74]],[["4",72],["z8"],["4",69],["8",65],["8",69],["8",67]],[["4",70],["z8"],["8",67],["4",65],["z4"]]],"fileChords":["F7","Bb7","F7","Cm7 F7","Bb7","Bdim7","F7","Am7 D7","Gm7","C7","F7 D7","Gm7 C7"]}}</script>
+  <script id="embeddedMelodies" type="application/json">{}</script>
 
   <script type="text/babel">
     const { useState, useEffect, useRef } = React;
@@ -3997,10 +3998,163 @@ const AUTUMN_LEAVES_MELODY = [
       return results;
     };
 
+    // ══ Chord Tone モード（藤井進一さんの練習をもとに）══
+    //  Lv1 ナンバー・エクササイズ：1・3・5・7 のどこから始めても4音（8分）で上行／下行（＋2分で伸ばす）
+    //  Lv2 7th→3rd：各コードで 3rd と 7th だけ（2分音符）。7th は次のコードの 3rd へ半音・全音で
+    //  Lv3 3157：4分で 3→1→5→7。7th を次のコードの 3rd の近くに置いて小節をなめらかに連結（特に4度進行）
+    //  Lv4 Lv3 をもっと音楽的に：小節の頭は 3rd、終わりは 7th（→次の 3rd）を守り、間はコードトーンで自由に（リズムもいろいろ）
+    const ctTones = (ch) => {
+      const q = chordQuality(ch.name), nm = String(ch.name || "");
+      let t;
+      if (q === "dim") t = [0, 3, 6, 9];
+      else if (q === "hdim") t = [0, 3, 6, 10];
+      else if (q === "min") t = /maj|M7|△/.test(nm.replace(/^[A-G][#b]?m/, "")) ? [0, 3, 7, 11] : (/m6/.test(nm) ? [0, 3, 7, 9] : [0, 3, 7, 10]);
+      else if (q === "dom") t = [0, 4, /#5|\+|aug/.test(nm) ? 8 : (/b5/.test(nm) ? 6 : 7), 10];
+      else t = /6/.test(nm) && !/maj7|M7|△7/.test(nm) ? [0, 4, 7, 9] : [0, 4, 7, 11];
+      return t.map(iv => (ch.rootPc + iv) % 12);   // [R, 3, 5, 7] のピッチクラス
+    };
+    const CT_NUM = ["R", "3rd", "5th", "7th"];
+    const CT_CENTER = 45;   // ベース：A2 あたりを真ん中に（ギターは E4）
+    const ctNearest = (pc, ref, lo, hi) => { let best = null; for (let m = lo; m <= hi; m++) if (((m % 12) + 12) % 12 === pc && (best == null || Math.abs(m - ref) < Math.abs(best - ref))) best = m; return best; };
+    const makeChordToneCells = (lv, segs, nextRaw, prevMidi, opt = {}) => {
+      if (!segs.length || segs.length > 2) return [];
+      const LO = SOLO_MIN_MIDI + 2, HI = 60;   // ベース：G1〜C4
+      const nextChord = nextRaw ? parseChord(String(nextRaw).split(/\s+/).filter(Boolean)[0]) : null;
+      const chs = segs.map(sg => sg.chord);
+      const nextOf = (h) => (h === 0 && chs.length === 2 ? chs[1] : (nextChord || chs[h]));
+      const out = [];
+      const tries = lv >= 4 ? 12 : 1;
+      for (let t = 0; t < tries && out.length < (lv >= 4 ? 4 : 1); t++) {
+        const ms = [], p = [], words = [];
+        let ref = prevMidi != null ? prevMidi : 41 + Math.floor(Math.random() * 8);
+        let ok = true;
+        chs.forEach((ch, h) => {
+          if (!ok) return;
+          const T = ctTones(ch), N = nextOf(h), Tn = ctTones(N);
+          const half = chs.length === 2;
+          // 3rd：前の音（＝前のコードの7th）から一番近い所
+          const third = ctNearest(T[1], ref, LO, HI - 5);
+          // 7th：次のコードの 3rd に一番近づく高さ（3rd から1オクターブ以内）
+          const sevenFor = (from) => {
+            let best = null;
+            for (let m = Math.max(LO, from - 12); m <= Math.min(HI, from + 12); m++) {
+              if (((m % 12) + 12) % 12 !== T[3]) continue;
+              // 次の 3rd への近さ＋音域の真ん中（E4あたり）から離れすぎないこと（下へ下へと沈んでいかないように）
+              const n3 = ctNearest(Tn[1], m, LO, HI), dd = Math.abs(n3 - m) + Math.abs(m - from) * 0.15 + Math.abs(n3 - CT_CENTER) * 0.35;
+              if (best == null || dd < best.dd) best = { m, dd, n3 };
+            }
+            return best;
+          };
+          if (lv === 1) {
+            // ナンバー：開始の度数から4音。上行は 1→3→5→7…、下行は 7→5→3→1…
+            const startIdx = opt.start === "rand" || opt.start == null ? Math.floor(Math.random() * 4) : [1, 3, 5, 7].indexOf(opt.start);
+            const dir = opt.dir === "down" ? -1 : (opt.dir === "alt" ? (opt.barIdx % 2 ? -1 : 1) : 1);
+            const n = half ? (h === 0 ? 4 : 1) : 4;
+            let m = ctNearest(T[startIdx], ref + (dir > 0 ? -2 : 2), LO + (dir > 0 ? 0 : 10), HI - (dir > 0 ? 10 : 0));
+            if (m == null) { ok = false; return; }
+            const seq = [m];
+            let k = startIdx;
+            while (seq.length < n) { k = (k + dir + 4) % 4; let x = seq[seq.length - 1]; do { x += dir; } while (((x % 12) + 12) % 12 !== T[k]); seq.push(x); }
+            ms.push(...seq);
+            if (half) p.push(...(h === 0 ? ["8", "8", "8", "8"] : ["2"]));
+            else p.push("8", "8", "8", "2.5");
+            words.push(`${ch.name}：${CT_NUM[startIdx]}から${dir > 0 ? "上行" : "下行"}（${seq.map((_, i) => [1, 3, 5, 7][((startIdx + dir * i) % 4 + 4) % 4]).join("-")}）`);
+            ref = seq[0];
+            return;
+          }
+          if (lv === 5) {
+            // 3579：コードの3度から積んだ和音（代理：Fm7→A♭△7、B♭7→Dm7(♭5)…）の音 3・5・7・9 だけを8分で。
+            //  4音ずつのまとまり（上行・下行・ジグザグ）をつなぎ、次のまとまりは前の音のすぐ近くから
+            const sb = subOf3rd(ch);
+            const pcs = sb ? sb.tones.map(x => x.pc) : T;
+            const NM = sb ? sb.tones.map(x => x.nm) : CT_NUM;
+            const lad = []; for (let m = LO; m <= HI; m++) if (pcs.includes(((m % 12) + 12) % 12)) lad.push(m);
+            const groups = half ? 1 : 2;
+            // 形：まっすぐ上行・下行が中心（エチュードの多く）、ときどき1つ飛ばして戻る形
+            const SHAPES = [[0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, -1, -2, -3], [0, -1, -2, -3], [0, -1, -2, -3], [0, 2, 1, 3], [0, -2, -1, -3]];
+            for (let g = 0; g < groups; g++) {
+              // 前の音から一番近い（同じ音でない）はしごの音から
+              let si = 0, bd = 1e9;
+              lad.forEach((m, i) => { const d = Math.abs(m - ref); if (m !== ref && d < bd) { bd = d; si = i; } });
+              // 音域の真ん中へ戻る向きの形を選びやすく
+              const goUp = lad[si] < CT_CENTER ? Math.random() < 0.7 : Math.random() < 0.3;
+              const cands = SHAPES.filter(sh => (sh[3] > 0) === goUp && sh.every(o => lad[si + o] != null));
+              const sh = cands.length ? cands[Math.floor(Math.random() * cands.length)] : SHAPES.find(x => x.every(o => lad[si + o] != null));
+              if (!sh) { ok = false; return; }
+              sh.forEach(o => ms.push(lad[si + o]));
+              p.push("8", "8", "8", "8");
+              ref = lad[si + sh[3]];
+            }
+            words.push(`${ch.name}→${sb ? sb.name : ch.name}（${NM.join("・").replace("♭3", "3").replace("3rd", "3").replace("5th", "5").replace("♭5", "♭5").replace("7th", "7").replace("♭7", "7").replace("9th", "9")}）`);
+            return;
+          }
+          if (third == null) { ok = false; return; }
+          if (lv === 2 || (lv === 3 && half)) {
+            const sv = sevenFor(third);
+            if (!sv) { ok = false; return; }
+            ms.push(third, sv.m);
+            p.push(...(half ? ["4", "4"] : ["2", "2"]));
+            const gap = Math.abs(sv.n3 - sv.m);
+            words.push(`${ch.name}の7th→${N.name}の3rd（${gap === 0 ? "共通音" : gap === 1 ? "半音" : gap === 2 ? "全音" : gap + "半音"}）`);
+            ref = sv.m;
+            return;
+          }
+          if (lv === 3) {
+            // 3→1→5→7（1は3の下、5は1と7の間に近い所）
+            const root = ctNearest(T[0], third - 2, LO, third - 1) ?? ctNearest(T[0], third, LO, HI);
+            const sv = sevenFor(third);
+            if (!sv || root == null) { ok = false; return; }
+            let five = null;
+            for (let m = LO; m <= HI; m++) if (((m % 12) + 12) % 12 === T[2]) { const c = Math.abs(m - root) + Math.abs(sv.m - m); if (five == null || c < five.c) five = { m, c }; }
+            ms.push(third, root, five.m, sv.m);
+            p.push("4", "4", "4", "4");
+            const gap = Math.abs(sv.n3 - sv.m);
+            words.push(`${ch.name} 3-1-5-7 → ${N.name}の3rdへ${gap === 1 ? "半音" : gap === 2 ? "全音" : gap === 0 ? "共通音" : gap + "半音"}`);
+            ref = sv.m;
+            return;
+          }
+          // Lv4：頭は 3rd、終わりは 7th（次の 3rd へ）。間はコードトーンの上を自由に
+          const RH = half ? [["8", "8", "8", "8"], ["4", "8", "8"], ["8", "8", "4"], ["trip8", "trip8", "trip8", "4"]]
+            : [["4", "trip8", "trip8", "trip8", "8", "8", "8", "8"], ["8", "8", "8", "2.5"], ["8", "8", "8", "8", "8", "8", "8", "8"],
+               ["4", "8", "8", "4", "8", "8"], ["4.", "8", "4", "8", "8"], ["8", "8", "8", "8", "4", "8", "8"], ["8", "8", "4", "8", "8", "8", "8"], ["4", "8", "8", "8", "8", "4"]];
+          const rh = RH[Math.floor(Math.random() * RH.length)];
+          const sv = sevenFor(third);
+          if (!sv) { ok = false; return; }
+          const ladder = [];
+          for (let m = Math.max(LO, third - 9); m <= Math.min(HI, third + 12); m++) if (T.includes(((m % 12) + 12) % 12)) ladder.push(m);
+          const seq = [third];
+          let idx = ladder.indexOf(third);
+          for (let i = 1; i < rh.length - 1; i++) {
+            const remain = rh.length - 1 - i;
+            const tgtIdx = ladder.indexOf(sv.m);
+            let step = [-2, -1, 1, 2, 1, -1][Math.floor(Math.random() * 6)];
+            // 最後の 7th へ届くように、残りが少なくなったら 7th の方へ寄せる
+            if (tgtIdx >= 0 && Math.abs(tgtIdx - (idx + step)) > remain * 2) step = Math.sign(tgtIdx - idx) * 2;
+            let ni = Math.max(0, Math.min(ladder.length - 1, idx + step));
+            if (ladder[ni] === seq[seq.length - 1]) ni = Math.max(0, Math.min(ladder.length - 1, idx - step));
+            idx = ni; seq.push(ladder[idx]);
+          }
+          seq.push(sv.m);
+          if (seq.some((v, i) => i > 0 && v === seq[i - 1]) || Math.abs(seq[seq.length - 1] - seq[seq.length - 2]) > 9) { ok = false; return; }
+          ms.push(...seq); p.push(...rh);
+          const gap = Math.abs(sv.n3 - sv.m);
+          words.push(`${ch.name}：3rdで入り7thで抜ける→${N.name}の3rdへ${gap === 1 ? "半音" : gap === 2 ? "全音" : gap === 0 ? "共通音" : gap + "半音"}`);
+          ref = sv.m;
+        });
+        if (!ok || ms.some(m => m < LO || m > HI)) continue;
+        const base = 36 + chs[0].rootPc;
+        const head = lv === 1 ? "ナンバー・エクササイズ" : lv === 2 ? "7th→3rd" : lv === 3 ? "3157 連結" : lv === 4 ? "コードトーンで自由に（7th→3rd は守る）" : "3579 コードトーン・エチュード（3度から積んだ代理の音でソロ）";
+        out.push({ cat: "ChordTone Fujii " + head, multi: true, authentic: true, w: 2, p, d: ms.map(m => "s" + (m - base)), absStart: ms[0],
+          hint: `藤井進一「${head}」：${words.join("／")}` });
+      }
+      return out;
+    };
+
+
     // Triad 段階1：トライアド（R・3・5）を8分で上下
     //  最初は R・3・5 × 上・下 の6通りからランダムに。音域の端まで来たらそこで向きを変え、
     //  小節をまたぐときは今の向きのまま続ける（下降の途中なら次の小節も下降、次のトライアドの隣の音から）
-    const makeTriadUpDownCells = (segs, prevMidi, prevDir, sub = false, open = false) => {
+    const makeTriadUpDownCells = (segs, prevMidi, prevDir, sub = false, open = false, prevLim = null) => {
       if (!segs.length || segs.length > 2) return [];
       const LO = 29, HI = 60;   // ベースの音域（実音）F1〜C4。ここまで来たら折り返す
       const tri = (ch) => {
@@ -4015,22 +4169,38 @@ const AUTUMN_LEAVES_MELODY = [
       // オープン：トライアドの音を1つ飛ばしに進む（R→5→3→R…＝5度と6度の間隔）
       const stepFrom = (ch, m, dir) => open ? step1(ch, step1(ch, m, dir), dir) : step1(ch, m, dir);
       const ch0 = segs[0].chord;
-      let dir, start, how;
+      const OPEN_STR = [28, 33, 38, 43];   // E・A・D・G弦の開放（実音）
+      //  折り返しは音域の端（従来どおり）。ランダムなのは最初に始める弦だけ
+      const pickLim = (from, d) => (d > 0 ? HI : LO);
+      let dir, start, how, lim = prevLim, startString = null;   // startString：最初の音を弾く弦（TAB でその弦から始める）
       if (prevMidi != null && prevDir) {
         dir = prevDir;
         start = step1(ch0, prevMidi, dir);   // 小節の変わり目は隣の音へ（オープンでも）
         if (start < LO || start > HI) { dir = -dir; start = step1(ch0, prevMidi, dir); }
         how = "続き";
       } else {
-        // 6通り：R・3・5 のどれから、上か下か
+        // 6通り：R・3・5 のどれから、上か下か。始める弦（E〜G弦）もランダムに
         dir = Math.random() < 0.5 ? 1 : -1;
         const tt = tri(ch0), t = tt[Math.floor(Math.random() * tt.length)];
         const opts = []; for (let m = LO; m <= HI; m++) if (((m % 12) + 12) % 12 === t.pc) opts.push(m);
-        // 前の音があれば、それに近い高さ（同じ音は避ける）。なければ音域のどこからでも
-        const near = prevMidi != null ? opts.filter(m => m !== prevMidi).sort((a, b) => Math.abs(a - prevMidi) - Math.abs(b - prevMidi)).slice(0, 2) : opts;
+        let near;
+        if (prevMidi != null) near = opts.filter(m => m !== prevMidi).sort((a, b) => Math.abs(a - prevMidi) - Math.abs(b - prevMidi)).slice(0, 2);
+        else {
+          // 弦（E〜G）をまずランダムに1本選び、その弦の1〜5フレットにあるトライアドの音から始める
+          //  （5半音あればトライアドの音は必ず入る。開放弦は使わない）
+          const si = Math.floor(Math.random() * OPEN_STR.length), s0 = OPEN_STR[si];
+          near = []; for (let m = Math.max(LO, s0 + 1); m <= Math.min(HI, s0 + 5); m++) if (toneOf(ch0, m)) near.push(m);
+          if (near.length) startString = si; else near = opts;
+        }
         start = near[Math.floor(Math.random() * near.length)];
+        // 上りで高すぎる・下りで低すぎる所から始まったら向きを変える
+        //  （低い弦から下行しても、端で折り返せばよいので、すぐ端に当たるときだけ変える）
+        if (dir > 0 && start > HI - 3) dir = -1;
+        if (dir < 0 && start < LO + 3) dir = 1;
+        lim = null;
         how = "6通り";
       }
+      if (lim == null || (dir > 0 ? lim <= start : lim >= start)) lim = pickLim(start, dir);
       const ms = [start], turns = [];
       let d = dir;
       segs.forEach((sg, h) => {
@@ -4038,7 +4208,13 @@ const AUTUMN_LEAVES_MELODY = [
         while (ms.length < (h + 1) * n) {
           const cur = ms[ms.length - 1];
           let x = stepFrom(sg.chord, cur, d);
-          if (x < LO || x > HI) { d = -d; turns.push(d > 0 ? "下の端" : "上の端"); x = stepFrom(sg.chord, cur, d); }
+          const over = x < LO || x > HI || (d > 0 ? x > lim : x < lim);
+          if (over) {
+            const edge = x < LO || x > HI;
+            d = -d; turns.push(edge ? (d > 0 ? "下の端" : "上の端") : (d > 0 ? "下" : "上"));
+            lim = pickLim(cur, d);   // 次に折り返す所も新しく決める
+            x = stepFrom(sg.chord, cur, d);
+          }
           ms.push(x);
         }
       });
@@ -4046,7 +4222,7 @@ const AUTUMN_LEAVES_MELODY = [
       const dirName = (k) => k > 0 ? "上行" : "下行";
       // 1音目のすぐ後で折り返したときは、実際に進んだ向きで書く
       if (ms.length > 1 && Math.sign(ms[1] - ms[0]) !== dir) { dir = Math.sign(ms[1] - ms[0]); turns.shift(); }
-      return [{ cat: "Triad updown", multi: true, authentic: true, w: 2, p: ms.map(() => "8"), d: ms.map(mm => "s" + (mm - base)), udEndDir: d, absStart: start,
+      return [{ cat: "Triad updown", multi: true, authentic: true, w: 2, p: ms.map(() => "8"), d: ms.map(mm => "s" + (mm - base)), udEndDir: d, udLim: lim, absStart: start, startString,
         hint: `${open ? "オープン（1つ飛ばし＝5度・6度）の" : ""}${sub && subOf3rd(ch0) ? `代理：${segs.map(sg => `${sg.chord.name}→${subOf3rd(sg.chord) ? subOf3rd(sg.chord).name : sg.chord.name}`).join("・")}（${open ? "3・5・7" : "3・5・7・9"}）` : "トライアド"}を8分で${dirName(dir)}：${t0 ? t0.nm : ""}から${turns.length ? `（${turns[0]}で折り返して${dirName(-dir)}）` : ""}${how === "続き" ? "・前の小節の続き" : ""}` }];
     };
 
@@ -4362,7 +4538,9 @@ const AUTUMN_LEAVES_MELODY = [
       if (ownNotes.length === 0) return { tabs: [], cost: 0, last: carry };
       const notes = ownNotes.concat(lookahead); // 次の小節も見越して最適化し、確定するのは自分の小節だけ
       const layers = notes.map((n, idx) => {
-        const force = getForce ? getForce(n, idx) : -1;
+        const forceRaw = getForce ? getForce(n, idx) : -1;
+        const forceHard = forceRaw >= 10;                      // 10＋弦番号：その弦で必ず弾く（上下のトライアドの開始弦）
+        const force = forceHard ? forceRaw - 10 : forceRaw;
         const cands = [];
         if (n.isHarm) {
           let matches = NATURAL_HARMONICS.filter(h => h.midi === n.midi);
@@ -4379,7 +4557,7 @@ const AUTUMN_LEAVES_MELODY = [
             // 弾きやすい音域（およそ9F〜14F）を中心に。低すぎるポジションはフレット間隔が広く、高すぎると音がつまる
             base += Math.max(0, 9 - fret) * 0.4;
             base += Math.max(0, fret - 14) * 0.4;
-            if (force !== -1 && s !== force) base += 12;
+            if (force !== -1 && s !== force) base += forceHard ? 80 : 12;
             if (n.chordExtra && n.chordExtra.length && !n.fixedTab) {
               const low = Math.min(...n.chordExtra), lowOk = [0, 1, 2].filter(t => t < s).some(t => { const lf = low - BASS_STRINGS[t]; return lf >= 0 && lf <= 20 && Math.abs(lf - fret) <= 2; });
               if (!lowOk) base += 20;                 // 下の声を押さえられない弦には置かない
@@ -5224,7 +5402,7 @@ const AUTUMN_LEAVES_MELODY = [
     //  シンプル：メロディだけ
     //  アレンジ：メロディの装飾（半音下・挟み込み・ターン・3連）、ところどころ3度か6度のダブルストップ（ローインターバル・リミット内）、
     //            コードが変わる長めの音にだけ薄くガイドトーン、メロディの休み（1.5拍以上）や伸ばす音の後ろに今のモードのフレーズでフィル
-    const THEME_MODE_NAME = { ALL: "All Mix", TRIAD: "Triad", BEBOP: "Jazz Phrase", PENTA: "Mechanical", TP: "Triad Pair", MS: "Minor Scales", BH: "Barry Harris" };
+    const THEME_MODE_NAME = { ALL: "All Mix", TRIAD: "Triad", BEBOP: "Jazz Phrase", PENTA: "Mechanical", TP: "Triad Pair", MS: "Minor Scales", BH: "Barry Harris", CT: "Chord Tone" };
     const themeModeOk = (modeId, c) => {
       if (!modeId || modeId === "ALL") return true;
       if (modeId === "TRIAD") return c.cat.includes("Triad") || c.cat.includes("Drop");
@@ -5233,6 +5411,7 @@ const AUTUMN_LEAVES_MELODY = [
       if (modeId === "TP") return !!c.tp;
       if (modeId === "MS") return !!c.ms;
       if (modeId === "BH") return !!c.bh;
+      if (modeId === "CT") return c.cat.startsWith("ChordTone");
       return true;
     };
     const themeQualOk = (c, q) => {
@@ -5747,6 +5926,10 @@ const AUTUMN_LEAVES_MELODY = [
       const [useChords, setUseChords] = useState(false);   // 和音（ダブルストップ）をアクセントに使う
       // Triad の段階：1＝単純な上下（8分で上がって、小節が変わると下がる）、2＝8分で埋めて次のコードへアプローチ、3＝Jazz Phrase のリズムを借りる
       const [triadLevel, setTriadLevel] = useState(3);
+      // Chord Tone モード：段階（1 ナンバー、2 7th→3rd、3 3157、4 自由、5 3579）と、ナンバーの開始の度数・向き
+      const [ctLevel, setCtLevel] = useState(1);
+      const [ctStart, setCtStart] = useState(1);
+      const [ctDir, setCtDir] = useState("up");
       const [triadSub, setTriadSub] = useState(false);     // 代理（3度上）：どの段階でも、コードの3度から積んだ和音（3・5・7・9）に
       const [triadOpen, setTriadOpen] = useState(false);   // オープン：どの段階でも、トライアドを開いた形（5度と6度の間隔）で
       const [bpm, setBpm] = useState(120);
@@ -5908,6 +6091,7 @@ const AUTUMN_LEAVES_MELODY = [
         let currentFretCenter = 4; // ボックスポジションの初期開始フレット (4F〜8Fの5フレット圏内)
         let prevLastMidi = null;   // 直前の音程（コードチェンジ時の跳躍を最小化するために追跡）
         let triadDir = 0;          // Triad 段階1：前の小節の終わりの向き（1 上行、-1 下行、0 なし）
+        let triadLim = null;       // Triad 段階1：次に折り返す高さ
         let prevLastFret = null;   // 直前のフレット番号（コード境目のポジション移動を最小化）
         let prevTabState = null;   // 直前の音の運指状態（弦・フレット・ボックス）。小節をまたいだボックス連結に使う
         // 7ポジション・システム：小節（前半・後半）ごとの親スケール
@@ -6067,6 +6251,7 @@ const AUTUMN_LEAVES_MELODY = [
                 if (category === "TRIAD") return cell.cat.includes("Triad") || cell.cat.includes("Drop");
                 if (category === "BEBOP") return ["Parker", "Coltrane", "Christian", "Lage", "Hall", "Bach", "V7", "GM251", "ChordTone", "JGM", "LickBook"].some(k => cell.cat.includes(k));
                 if (category === "PENTA") return cell.cat.includes("Mechanical");
+                if (category === "CT") return cell.cat.startsWith("ChordTone");
                 return true;
               };
               let pool = spanNow ? [spanNow.cell] : PHRASE_DICTIONARY.filter(cell => {
@@ -6191,8 +6376,14 @@ const AUTUMN_LEAVES_MELODY = [
               }
               // 1小節に3〜4コード：拍ごとのコードに合わせたガイドトーンのラインだけを使う
               // Triad（リズムを借りない）：トライアドの8分で埋めて、最後の音は次のコードへのアプローチ・ノート
+              // Chord Tone（藤井進一さんの練習）：段階ごとにコードトーンだけで作る
+              if (category === "CT" && !spanNow && !isMultiBar) {
+                const tc = makeChordToneCells((typeof ctLevel === "undefined") ? 1 : ctLevel, barSegs, chords[(globalMeasureIdx + 1) % chords.length], prevLastMidi,
+                  { start: (typeof ctStart === "undefined") ? 1 : ctStart, dir: (typeof ctDir === "undefined") ? "up" : ctDir, barIdx: globalMeasureIdx });
+                if (tc.length) pool = tc;
+              }
               if (category === "TRIAD" && triLv === 1 && !spanNow && !isMultiBar) {
-                const tc = makeTriadUpDownCells(barSegs, prevLastMidi, triadDir, triSub, triOpen);
+                const tc = makeTriadUpDownCells(barSegs, prevLastMidi, triadDir, triSub, triOpen, triadLim);
                 if (tc.length) pool = tc;
               }
               // 段階2、または段階3＋代理／オープンで1小節に2コード（リズムを借りられない小節）：8分＋アプローチの形で
@@ -6322,6 +6513,7 @@ const AUTUMN_LEAVES_MELODY = [
                 pendingSpan = { cell: { cat: cell.cat + " (2/2)", p: cell.p2, d: cell.d2, authentic: true, spanTail: true, hint: cell.hint2 || null, ms: cell.ms }, root: actualRoot1 };
               }
               triadDir = cell && cell.cat === "Triad updown" ? cell.udEndDir : 0;
+              triadLim = cell && cell.cat === "Triad updown" ? cell.udLim : null;
               // トライアドのフレーズ：音の並びはそのままに、ジャズの実フレーズのリズム（休符・3連・16分・付点）を当てる
               if (!spanNow && !cell.span2 && !cell.isHarm && !cell.tp && !cell.ms && !cell.keepRhythm && !cell.borrowed && borrowOn && (cell.cat.includes("Triad") || cell.cat.includes("Drop")) && Math.random() < TRIAD_RHYTHM_PROB) {
                 const rl = (JAZZ_RHYTHMS[cell.d.length] || []).filter(r => allow16th || !hasSixteenth({ p: r.p }));
@@ -6565,7 +6757,8 @@ const AUTUMN_LEAVES_MELODY = [
             if (!bestPlan) dimBaseOptions.forEach(dimBase => {
               const plan = planMeasureTab(
                 measureNotesData, prevTabState, globalMeasureIdx * 4,
-                isDimMechanical ? ((n, idx) => getForceStringForNote(n, idx, dimBase)) : null,
+                isDimMechanical ? ((n, idx) => getForceStringForNote(n, idx, dimBase))
+                  : (cell && cell.startString != null ? ((n, idx) => idx === 0 ? 10 + cell.startString : -1) : null),   // 上下のトライアド：選んだ弦から始める
                 lookaheadNotes
               );
               if (!bestPlan || plan.cost < bestPlan.cost) bestPlan = plan;
@@ -6715,7 +6908,7 @@ const AUTUMN_LEAVES_MELODY = [
 
       useEffect(() => {
         generateEtude();
-      }, [category, allow16th, currentSong, chords, playSong, msFocus, useChords, choruses, triadLevel, triadSub, triadOpen]);
+      }, [category, allow16th, currentSong, chords, playSong, msFocus, useChords, choruses, triadLevel, triadSub, triadOpen, ctLevel, ctStart, ctDir]);
 
       // スコア描画
       useEffect(() => {
@@ -7188,6 +7381,30 @@ const AUTUMN_LEAVES_MELODY = [
                 <span>和音（ダブルストップ）</span>
               </label>
 
+              {category === "CT" && (
+                <div className="flex flex-wrap items-center gap-1 text-xs font-bold text-slate-700 bg-white px-2 py-1 rounded-xl border border-slate-200 shadow-sm">
+                  <span className="px-1">Chord Tone</span>
+                  {[[1, "Lv1 ナンバー", "1・3・5・7 のどこから始めても4音（8分）で上行／下行して2分で伸ばす"],
+                    [2, "Lv2 7th→3rd", "各コードで 3rd と 7th だけ（2分音符）。7th は次のコードの 3rd へ半音・全音でつながる"],
+                    [3, "Lv3 3157", "4分で 3→1→5→7。7th を次のコードの 3rd の近くに置いて、特に4度進行をなめらかに連結"],
+                    [4, "Lv4 自由に", "小節の頭は 3rd、終わりは 7th（→次の 3rd）を守り、間はコードトーンで自由に（リズムもいろいろ）"],
+                    [5, "Lv5 3579", "コードの 3・5・7・9（3度から積んだ代理：Fm7→A♭△7、B♭7→Dm7(♭5)、E♭△7→Gm7…）だけで8分のソロ"]].map(([v, lb, tt]) => (
+                    <button key={v} onClick={() => setCtLevel(v)} title={tt}
+                      className={"px-2 py-1 rounded-lg " + (ctLevel === v ? "bg-amber-500 text-white" : "bg-white text-slate-600 hover:bg-slate-50")}>{lb}</button>
+                  ))}
+                  {ctLevel === 1 && (<>
+                    <span className="mx-1 text-slate-300">|</span>
+                    <span className="text-slate-500">開始</span>
+                    {[[1, "1"], [3, "3"], [5, "5"], [7, "7"], ["rand", "ランダム"]].map(([v, lb]) => (
+                      <button key={v} onClick={() => setCtStart(v)} className={"px-2 py-1 rounded-lg " + (ctStart === v ? "bg-violet-500 text-white" : "bg-white text-slate-600 hover:bg-slate-50")}>{lb}</button>
+                    ))}
+                    <span className="mx-1 text-slate-300">|</span>
+                    {[["up", "上行"], ["down", "下行"], ["alt", "交互"]].map(([v, lb]) => (
+                      <button key={v} onClick={() => setCtDir(v)} className={"px-2 py-1 rounded-lg " + (ctDir === v ? "bg-sky-500 text-white" : "bg-white text-slate-600 hover:bg-slate-50")}>{lb}</button>
+                    ))}
+                  </>)}
+                </div>
+              )}
               {category === "TRIAD" && (
                 <div className="flex items-center gap-1 text-xs font-bold text-slate-700 bg-white px-2 py-1 rounded-xl border border-slate-200 shadow-sm">
                   <span className="px-1">トライアド</span>
@@ -7237,6 +7454,7 @@ const AUTUMN_LEAVES_MELODY = [
                 {[
                   { id: "ALL", label: "All Mix" },
                   { id: "TRIAD", label: "Triad" },
+                  { id: "CT", label: "Chord Tone", desc: "藤井進一さんのコードトーン練習：Lv1 ナンバー（どの音からでも4音の上下）、Lv2 7th→3rd、Lv3 3157 連結、Lv4 7th→3rd を守って自由に、Lv5 3579" },
                   { id: "BEBOP", label: "Jazz Phrase" },
                   { id: "PENTA", label: "Mechanical" },
                   { id: "TP", label: "Triad Pair", desc: "共通音のない2つのトライアドを切り替える（maj7=I+II、m7=bIII+IV、7th=bVII+I または bV+bVI、m7b5=bV+bVI、dim7=bVI+II）。8分の3音ずつ・2音ずつ・ジグザグ、3連で1拍ごとに切り替える形など" },
@@ -7496,4 +7714,6 @@ const AUTUMN_LEAVES_MELODY = [
   <script>
     // 「メロディ込みで保存」用に、画面を作る前のこのファイルの中身を控えておく
     window.__SRC_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-  </script></body></html>
+  </script>
+</body>
+</html>
